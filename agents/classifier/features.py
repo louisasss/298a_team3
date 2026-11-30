@@ -1,6 +1,4 @@
-import numpy as np
 import pandas as pd
-
 from simulate import ROUTES
 
 FEATURES = [
@@ -9,12 +7,8 @@ FEATURES = [
     "d_error_rate_diff", "d_p95_ratio", "d_p50_ratio", "worst_route_error_diff",
 ]
 
-def main():
-    raw = pd.read_csv("agents/classifier/data/raw_windows.csv")
-    canary = raw[raw.version == "canary"]
-    stable = raw[raw.version == "stable"]
-    df = canary.merge(stable, on=["run_id", "window"], suffixes=("_c", "_s"))
-
+def compute_features(df):
+    """Add the 11 feature columns to a merged canary/stable table (columns ending _c and _s)."""
     df["error_rate_diff"] = df.errors_c / df.requests_c - df.errors_s / df.requests_s
     df["p95_ratio"] = df.p95_ms_c / df.p95_ms_s
     df["p50_ratio"] = df.p50_ms_c / df.p50_ms_s
@@ -35,7 +29,17 @@ def main():
         d = ec / rc - es / rs
         diffs.append(d.where((rc >= 10) & (rs >= 10)))   # too few requests → missing
     df["worst_route_error_diff"] = pd.concat(diffs, axis=1).max(axis=1)
+    return df
 
+
+def main():
+    raw = pd.read_csv("agents/classifier/data/raw_windows.csv")
+    canary = raw[raw.version == "canary"]
+    stable = raw[raw.version == "stable"]
+    df = canary.merge(stable, on=["run_id", "window"], suffixes=("_c", "_s"))
+
+    df = compute_features(df)
+    
     df = df[(df.requests_c > 0) & (df.requests_s > 0)]
     df = df.dropna(subset=["label_c"])
     df = df.rename(columns={"label_c": "label"})

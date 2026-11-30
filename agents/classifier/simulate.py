@@ -1,6 +1,7 @@
+import os
+
 import numpy as np
 import pandas as pd
-import os
 
 STEPS = [10, 25, 50, 100]          # Sang Ah's canary weights (%)
 WINDOWS_PER_STEP = 2               # 2 one-minute windows per step → 8 windows per run

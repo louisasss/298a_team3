@@ -1,24 +1,22 @@
 import json
+import os
 import platform
 import time
-import os
 
+import matplotlib
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import joblib
 
+matplotlib.use("Agg")
+import joblib
+import matplotlib.pyplot as plt
+from features import FEATURES
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score
 from sklearn.model_selection import ParameterGrid
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-
-
-from features import FEATURES
 
 DATA = "agents/classifier/data"
 

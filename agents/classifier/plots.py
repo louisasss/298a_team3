@@ -12,7 +12,6 @@ matplotlib.use("Agg")  # save images without a screen (dev container)
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-
 from features import FEATURES
 
 DATA = "agents/classifier/data"

@@ -52,10 +52,10 @@ def make_client(config, mode):
     )
 
 
-def run_agent(mode, input_data, client, config, tools, tool_definitions, static_decision=None, log_path=None):
+def run_agent(mode, input_data, client, config, tools, tool_definitions, static_decision=None, log_path=None, extra=None):
     def finish(output, loop_result):
         if log_path:
-            record = build_record(mode, config, output, loop_result, static_decision)
+            record = build_record(mode, config, output, loop_result, static_decision, extra)
             write_record(log_path, record)
         return output, loop_result
     

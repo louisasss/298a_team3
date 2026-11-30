@@ -1,8 +1,17 @@
 import json
+import os
 
+from anthropic_client import AnthropicClient
 from log import build_record, write_record
 from loop import run_loop
-from validate import INPUT_SCHEMAS, build_fallback, is_valid, parse_output
+from validate import (
+    INPUT_SCHEMAS,
+    OUTPUT_SCHEMAS,
+    build_fallback,
+    is_valid,
+    load_schema,
+    parse_output,
+)
 
 SYSTEM_PROMPTS = {
     "analysis": (
@@ -26,6 +35,22 @@ SYSTEM_PROMPTS = {
         "watch is required and at most 300 characters; commit_shas lists at most 10 unique 40-character commit SHAs."
     ),
 }
+
+
+def make_client(config, mode):
+    """Build the LLM client named in the config, with the API key from the environment."""
+    model = config["model"]
+    if model["provider"] != "anthropic":
+        raise ValueError(f"unsupported provider: {model['provider']}")
+    api_key = os.environ.get(model["api_key_env"])
+    if not api_key:
+        raise ValueError(f"environment variable {model['api_key_env']} is not set")
+    return AnthropicClient(
+        model=model["name"],
+        api_key=api_key,
+        output_schema=load_schema(OUTPUT_SCHEMAS[mode]),
+    )
+
 
 def run_agent(mode, input_data, client, config, tools, tool_definitions, static_decision=None, log_path=None):
     def finish(output, loop_result):

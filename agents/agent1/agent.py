@@ -11,8 +11,20 @@ SYSTEM_PROMPTS = {
         "Rules for your answer: fallback_used is always false; do not include fallback_reason; "
         "confidence is always a number from 0 to 1, never null; reason is at most 300 characters."
     ),
-    "ci_pr": "You review every pull request. Use the tools to check the PR's code changes and test results, then answer with an advisory PR comment that does not block merging in JSON format matching the ci_output schema.",
-    "ci_release": "You summarize all changes between the last deploy and the release commit. Use the tools to investigate all changes since the last deploy, then answer with JSON matching the release_brief schema",
+    "ci_pr": (
+        "You review every pull request. Use the tools to check the PR's code changes and test results, "
+        "then answer with an advisory PR comment, which does not block merging, as JSON matching the ci_output schema. "
+        "Rules for your answer: fallback_used is always false; do not include fallback_reason; "
+        "risk_level is low, medium or high, never unknown; endpoints_touched lists at most 10 unique paths, each starting with /; "
+        "watch is required and at most 300 characters."
+    ),
+    "ci_release": (
+        "You summarize all changes between the last deploy and the release commit. "
+        "Use the tools to investigate all changes since the last deploy, then answer with JSON matching the release_brief schema. "
+        "Rules for your answer: fallback_used is always false; do not include fallback_reason; "
+        "risk_level is low, medium or high, never unknown; endpoints_touched lists at most 10 unique paths, each starting with /; "
+        "watch is required and at most 300 characters; commit_shas lists at most 10 unique 40-character commit SHAs."
+    ),
 }
 
 def run_agent(mode, input_data, client, config, tools, tool_definitions, static_decision=None, log_path=None):

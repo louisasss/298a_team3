@@ -1,5 +1,6 @@
 import json
 
+import anthropic
 from llm import LLMResponse, ToolCall
 
 
@@ -43,3 +44,28 @@ def from_anthropic_response(response):
         output_tokens=response.usage.output_tokens
     )
 
+
+class AnthropicClient:
+    def __init__(self, model, api_key, output_schema, max_tokens=1024, timeout=30):
+        self.client = anthropic.Anthropic(api_key=api_key, timeout=timeout)
+        self.model = model
+        self.output_schema = output_schema
+        self.max_tokens = max_tokens
+
+    def complete(self, messages, tools):
+        system, api_messages = to_anthropic_messages(messages)
+        request = {
+            "model": self.model,
+            "max_tokens": self.max_tokens,
+            "messages": api_messages,
+            "output_config": {"format": {"type": "json_schema", "schema": self.output_schema}}, #from anthropic docs
+        }
+        #only add system and tools when present to avoid rejection by API
+        if system:
+            request["system"] = system
+        if tools:
+            request["tools"] = tools
+        response = self.client.messages.create(**request)
+        return from_anthropic_response(response)
+
+    

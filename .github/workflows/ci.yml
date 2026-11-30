@@ -47,4 +47,4 @@ jobs:
       - name: Install dependencies
         run: pip install -r agents/agent1/requirements.txt -r agents/classifier/requirements.txt
       - name: Run tests
-        run: python -m pytest -q agents/common/tests agents/agent1/tests agents/classifier/tests
+        run: python -m pytest -q agents/common/tests agents/agent1/tests agents/classifier/tests scoring/tests

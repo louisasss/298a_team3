@@ -8,6 +8,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import joblib
 
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
@@ -218,3 +219,11 @@ with open(f"{OUT}/compute.json", "w") as f:
 search.drop(columns="params").to_csv(f"{OUT}/hp_search.csv", index=False)
 report.to_csv(f"{OUT}/release_report.csv", index=False)
 print(f"Results saved to {OUT}")
+
+# save the trained model for the agent's canary_classifier tool
+MODEL_PATH = f"{OUT}/canary_classifier.joblib"
+joblib.dump(
+    {"model": final, "features": FEATURES, "version": f"v0-simulated-{best['model']}"},
+    MODEL_PATH,
+)
+print(f"Model saved to {MODEL_PATH}")

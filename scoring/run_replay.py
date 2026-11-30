@@ -61,6 +61,5 @@ if __name__ == "__main__":
     results = [run_scenario(s) for s in scenarios]
     for r in results[:5]:
         print(r["scenario_id"], r["expected"], "->", r["outcome"], "at window", r["decided_at_window"])
-    correct = sum(r["outcome"] == r["expected"] for r in results if r["expected"] != "borderline")
-    scored = sum(r["expected"] != "borderline" for r in results)
-    print(f"static rule: {correct}/{scored} correct (borderline excluded)")
+    from metrics import summarize
+    print(summarize(results))

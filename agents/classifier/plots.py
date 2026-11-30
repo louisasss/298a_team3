@@ -49,7 +49,7 @@ plt.close(fig)
 # 2. Distributions: key features, healthy vs faulty windows
 key = ["p95_ratio", "p50_ratio", "error_rate_diff", "worst_route_error_diff"]
 fig, axes = plt.subplots(2, 2, figsize=(10, 7))
-for ax, col in zip(axes.ravel(), key):
+for ax, col in zip(axes.ravel(), key, strict=True):
     bins = np.linspace(feat[col].min(), feat[col].max(), 30)
     ax.hist(feat.loc[feat.label == 0, col], bins=bins, alpha=0.6, color=HEALTHY, label="healthy (0)")
     ax.hist(feat.loc[feat.label == 1, col], bins=bins, alpha=0.6, color=FAULTY, label="faulty (1)")

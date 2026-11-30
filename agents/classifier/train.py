@@ -225,3 +225,14 @@ joblib.dump(
     MODEL_PATH,
 )
 print(f"Model saved to {MODEL_PATH}")
+
+# save which runs went into each split, so evaluation can avoid runs the model was trained on
+splits = {
+    "train": sorted(train_ids),
+    "val": sorted(val_ids),
+    "test": sorted(test_ids),
+    "held_out": sorted(held_out.run_id.unique().tolist()),
+}
+with open(f"{OUT}/splits.json", "w", encoding="utf-8") as f:
+    json.dump(splits, f, indent=2)
+print(f"Splits saved to {OUT}/splits.json")

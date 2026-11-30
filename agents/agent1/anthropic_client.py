@@ -3,6 +3,17 @@ import json
 import anthropic
 from llm import LLMResponse, ToolCall
 
+UNSUPPORTED_KEYWORDS = {"if", "then", "else", "not", "minimum", "maximum", "maxLength", "minLength", "maxItems", "uniqueItems"}
+
+
+def simplify_schema(schema):
+    """Copy of a JSON schema without keywords structured outputs don't support."""
+    if isinstance(schema, dict):
+        return {key: simplify_schema(value) for key, value in schema.items() if key not in UNSUPPORTED_KEYWORDS}
+    if isinstance(schema, list):
+        return [simplify_schema(item) for item in schema]
+    return schema
+
 
 def to_anthropic_messages(messages):
     """Translate message for anthropic"""
@@ -49,7 +60,7 @@ class AnthropicClient:
     def __init__(self, model, api_key, output_schema, max_tokens=1024, timeout=30):
         self.client = anthropic.Anthropic(api_key=api_key, timeout=timeout)
         self.model = model
-        self.output_schema = output_schema
+        self.output_schema = simplify_schema(output_schema)
         self.max_tokens = max_tokens
 
     def complete(self, messages, tools):

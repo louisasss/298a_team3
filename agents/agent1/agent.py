@@ -5,7 +5,12 @@ from loop import run_loop
 from validate import INPUT_SCHEMAS, build_fallback, is_valid, parse_output
 
 SYSTEM_PROMPTS = {
-    "analysis": "You judge canary releases. Use the tools to check the canary, then answer with JSON matching the analysis_output schema.",
+    "analysis": (
+        "You judge canary releases. Use the tools to check the canary against stable, "
+        "then answer with JSON matching the analysis_output schema. "
+        "Rules for your answer: fallback_used is always false; do not include fallback_reason; "
+        "confidence is always a number from 0 to 1, never null; reason is at most 300 characters."
+    ),
     "ci_pr": "You review every pull request. Use the tools to check the PR's code changes and test results, then answer with an advisory PR comment that does not block merging in JSON format matching the ci_output schema.",
     "ci_release": "You summarize all changes between the last deploy and the release commit. Use the tools to investigate all changes since the last deploy, then answer with JSON matching the release_brief schema",
 }

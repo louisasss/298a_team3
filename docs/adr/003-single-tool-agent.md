@@ -17,7 +17,7 @@ Our project involves developing a single tool-using agent in a CI/CD pipeline to
 ## Decision
 **Model is a configuration value:** We read the model from configuration file rather than hard coding to allow us to test and compare multiple models for best performance. The same config mechanism is used in both stages of agent implementation. Changing the model must only require a config change, not a code change. 
 
-**Model selection by evaluation, not yet decided:** We will select our model by running each candidate on the same recorded scenarios and recording correct decisions vs expected outcome, valid JSON rate, seconds per decision, tokens per decision, and cost per decision. We selected two candidate models, one small tier model and one mid-tier model. We eliminated large tier models from our model candidates because the logic performed is not overly complex and the size of the model relates to speed which is one of our decision drivers. The recorded scenarios will come from the replay mode created with work from Linear Issue T3-93: Build the shared read-only tools and fallback logic. Candidate comparison table will be added to ADR when decision is made by team.
+**Model selection by evaluation:** We will select our model by running each candidate on the same recorded scenarios and recording correct decisions vs expected outcome, valid JSON rate, seconds per decision, tokens per decision, and cost per decision. We selected two candidate models, one small tier model and one mid-tier model, Anthropic Claude Haiku 5.5 and Anthropic Claude Sonnet 5.5. We eliminated large tier models from our model candidates because the logic performed is not overly complex and the size of the model relates to speed which is one of our decision drivers. We chose to compare models from a single provider to isolate the effects of model size. The recorded scenarios will come from the replay mode created with work from Linear Issue T3-93: Build the shared read-only tools and fallback logic. 
 
 ## Tools
 All tools are read-only. No tool can write to the cluster, the repository, or Prometheus. 
@@ -46,7 +46,7 @@ All tools are read-only. No tool can write to the cluster, the repository, or Pr
 * **Timing chain constraint:** agent deadline (30 s) < Web provider timeoutSeconds (35 s, D02) < analysis interval (60 s, D03, proposed; Pragya to confirm).
 
 **Fallback:**
-Fallback is triggered by one of five failure types: model error, time budget exceeded, invalid output, another budget exceeded (tokens, cost or tool calls), or a tool failure. 
+Fallback is triggered by one of five failure types: model error, time budget exceeded, invalid output, another budget exceeded (tokens, cost or tool calls), or a tool failure. Invalid input is checked before the agent runs and also falls back, with reason `invalid_input`.
 
 * At the CI stage when fallback occurs the PR proceeds with an "agent unavailable" comment attached, so the reviewers know there is no agent input. If the release brief generation fails, the release still proceeds with the brief marked unavailable. 
 * In the analysis stage fallback returns the static check's results if there is data. If there is no data to make a decision with using the static results, fallback returns inconclusive which pauses the rollout at its current step until manually reviewed by a human who promotes or aborts the release.

@@ -1,6 +1,6 @@
 {
   "decision": "inconclusive",
-  "reason": "Agent exceeded its time budget.",
+  "reason": "Agent exceeded its token, cost or tool-call budget.",
   "confidence": null,
   "fallback_used": true,
   "fallback_reason": "budget_exceeded"

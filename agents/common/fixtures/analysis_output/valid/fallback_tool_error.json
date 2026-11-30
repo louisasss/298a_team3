@@ -1,6 +1,6 @@
 {
   "decision": "inconclusive",
-  "reason": "Agent exceeded its tool budget.",
+  "reason": "A tool call failed, so the agent stopped.",
   "confidence": null,
   "fallback_used": true,
   "fallback_reason": "tool_error"

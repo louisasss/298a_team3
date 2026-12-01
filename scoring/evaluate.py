@@ -17,10 +17,13 @@ MODELS = {  # API model ID and price per million tokens (input, output)
     "haiku": ("claude-haiku-5-5", 0.10, 0.50),
     "sonnet": ("claude-sonnet-5-5", 2.00, 10.00),
 }
+SCENARIO_SETS = {
+    "dev": SCENARIOS.parent / "scenarios_dev.json",   # prompt tuning
+    "eval": SCENARIOS,                                # final numbers only
+}
 
-
-def run_config(name, judge, model, include_classifier, repeats, workers, limit):
-    scenarios = json.loads(SCENARIOS.read_text())[:limit]
+def run_config(name, judge, model, include_classifier, repeats, workers, limit, scenario_set):
+    scenarios = json.loads(SCENARIO_SETS[scenario_set].read_text())[:limit]
     out = RESULTS / name
     out.mkdir(parents=True, exist_ok=True)
 
@@ -69,5 +72,6 @@ if __name__ == "__main__":
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--limit", type=int, default=None, help="only the first N scenarios (for a quick test)")
+    parser.add_argument("--set", choices=sorted(SCENARIO_SETS), default="dev", help="dev for tuning, eval for final numbers")
     args = parser.parse_args()
-    run_config(args.name, args.judge, args.model, not args.no_classifier, args.repeats, args.workers, args.limit)
+    run_config(args.name, args.judge, args.model, not args.no_classifier, args.repeats, args.workers, args.limit, args.set)

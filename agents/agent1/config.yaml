@@ -23,5 +23,5 @@ budgets:
   analysis:
     max_seconds: 30
     max_tool_calls: 10
-    max_tokens: 12000
-    max_cost_usd: 0.035
+    max_tokens: 20000 # dev runs: trend checks used 12,000-14,000 (Dec 2)
+    max_cost_usd: 0.06 # 20,000 tokens at Sonnet prices

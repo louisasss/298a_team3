@@ -1,0 +1,722 @@
+[
+  {
+    "scenario_id": "run0009",
+    "expected": "promote",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "promote",
+    "decided_at_window": 5,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 5,
+        "decision": "promote",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0011",
+    "expected": "abort",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "abort",
+    "decided_at_window": 0,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "abort",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0015",
+    "expected": "abort",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "abort",
+    "decided_at_window": 5,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 5,
+        "decision": "abort",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0023",
+    "expected": "abort",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "abort",
+    "decided_at_window": 0,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "abort",
+        "static": "abort"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0031",
+    "expected": "borderline",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "promote",
+    "decided_at_window": 5,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 5,
+        "decision": "promote",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0032",
+    "expected": "borderline",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "abort",
+    "decided_at_window": 2,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "abort",
+        "static": "abort"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0043",
+    "expected": "abort",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "abort",
+    "decided_at_window": 0,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "abort",
+        "static": "abort"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0048",
+    "expected": "abort",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "abort",
+    "decided_at_window": 4,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "abort",
+        "static": "abort"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0057",
+    "expected": "abort",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "abort",
+    "decided_at_window": 4,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "abort",
+        "static": "abort"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0060",
+    "expected": "promote",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "abort",
+    "decided_at_window": 0,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "abort",
+        "static": "abort"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0061",
+    "expected": "promote",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "promote",
+    "decided_at_window": 5,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 5,
+        "decision": "promote",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0062",
+    "expected": "promote",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "promote",
+    "decided_at_window": 5,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 5,
+        "decision": "promote",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0083",
+    "expected": "abort",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "abort",
+    "decided_at_window": 0,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "abort",
+        "static": "abort"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0084",
+    "expected": "abort",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "abort",
+    "decided_at_window": 0,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "abort",
+        "static": "abort"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0134",
+    "expected": "promote",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "promote",
+    "decided_at_window": 5,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 5,
+        "decision": "promote",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0139",
+    "expected": "promote",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "promote",
+    "decided_at_window": 5,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 5,
+        "decision": "promote",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0145",
+    "expected": "promote",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "promote",
+    "decided_at_window": 5,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 5,
+        "decision": "promote",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0149",
+    "expected": "promote",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "promote",
+    "decided_at_window": 5,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 5,
+        "decision": "promote",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0151",
+    "expected": "promote",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "promote",
+    "decided_at_window": 5,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 5,
+        "decision": "promote",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0157",
+    "expected": "promote",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "promote",
+    "decided_at_window": 5,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 5,
+        "decision": "promote",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0158",
+    "expected": "promote",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "promote",
+    "decided_at_window": 5,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 5,
+        "decision": "promote",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0175",
+    "expected": "promote",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "promote",
+    "decided_at_window": 5,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 1,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 2,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 3,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 4,
+        "decision": "promote",
+        "static": "promote"
+      },
+      {
+        "window": 5,
+        "decision": "promote",
+        "static": "promote"
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0177",
+    "expected": "promote",
+    "judge": "agent",
+    "include_classifier": true,
+    "outcome": "abort",
+    "decided_at_window": 0,
+    "decisions": [
+      {
+        "window": 0,
+        "decision": "abort",
+        "static": "promote"
+      }
+    ]
+  }
+]

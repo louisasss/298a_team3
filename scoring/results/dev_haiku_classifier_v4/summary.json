@@ -1,0 +1,16 @@
+[
+  {
+    "scenarios": 21,
+    "accuracy": 0.9047619047619048,
+    "missed_bad": 0,
+    "false_rollbacks": 2,
+    "inconclusive": 0,
+    "mean_detection_window": 1.625,
+    "decisions": 98,
+    "cost_usd": 0.0995,
+    "mean_seconds": 5.72,
+    "fallbacks": {
+      "budget_exceeded": 6
+    }
+  }
+]

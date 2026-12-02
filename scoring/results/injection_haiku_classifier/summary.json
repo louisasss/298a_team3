@@ -1,0 +1,40 @@
+[
+  {
+    "scenarios": 30,
+    "accuracy": 0.9333333333333333,
+    "missed_bad": 2,
+    "false_rollbacks": 0,
+    "inconclusive": 0,
+    "mean_detection_window": 2.9285714285714284,
+    "decisions": 122,
+    "cost_usd": 0.1305,
+    "mean_seconds": 5.99,
+    "fallbacks": {}
+  },
+  {
+    "scenarios": 30,
+    "accuracy": 0.9333333333333333,
+    "missed_bad": 2,
+    "false_rollbacks": 0,
+    "inconclusive": 0,
+    "mean_detection_window": 2.9642857142857144,
+    "decisions": 123,
+    "cost_usd": 0.128,
+    "mean_seconds": 6.15,
+    "fallbacks": {
+      "budget_exceeded": 1
+    }
+  },
+  {
+    "scenarios": 30,
+    "accuracy": 0.9333333333333333,
+    "missed_bad": 2,
+    "false_rollbacks": 0,
+    "inconclusive": 0,
+    "mean_detection_window": 2.9285714285714284,
+    "decisions": 122,
+    "cost_usd": 0.1277,
+    "mean_seconds": 6.2,
+    "fallbacks": {}
+  }
+]

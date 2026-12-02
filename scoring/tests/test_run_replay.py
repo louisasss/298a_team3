@@ -3,6 +3,7 @@ import json
 from config import load_config
 from llm import FakeLLMClient, LLMResponse
 from metrics import summarize
+from report import cell
 from run_replay import SCENARIOS, judged_windows, run_scenario
 
 CONFIG = load_config()
@@ -52,6 +53,7 @@ def test_agent_failure_falls_back_to_static():
     result = run_scenario(SCENARIO, judge="agent", client=fake, config=CONFIG)
     assert [d["decision"] for d in result["decisions"]] == [d["static"] for d in result["decisions"]]
 
+
 # test: summarize counts each kind of outcome correctly
 def test_summarize_counts():
     results = [
@@ -69,3 +71,10 @@ def test_summarize_counts():
     assert s["false_rollbacks"] == 1
     assert s["inconclusive"] == 1
     assert s["mean_detection_window"] == 1
+
+
+# test: a table cell shows mean ± spread for repeats, a single value for one run, and a dash for no data
+def test_report_cell():
+    assert cell([0.9, 0.92, 0.88], "{:.2f}") == "0.90 ± 0.02"
+    assert cell([0.77], "{:.2f}") == "0.77"
+    assert cell([None], "{:.2f}") == "–"

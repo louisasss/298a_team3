@@ -1,4 +1,7 @@
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent.parent))
+ROOT = Path(__file__).parent.parent.parent
+sys.path.insert(0, str(ROOT / "scoring"))
+sys.path.insert(0, str(ROOT / "agents" / "agent1"))
+sys.path.insert(0, str(ROOT / "agents" / "common"))

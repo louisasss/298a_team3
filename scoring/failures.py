@@ -117,6 +117,7 @@ def main():
     if not rows:
         print("No failures found.")
         return
+    rows.sort(key=lambda r: (r["scenario_id"], r["run"], r["repeat"]))
     with open(args.out, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()

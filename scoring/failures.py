@@ -7,7 +7,7 @@ from pathlib import Path
 RESULTS = Path(__file__).parent / "results"
 SCENARIOS = Path(__file__).parent.parent / "agents" / "common" / "replay" / "scenarios.json"
 SCENARIOS_DEV = SCENARIOS.parent / "scenarios_dev.json"
-
+LABELS = Path(__file__).parent / "failure_labels.csv"
 
 def load_scenarios():
     """Map each scenario_id to its scenario (fault, severity, run_class, ...), from both the eval and dev sets."""
@@ -16,6 +16,17 @@ def load_scenarios():
         for s in json.loads(path.read_text()):
             scenarios[s["scenario_id"]] = s
     return scenarios
+
+
+def load_labels(path):
+    """Hand-made categories: {(scenario_id, failure): {"category": ..., "notes": ...}}. Empty if the file doesn't exist yet."""
+    if not path.exists():
+        return {}
+    labels = {}
+    with open(path, newline="") as f:
+        for row in csv.DictReader(f):
+            labels[(row["scenario_id"], row["failure"])] = row
+    return labels
 
 
 def load_records(name):
@@ -83,9 +94,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("names", nargs="+", help="run folders under scoring/results")
     parser.add_argument("--out", default=str(RESULTS / "failures.csv"))
+    parser.add_argument("--labels", default=str(LABELS), help="your hand-made category labels")
     args = parser.parse_args()
     
     scenarios = load_scenarios()
+    labels = load_labels(Path(args.labels))
     rows = []
     for name in args.names:
         for group in group_releases(load_records(name)).values():
@@ -96,7 +109,9 @@ def main():
             row = to_row(name, last, label, scenarios[last["scenario_id"]])
             row["windows_judged"] = len(group)
             row["wrong_windows"] = sum(failure_type(r) is not None for r in group)
-            row["category"] = ""
+            known = labels.get((last["scenario_id"], label), {})
+            row["category"] = known.get("category", "")
+            row["notes"] = known.get("notes", "")
             rows.append(row)
     
     if not rows:

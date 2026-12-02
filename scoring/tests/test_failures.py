@@ -1,4 +1,4 @@
-from failures import failure_type
+from failures import failure_type, group_releases
 
 
 def make_record(result="promote", expected="promote", fallback_used=False, fallback_reason=None):
@@ -41,3 +41,15 @@ def test_borderline_not_failure():
 # Pausing the rollout for a human is always a failure in replay, where every window has data.
 def test_inconclusive():
     assert failure_type(make_record(result="inconclusive")) == "inconclusive"
+
+
+# Records from different repeats stay in separate releases, and each release is sorted by window, so the last record is the one that decided the release.
+def test_group_releases_splits_repeats_and_sorts_windows():
+    records = [
+        {"repeat": 1, "scenario_id": "run0001", "window": 1},
+        {"repeat": 2, "scenario_id": "run0001", "window": 0},
+        {"repeat": 1, "scenario_id": "run0001", "window": 0},
+    ]
+    releases = group_releases(records)
+    assert len(releases) == 2
+    assert [r["window"] for r in releases[(1, "run0001")]] == [0, 1]

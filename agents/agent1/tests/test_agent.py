@@ -132,3 +132,22 @@ def test_fallback_is_logged(tmp_path):
     assert record["result"] == "abort"
     assert record["fallback_reason"] == "model_error"
     assert record["static_decision"] == "abort"
+
+
+# test: extra fields (like the scenario) reach the log record
+def test_extra_fields_are_logged(tmp_path):
+    log_path = tmp_path / "log.jsonl"
+    fake = FakeLLMClient([LLMResponse(text=GOOD_ANSWER)])
+    run_agent(
+        mode="analysis",
+        input_data=GOOD_INPUT,
+        client=fake,
+        config=CONFIG,
+        tools={},
+        tool_definitions=[],
+        log_path=log_path,
+        extra={"scenario_id": "run0014", "window": 3},
+    )
+    record = json.loads(log_path.read_text().splitlines()[0])
+    assert record["scenario_id"] == "run0014"
+    assert record["window"] == 3

@@ -38,8 +38,10 @@ All tools are read-only. No tool can write to the cluster, the repository, or Pr
 | --- | --- | --- | --- | --- |
 | Max seconds | 120 | 90 | 30 | D01, D04 |
 | Max tool calls | 8 | 8 | 10 | D26 |
-| Max tokens | 12000 | 15000 | 12000 | D26 |
-| Max cost (USD) | 0.035 | 0.035 | 0.035 | D26 |
+| Max tokens | 12000 | 15000 | 20000 | D26 |
+| Max cost (USD) | 0.035 | 0.035 | 0.06 | D26 |
+
+The analysis token and cost budgets were raised after dev-set replay runs (Dec 2): decisions that checked the trend across windows used 12,000-14,000 tokens. Before the full Sonnet evaluation, a smoke test on 6 dev scenarios (1 repeat, Dec 2) checked timing and cost at Sonnet speed and prices: no fallbacks, a mean of 5.3 s per decision (slowest 7.17658 s) and about $0.017 per decision, so the budgets were kept unchanged for the Sonnet comparison.
 
 * **Basis:** initial estimates from reasoning: model turns × seconds per turn, tokens per turn, and margin. To be revised after measuring with replay mode.
 * **Cost:** a single ceiling at mid-tier prices ($2 / $10 per million tokens). Small-tier models cost about 20× less, around $0.002 at worst.

@@ -10,7 +10,6 @@ from ci_tools import CI_TOOL_DEFINITIONS, make_ci_tools  # noqa: E402
 from config import load_config  # noqa: E402
 from validate import build_fallback  # noqa: E402
 
-
 MARKER = "<!-- agent1-ci-review -->"  # hidden tag so the workflow can find and update its own comment
 
 

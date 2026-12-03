@@ -47,3 +47,10 @@ def test_answer_schema_requires_watch_in_ci_modes():
 def test_answer_schema_leaves_full_schema_unchanged():
     answer_schema("ci_pr")
     assert "fallback_reason" in load_schema("ci_output")["properties"]
+
+
+# A release brief must say whether it is partial and which model wrote it.
+def test_answer_schema_requires_release_fields():
+    required = answer_schema("ci_release")["required"]
+    assert "partial_brief" in required
+    assert "llm_name" in required

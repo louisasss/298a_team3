@@ -123,8 +123,9 @@ def test_read_test_results_caps_failures(tmp_path):
 
 # The model sees exactly the tools that exist: every definition has a function, and every function a definition.
 def test_ci_tool_names_match_definitions():
-    tools = make_ci_tools({"base_sha": "a" * 40, "head_sha": "b" * 40})
-    assert sorted(tools) == sorted(d["name"] for d in CI_TOOL_DEFINITIONS)
+    pr_tools = make_ci_tools({"base_sha": "a" * 40, "head_sha": "b" * 40})
+    release_tools = make_ci_tools({"ci_agent_produces": "release_brief", "base_sha": "a" * 40, "head_sha": "b" * 40})
+    assert sorted({*pr_tools, *release_tools}) == sorted(d["name"] for d in CI_TOOL_DEFINITIONS)
 
 
 # git_diff is bound to the input's SHAs, so the model needs no arguments.
@@ -176,3 +177,11 @@ def test_commit_log_caps_commits(tmp_path):
     result = commit_log(base, head, repo=str(repo))
     assert len(result["commits"]) == MAX_COMMITS
     assert result["more_commits"] == 3
+
+
+# A release brief gets the commit log instead of a test report (the release input has no report).
+def test_ci_tools_per_mode():
+    pr_tools = make_ci_tools({"base_sha": "a" * 40, "head_sha": "b" * 40})
+    release_tools = make_ci_tools({"ci_agent_produces": "release_brief", "base_sha": "a" * 40, "head_sha": "b" * 40})
+    assert sorted(pr_tools) == ["git_diff", "test_results"]
+    assert sorted(release_tools) == ["commit_log", "git_diff"]

@@ -81,6 +81,11 @@ def make_ci_tools(input_data, repo="."):
             return {"available": False, "reason": "no test report for this run"}
         return read_test_results(path)
 
+    def commit_log_tool():
+        return commit_log(input_data["base_sha"], input_data["head_sha"], repo)
+
+    if input_data.get("ci_agent_produces") == "release_brief":
+        return {"git_diff": git_diff_tool, "commit_log": commit_log_tool}
     return {"git_diff": git_diff_tool, "test_results": test_results_tool}
 
 
@@ -98,6 +103,14 @@ CI_TOOL_DEFINITIONS = [
         "description": (
             "Returns the test counts, the failed tests' names and messages (cut off after "
             f"{MAX_FAILURES} failures, more_failures counts the rest); it returns available: false when there's no report."
+        ),
+        "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
+    },
+    {
+        "name": "commit_log",
+        "description": (
+            "Returns the commits in this release, newest first; each commit is returned with its full SHA and subject line (cut off after "
+            f"{MAX_COMMITS} commits, more_commits counts the rest)."
         ),
         "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
     },

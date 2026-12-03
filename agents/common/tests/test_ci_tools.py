@@ -1,7 +1,14 @@
 import subprocess
 
 import pytest
-from ci_tools import MAX_DIFF_CHARS, MAX_FAILURES, git_diff, read_test_results
+from ci_tools import (
+    CI_TOOL_DEFINITIONS,
+    MAX_DIFF_CHARS,
+    MAX_FAILURES,
+    git_diff,
+    make_ci_tools,
+    read_test_results,
+)
 
 
 def git(repo, *args):
@@ -99,3 +106,35 @@ def test_read_test_results_caps_failures(tmp_path):
     result = read_test_results(write_report(tmp_path, [FAILED] * (MAX_FAILURES + 3)))
     assert len(result["failures"]) == MAX_FAILURES
     assert result["more_failures"] == 3
+
+
+# The model sees exactly the tools that exist: every definition has a function, and every function a definition.
+def test_ci_tool_names_match_definitions():
+    tools = make_ci_tools({"base_sha": "a" * 40, "head_sha": "b" * 40})
+    assert sorted(tools) == sorted(d["name"] for d in CI_TOOL_DEFINITIONS)
+
+
+# git_diff is bound to the input's SHAs, so the model needs no arguments.
+def test_ci_git_diff_uses_input_shas(tmp_path):
+    repo, base, head = make_repo(tmp_path, {"app.py": "print('hi')\n"})
+    tools = make_ci_tools({"base_sha": base, "head_sha": head}, repo=str(repo))
+    assert tools["git_diff"]()["files_changed"] == ["app.py"]
+
+
+# No report path in the input: the agent is told, instead of the review failing.
+def test_ci_test_results_without_path():
+    tools = make_ci_tools({"base_sha": "a" * 40, "head_sha": "b" * 40})
+    assert tools["test_results"]()["available"] is False
+
+# A path to a report that doesn't exist (e.g. the tests crashed first): same as no report.
+def test_ci_test_results_missing_file(tmp_path):
+    tools = make_ci_tools({"base_sha": "a" * 40, "head_sha": "b" * 40, "test_results_path": str(tmp_path / "missing.xml")})
+    assert tools["test_results"]()["available"] is False
+
+
+# A real report is read and summarized.
+def test_ci_test_results_reads_report(tmp_path):
+    path = write_report(tmp_path, [PASSED, FAILED])
+    tools = make_ci_tools({"base_sha": "a" * 40, "head_sha": "b" * 40, "test_results_path": str(path)})
+    assert tools["test_results"]()["failed"] == 1
+

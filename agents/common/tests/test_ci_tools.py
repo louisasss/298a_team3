@@ -1,7 +1,7 @@
 import subprocess
 
 import pytest
-from ci_tools import MAX_DIFF_CHARS, git_diff
+from ci_tools import MAX_DIFF_CHARS, MAX_FAILURES, git_diff, read_test_results
 
 
 def git(repo, *args):
@@ -57,3 +57,45 @@ def test_git_diff_unknown_sha_raises(tmp_path):
     repo, base, head = make_repo(tmp_path, {"app.py": "print('hi')\n"})
     with pytest.raises(subprocess.CalledProcessError):
         git_diff("0" * 40, head, repo=str(repo))
+
+
+def write_report(tmp_path, cases):
+    """A JUnit XML report with the given <testcase> elements; returns its path."""
+    path = tmp_path / "report.xml"
+    path.write_text(f'<testsuites><testsuite name="pytest">{"".join(cases)}</testsuite></testsuites>')
+    return path
+
+
+PASSED = '<testcase classname="tests.test_app" name="test_ok"/>'
+FAILED = '<testcase classname="tests.test_app" name="test_bad"><failure message="assert 404 == 200">traceback</failure></testcase>'
+ERRORED = '<testcase classname="tests.test_app" name="test_broken"><error message="fixture failed">traceback</error></testcase>'
+SKIPPED = '<testcase classname="tests.test_app" name="test_later"><skipped message="not ready"/></testcase>'
+
+
+# Each kind of result is counted under its own key.
+def test_read_test_results_counts(tmp_path):
+    result = read_test_results(write_report(tmp_path, [PASSED, FAILED, ERRORED, SKIPPED]))
+    assert result["tests"] == 4
+    assert result["failed"] == 1
+    assert result["errors"] == 1
+    assert result["skipped"] == 1
+
+
+# A failed test is listed by name with its message, not the traceback.
+def test_read_test_results_lists_failure(tmp_path):
+    result = read_test_results(write_report(tmp_path, [PASSED, FAILED]))
+    assert result["failures"] == [{"test": "tests.test_app::test_bad", "message": "assert 404 == 200"}]
+
+
+# A clean run has no failures listed.
+def test_read_test_results_all_passed(tmp_path):
+    result = read_test_results(write_report(tmp_path, [PASSED, PASSED]))
+    assert result["failures"] == []
+    assert result["more_failures"] == 0
+
+
+# Only MAX_FAILURES are listed; the rest are counted, so the agent knows how many it didn't see.
+def test_read_test_results_caps_failures(tmp_path):
+    result = read_test_results(write_report(tmp_path, [FAILED] * (MAX_FAILURES + 3)))
+    assert len(result["failures"]) == MAX_FAILURES
+    assert result["more_failures"] == 3

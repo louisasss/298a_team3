@@ -1,8 +1,9 @@
-"""Read-only tools for the CI-stage agent: what a PR changed, and how its tests went."""
+"""Read-only tools for the CI-stage agent: what a PR or release changed, and how its tests went."""
 import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+MAX_COMMITS = 10 # the release_brief schema allows at most 10 commit_shas
 MAX_DIFF_CHARS = 8000  # about 2,000 tokens; the ci_pr budget is 12,000 tokens per decision
 MAX_FAILURES = 10  # list at most 10 failed tests; a PR that breaks 200 tests shouldn't flood the agent
 MAX_MESSAGE_CHARS = 300  # first line of the assertion message, not the whole traceback
@@ -55,6 +56,19 @@ def read_test_results(path):
     }
 
 
+def commit_log(base_sha, head_sha, repo="."):
+    """The commits between two SHAs, newest first: full SHA and subject line, at most MAX_COMMITS."""
+    lines = subprocess.run(
+        ["git", "-C", repo, "log", "--format=%H %s", f"{base_sha}..{head_sha}"],
+        capture_output=True, text=True, check=True,
+    ).stdout.splitlines()
+    commits = [{"sha": line[:40], "subject": line[41:]} for line in lines]
+    return {
+        "commits": commits[:MAX_COMMITS],
+        "more_commits": max(0, len(commits) - MAX_COMMITS),
+    }
+
+
 def make_ci_tools(input_data, repo="."):
     """The CI tools, bound to one ci_input: the model calls them without arguments."""
 
@@ -82,8 +96,8 @@ CI_TOOL_DEFINITIONS = [
     {
         "name": "test_results",
         "description": (
-            "Returns the test counts, the failed test' names and messages (cut off after "
-            f"{MAX_FAILURES} failures, at most 10; more_failures counts the rest); it returns available: false when there's no report."
+            "Returns the test counts, the failed tests' names and messages (cut off after "
+            f"{MAX_FAILURES} failures, more_failures counts the rest); it returns available: false when there's no report."
         ),
         "input_schema": {"type": "object", "properties": {}, "additionalProperties": False},
     },

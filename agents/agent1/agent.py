@@ -44,11 +44,12 @@ SYSTEM_PROMPTS = {
 
 
 def answer_schema(mode):
-    """The schema the model must answer with: without fallback_reason (only the fallback code sets it), and with watch required where it exists."""
+    """The schema the model must answer with: without fallback_reason (only the fallback code sets it), and with watch, partial_brief and llm_name required where they exist."""
     schema = copy.deepcopy(load_schema(OUTPUT_SCHEMAS[mode]))
     schema["properties"].pop("fallback_reason", None)
-    if "watch" in schema["properties"]:
-        schema["required"] = [*schema["required"], "watch"]
+    for field in ("watch", "partial_brief", "llm_name"):  # required in a non-fallback answer (the schema's else branch)
+        if field in schema["properties"]:
+            schema["required"] = [*schema["required"], field]
     return schema
 
 

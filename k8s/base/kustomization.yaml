@@ -7,3 +7,6 @@ resources:
   - services.yaml
   - ingress.yaml
   - servicemonitor.yaml
+  - postgres-statefulset.yaml
+  - postgres-service.yaml
+  - postgres-sealedsecret.yaml

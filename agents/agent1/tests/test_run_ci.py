@@ -1,6 +1,8 @@
+import json
 import subprocess
 
-from run_ci import MARKER, add_release_facts, format_comment
+import yaml
+from run_ci import MARKER, add_release_facts, brief_configmap, format_comment
 
 VERDICT = {
     "risk_level": "medium",
@@ -77,3 +79,12 @@ def test_release_facts_keep_judgment(tmp_path):
     brief = add_release_facts(dict(WRONG), {"base_sha": base, "head_sha": head}, CONFIG, repo=str(tmp_path))
     assert brief["risk_level"] == "low"
     assert brief["watch"] == "x"
+
+
+# The ConfigMap is valid Kubernetes YAML: every data value is a string, and the full brief can be read back.
+def test_brief_configmap(tmp_path):
+    configmap = yaml.safe_load(yaml.safe_dump(brief_configmap(WRONG)))
+    assert configmap["kind"] == "ConfigMap"
+    assert all(isinstance(value, str) for value in configmap["data"].values())
+    assert json.loads(configmap["data"]["brief.json"]) == WRONG
+    assert configmap["data"]["fallback_used"] == "false"

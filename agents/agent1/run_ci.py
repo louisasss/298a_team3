@@ -4,6 +4,8 @@ import json
 import sys
 from pathlib import Path
 
+import yaml
+
 sys.path.insert(0, str(Path(__file__).parent.parent / "common"))
 from agent import make_client, run_agent  # noqa: E402
 from ci_tools import CI_TOOL_DEFINITIONS, commit_log, git_diff, make_ci_tools  # noqa: E402
@@ -11,6 +13,15 @@ from config import load_config  # noqa: E402
 from validate import build_fallback  # noqa: E402
 
 MARKER = "<!-- agent1-ci-review -->"  # hidden tag so the workflow can find and update its own comment
+
+
+def _block_style(dumper, text):
+    """Write multi-line strings as readable YAML blocks (|) instead of one escaped line."""
+    style = "|" if "\n" in text else None
+    return dumper.represent_scalar("tag:yaml.org,2002:str", text, style=style)
+
+
+yaml.add_representer(str, _block_style, Dumper=yaml.SafeDumper)
 
 
 def format_comment(output):
@@ -44,6 +55,21 @@ def add_release_facts(brief, input_data, config, repo="."):
     return brief
 
 
+def brief_configmap(brief):
+    """The release brief as a Kubernetes ConfigMap for the overlay; readable with kubectl get configmap release-brief -o yaml."""
+    return {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {"name": "release-brief"},
+        "data": {
+            "brief.json": json.dumps(brief, indent=2),
+            "risk_level": brief["risk_level"],
+            "release_sha": brief["release_sha"],
+            "fallback_used": str(brief["fallback_used"]).lower(), # "true" or "false"
+        },
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=["pr", "release"], default="pr", help="review a pull request, or brief a release")
@@ -53,9 +79,11 @@ def main():
     parser.add_argument("--pr-number", type=int, help="pr mode: the pull request number")
     parser.add_argument("--out", default="verdict.json", help="where to write the JSON verdict or brief")
     parser.add_argument("--comment", default="comment.md", help="pr mode: where to write the PR comment")
+    parser.add_argument("--configmap", help="release mode: where to write the brief as a Kubernetes ConfigMap (YAML)")
     parser.add_argument("--log", help="decision log (JSON Lines); not written if omitted")
     args = parser.parse_args()
 
+    # set up input for current mode
     if args.mode == "pr":
         if args.test_results is None or args.pr_number is None:
             parser.error("--test-results and --pr-number are required in pr mode")
@@ -74,6 +102,7 @@ def main():
     tools = make_ci_tools(input_data)
     definitions = [d for d in CI_TOOL_DEFINITIONS if d["name"] in tools] #filter to only show model tools from that mode
 
+    # run the agent or fall back if agent can't run
     config = load_config()
     try:
         client = make_client(config, agent_mode)
@@ -86,10 +115,14 @@ def main():
     if args.mode == "release" and not output["fallback_used"]:
         output = add_release_facts(output, input_data, config)
 
+    # write results
     Path(args.out).write_text(json.dumps(output, indent=2))
     if args.mode == "pr":
         Path(args.comment).write_text(format_comment(output))
+    if args.mode == "release" and args.configmap:
+        Path(args.configmap).write_text(yaml.safe_dump(brief_configmap(output), sort_keys=False))
     print(f"{agent_mode}: risk {output['risk_level']}, fallback {output['fallback_used']}")
+
 
 
 if __name__ == "__main__":

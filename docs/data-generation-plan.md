@@ -1,5 +1,9 @@
 # Data Generation Plan
 
+**Date:** 2026-11-10 (presented at Team Meeting 2, 2026-11-12); updated 2026-12-04
+**Author:** Louisa Stumpf
+**Linear:** T3-101
+
 ## Goal
 Generate labeled canary runs to train a classifier that predicts promote/healthy (0) or rollback/faulty (1) for each analysis window. Window length = the AnalysisTemplate window (owned by Pragya).
 
@@ -87,3 +91,19 @@ The ablation runs the single agent on the same test runs with and without the cl
 
 ## Timeline
 Data generation requires a working canary with traffic routing, load generator, and Prometheus scraping. Generation can start once team Linear issues T3-69, T3-78, T3-83 are complete and Chaos Mesh is installed in the cluster (Sang Ah owns). Data generation is expected to take ((4 fault types x 3 severity levels x 3 runs) x 7 minutes) + (5 baseline healthy runs x 7 minutes) + approx 10.5 hours of generation + 7 hours for re-runs when something breaks = 22.3 hours total. 
+
+
+## Update (Dec 4): what was implemented
+
+The plan above is the version presented at Team Meeting 2 (Nov 12). The cluster pipeline was not ready in time to generate data on it, so v0 of the classifier was trained on simulated data instead (T3-103). What changed:
+
+| Plan | Implemented |
+| --- | --- |
+| Runs generated on the cluster (ParcelPost, Chaos Mesh, load generator) | Runs simulated with `agents/classifier/simulate.py`, using the same canary steps (10/25/50/100%), fault types, severities, onsets, noise sources and per-route metrics. Real-cluster generation is planned for 298B |
+| 120 bad + 60 healthy runs | 180 simulated runs: 120 with a fault (30 per fault type) and 60 healthy. By severity, the fault runs are labeled 80 bad, 30 harmless and 10 borderline |
+| Splits by run, 65/15/20, held-out bad-config fault, leakage check | As planned: 97 train / 23 validation / 30 test runs, plus the 30 bad-config runs held out; the leakage check stops training if a run appears in two splits |
+| Labels from a frozen SLO and calibration runs | Each simulated run is labeled healthy, harmless, bad or borderline by its fault and severity (no calibration runs). Window labels follow the planned onset rule (0 before onset, onset window excluded, 1 after onset), except that borderline runs are also labeled 1 after onset for training. Borderline releases are still scored separately in the evaluation |
+| Held-out service (TBD) | Not done; ShortLink proposed as the held-out service (298B) |
+| Judges: threshold AnalysisTemplate, Mann-Whitney, classifier | Static threshold rule (`agents/common/static_check.py`) and the classifier; the Mann-Whitney judge was not built |
+| With/without-classifier ablation | Done in the agent evaluation (T3-97): accuracy 89.9% with the classifier vs 87.5% without |
+| Raw data stored outside Git | As planned: raw and derived data in `agents/classifier/data/`, not committed |

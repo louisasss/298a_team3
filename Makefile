@@ -60,8 +60,9 @@ cloud-init: cloud-validate
 cloud-plan: cloud-init
 	terraform -chdir=infra/cluster plan -var="project_id=$(GCP_PROJECT_ID)" -var="region=$(GCP_REGION)" -var="zone=$(GCP_ZONE)" -var="cluster_name=$(CLUSTER_NAME)" -var="node_service_account_email=$(NODE_SERVICE_ACCOUNT_EMAIL)" -out=tfplan
 
-cloud-apply: cloud-plan
+cloud-apply:
 	@test "$(CONFIRM_CLOUD)" = "yes" || (echo "Refusing cloud changes. Set CONFIRM_CLOUD=yes after reviewing the plan." && exit 1)
+	@test -s infra/cluster/tfplan || (echo "Run cloud-plan and review the saved plan before applying." && exit 1)
 	terraform -chdir=infra/cluster apply tfplan
 
 cloud-ready:

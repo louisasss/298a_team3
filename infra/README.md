@@ -14,7 +14,7 @@ The two roots use separate GCS prefixes and must never share a state object.
 2. Copy the example tfvars files to local, untracked terraform.tfvars files.
 3. Run make terraform-fmt and make cloud-validate.
 4. Review and apply bootstrap with make cloud-bootstrap-plan GCP_PROJECT_ID=..., then make cloud-bootstrap-apply GCP_PROJECT_ID=... CONFIRM_CLOUD=yes.
-5. Use the bootstrap output bucket name as TF_STATE_BUCKET, review make cloud-plan, then apply with make cloud-apply CONFIRM_CLOUD=yes.
+5. Set `TF_STATE_BUCKET` to the bootstrap output bucket name and run `make cloud-plan`. Review the output or inspect the saved plan with `terraform -chdir=infra/cluster show tfplan`. Run `make cloud-apply CONFIRM_CLOUD=yes` to apply that saved plan.
 6. Run make cloud-ready and record readiness evidence.
 7. Review and run make cloud-destroy-plan, then make cloud-destroy CONFIRM_CLOUD=yes.
 

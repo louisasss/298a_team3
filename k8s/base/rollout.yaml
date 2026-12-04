@@ -22,19 +22,29 @@ spec:
             - configMapRef:
                 name: app-config
 
-          ports:
-            - containerPort: 80
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: password
+            - name: DATABASE_URL
+              value: "postgresql+psycopg://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/parcelpost"
 
-          # TODO: Enable once the real app exposes /healthz and /readyz.
-          # livenessProbe:
-          #   httpGet:
-          #     path: /healthz
-          #     port: 80
-          #
-          # readinessProbe:
-          #   httpGet:
-          #     path: /readyz
-          #     port: 80
+          ports:
+            - containerPort: 8000
+
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
 
           resources:
             requests:
@@ -50,10 +60,10 @@ spec:
       canaryService: app-canary
 
       steps:
-      - setWeight: 10
-      - pause: {}
-      - setWeight: 25
-      - pause: {}
-      - setWeight: 50
-      - pause: {}
-      - setWeight: 100
+        - setWeight: 10
+        - pause: {}
+        - setWeight: 25
+        - pause: {}
+        - setWeight: 50
+        - pause: {}
+        - setWeight: 100

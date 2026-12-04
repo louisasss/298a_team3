@@ -13,20 +13,30 @@ from validate import build_fallback  # noqa: E402
 MARKER = "<!-- agent1-ci-review -->"  # hidden tag so the workflow can find and update its own comment
 
 
-def format_comment(output):
+def test_line(tests):
+    """One line summarizing the test report, written by the code, not the model."""
+    if not tests or not tests.get("available", True):
+        return "**Tests:** no test report\n\n"
+    passed = tests["tests"] - tests["failed"] - tests["errors"] - tests["skipped"]
+    return f"**Tests:** {passed} passed, {tests['failed']} failed, {tests['errors']} errors, {tests['skipped']} skipped\n\n"
+
+
+def format_comment(output, tests=None):
     """The PR comment for one ci_output verdict, in Markdown."""
     if output["fallback_used"]:
         return (
             f"{MARKER}\n"
             "### Agent review: unavailable\n"
             f"The agent could not review this PR ({output['fallback_reason']}). "
-            "There is no agent input; review as usual.\n"
+            "There is no agent input; review as usual.\n\n"
+            f"{test_line(tests)}"
         )
     endpoints = ", ".join(f"`{e}`" for e in output["endpoints_touched"]) or "none"
     return (
         f"{MARKER}\n"
         "### Agent review (advisory, does not block merging)\n"
         f"**Risk:** {output['risk_level']}\n\n"
+        f"{test_line(tests)}"
         f"**Endpoints touched:** {endpoints}\n\n"
         f"**Watch after merging:** {output.get('watch', '')}\n"
     )
@@ -51,6 +61,8 @@ def main():
         "test_results_path": args.test_results,
     }
 
+    tools = make_ci_tools(input_data)
+
     config = load_config()
     try:
         client = make_client(config, "ci_pr")
@@ -60,11 +72,16 @@ def main():
     else:
         output, _ = run_agent(
             "ci_pr", input_data, client, config,
-            make_ci_tools(input_data), CI_TOOL_DEFINITIONS, log_path=args.log,
+            tools, CI_TOOL_DEFINITIONS, log_path=args.log,
         )
 
+    try:
+        tests = tools["test_results"]()
+    except Exception:  # noqa: BLE001 - a broken report must not stop the comment
+        tests = None
+
     Path(args.out).write_text(json.dumps(output, indent=2))
-    Path(args.comment).write_text(format_comment(output))
+    Path(args.comment).write_text(format_comment(output, tests))
     print(f"Verdict: risk {output['risk_level']}, fallback {output['fallback_used']}")
 
 

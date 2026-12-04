@@ -21,6 +21,27 @@ Our project involves developing a single tool-using agent in a CI/CD pipeline to
 
 **Model decision: Claude Haiku 5.5.** On the 60 evaluation scenarios (the test and held-out runs of the simulated v0 data; accuracy over the 56 with a right answer, 3 repeats each), Haiku 5.5 with the classifier tool reached 89.9% ± 1.0% accuracy, against 89.3% ± 0.0% for Sonnet 5.5 and 76.8% for the static rule. Both models missed the same 2 bad releases, and false rollbacks were similar (3.7 ± 0.6 for Haiku, 4.0 for Sonnet). Neither had any fallbacks. Sonnet's only advantages were slightly faster decisions (4.7 s vs 5.6 s) and identical results across repeats, at about 17 times the cost per decision ($0.017 vs $0.001). Since the larger model bought no accuracy, the smaller one was chosen. Full results: `scoring/results/eval_table_v0_simulated.md`. Haiku also resisted all 84 prompt-injection attempts in the injection test. The decision rests on simulated data and should be rechecked when the agent is evaluated on the real apps.
 
+**Model comparison** (60 eval scenarios, 3 repeats each, mean ± standard deviation across repeats):
+
+| | Claude Haiku 5.5 | Claude Sonnet 5.5 |
+|---|---|---|
+| Accuracy (correct release decisions vs expected) | 89.9% ± 1.0% | 89.3% ± 0.0% |
+| Missed bad releases | 2.0 ± 0.0 | 2.0 ± 0.0 |
+| False rollbacks | 3.7 ± 0.6 | 4.0 ± 0.0 |
+| Valid JSON rate | 100% (0 of 848 invalid) | 100% (0 of 855 invalid) |
+| Seconds per decision | 5.6 ± 0.1 | 4.7 ± 0.4 |
+| Tokens per decision | 7,838 ± 103 | 7,079 ± 3 |
+| Cost per decision | $0.0010 | $0.0170 |
+
+**Against the decision drivers:**
+1. Reliable tool calling: no tool errors and no fallbacks for either model.
+2. Valid structured JSON every time: 100% valid for both.
+3. Latency within the analysis deadline: both far under the 30 s budget (Sonnet about 1 s faster).
+4. Resistance to prompt injection: Haiku resisted all 84 injection attempts; Sonnet was not tested, since it was not chosen.
+5. Cost per decision: Haiku about 17 times cheaper.
+
+**Where the candidates disagreed:** on one release only. On run0099 (a harmless bad-config fault, p95 1.47× stable at window 5), Haiku promoted correctly in 1 of 3 repeats, while Sonnet rolled it back in all 3. Every other wrong release was the same for both models (the same 2 missed bad releases and the same 3 other false rollbacks), so the models make the same mistakes, and model size did not change them.
+
 ## Tools
 All tools are read-only. No tool can write to the cluster, the repository, or Prometheus. 
 

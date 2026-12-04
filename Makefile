@@ -1,4 +1,4 @@
-﻿.PHONY: versions terraform-fmt cloud-validate cloud-bootstrap-init cloud-bootstrap-plan cloud-bootstrap-apply cloud-init cloud-plan cloud-apply cloud-ready cloud-destroy-plan cloud-destroy
+.PHONY: versions cluster-up cluster-down platform-up db-setup terraform-fmt cloud-validate cloud-bootstrap-init cloud-bootstrap-plan cloud-bootstrap-apply cloud-init cloud-plan cloud-apply cloud-ready cloud-destroy-plan cloud-destroy
 
 TF_STATE_BUCKET ?= $(GCP_PROJECT_ID)-tfstate
 TF_STATE_PREFIX ?= cluster
@@ -19,6 +19,18 @@ versions:
 	@argocd version --client
 	@terraform version
 	@gcloud version
+
+cluster-up:
+	./scripts/cluster-up.sh
+
+cluster-down:
+	./scripts/cluster-down.sh
+
+platform-up:
+	./scripts/platform-up.sh
+
+db-setup:
+	cd app && alembic upgrade head && python -m src.seed
 
 terraform-fmt:
 	terraform fmt -recursive infra
@@ -70,6 +82,3 @@ cloud-smoke: cloud-ready
 	 kubectl -n d298a-smoke create deployment smoke --image=busybox:1.36 -- /bin/sh -c 'sleep 60'
 	 kubectl -n d298a-smoke rollout status deployment/smoke --timeout=5m
 	 kubectl delete namespace d298a-smoke --wait=true
-
-
-

@@ -58,7 +58,7 @@ cloud-init: cloud-validate
 	terraform -chdir=infra/cluster init -backend-config="bucket=$(TF_STATE_BUCKET)" -backend-config="prefix=$(TF_STATE_PREFIX)"
 
 cloud-plan: cloud-init
-	terraform -chdir=infra/cluster plan -var="project_id=$(GCP_PROJECT_ID)" -var="region=$(GCP_REGION)" -var="zone=$(GCP_ZONE)" -var="cluster_name=$(CLUSTER_NAME)" var="node_service_account_email=$(NODE_SERVICE_ACCOUNT_EMAIL)" -out=tfplan
+	terraform -chdir=infra/cluster plan -var="project_id=$(GCP_PROJECT_ID)" -var="region=$(GCP_REGION)" -var="zone=$(GCP_ZONE)" -var="cluster_name=$(CLUSTER_NAME)" -var="node_service_account_email=$(NODE_SERVICE_ACCOUNT_EMAIL)" -out=tfplan
 
 cloud-apply: cloud-plan
 	@test "$(CONFIRM_CLOUD)" = "yes" || (echo "Refusing cloud changes. Set CONFIRM_CLOUD=yes after reviewing the plan." && exit 1)
@@ -70,11 +70,11 @@ cloud-ready:
 	kubectl wait --for=condition=Ready nodes --all --timeout=10m
 
 cloud-destroy-plan: cloud-init
-	terraform -chdir=infra/cluster plan -destroy -var="project_id=$(GCP_PROJECT_ID)" -var="region=$(GCP_REGION)" -var="zone=$(GCP_ZONE)" -var="cluster_name=$(CLUSTER_NAME)" var="node_service_account_email=$(NODE_SERVICE_ACCOUNT_EMAIL)"
+	terraform -chdir=infra/cluster plan -destroy -var="project_id=$(GCP_PROJECT_ID)" -var="region=$(GCP_REGION)" -var="zone=$(GCP_ZONE)" -var="cluster_name=$(CLUSTER_NAME)" -var="node_service_account_email=$(NODE_SERVICE_ACCOUNT_EMAIL)"
 
 cloud-destroy: cloud-init
 	@test "$(CONFIRM_CLOUD)" = "yes" || (echo "Refusing cloud destruction. Set CONFIRM_CLOUD=yes after reviewing the destroy plan." && exit 1)
-	terraform -chdir=infra/cluster destroy -var="project_id=$(GCP_PROJECT_ID)" -var="region=$(GCP_REGION)" -var="zone=$(GCP_ZONE)" -var="cluster_name=$(CLUSTER_NAME)" var="node_service_account_email=$(NODE_SERVICE_ACCOUNT_EMAIL)" -auto-approve
+	terraform -chdir=infra/cluster destroy -var="project_id=$(GCP_PROJECT_ID)" -var="region=$(GCP_REGION)" -var="zone=$(GCP_ZONE)" -var="cluster_name=$(CLUSTER_NAME)" -var="node_service_account_email=$(NODE_SERVICE_ACCOUNT_EMAIL)" -auto-approve
 
 .PHONY: cloud-smoke
 cloud-smoke: cloud-ready

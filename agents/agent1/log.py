@@ -1,7 +1,7 @@
 import json
 from datetime import datetime, timezone
 
-LOOP_FIELDS = ("stop_reason", "tool_calls", "input_tokens", "output_tokens", "cost_usd", "seconds")
+LOOP_FIELDS = ("stop_reason", "text", "tool_calls", "input_tokens", "output_tokens", "cost_usd", "seconds")
 
 def build_record(mode, config, output, loop_result, static_decision=None, extra=None):
     if mode == "analysis":

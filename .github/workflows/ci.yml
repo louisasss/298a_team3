@@ -31,7 +31,13 @@ jobs:
         run: pip install -r app/requirements.txt
       - name: Run tests
         working-directory: app
-        run: python -m pytest -q
+        run: python -m pytest -q --junitxml=../test-results.xml
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results.xml
 
   agent-tests:
     runs-on: ubuntu-latest
@@ -48,3 +54,71 @@ jobs:
         run: pip install -r agents/agent1/requirements.txt -r agents/classifier/requirements.txt
       - name: Run tests
         run: python -m pytest -q agents/common/tests agents/agent1/tests agents/classifier/tests
+
+  agent-review:
+    needs: test
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+          cache-dependency-path: agents/agent1/requirements.txt
+      - name: Install agent dependencies
+        run: pip install -r agents/agent1/requirements.txt
+
+      - name: Download test report
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: test-results
+
+      - name: Run the agent review
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: >
+          python agents/agent1/run_ci.py
+          --base ${{ github.event.pull_request.base.sha }}
+          --head ${{ github.event.pull_request.head.sha }}
+          --pr-number ${{ github.event.pull_request.number }}
+          --test-results test-results.xml
+          --out verdict.json --comment comment.md --log agent-ci-log.jsonl
+
+      - name: Post or update the PR comment
+        if: hashFiles('comment.md') != ''
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const body = fs.readFileSync("comment.md", "utf8");
+            const marker = "<!-- agent1-ci-review -->";
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find(c => c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: Keep the verdict and decision log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-review
+          path: |
+            verdict.json
+            agent-ci-log.jsonl
+          if-no-files-found: ignore

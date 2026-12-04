@@ -45,6 +45,13 @@ spec:
               port: 8000
             initialDelaySeconds: 5
             periodSeconds: 10
+          
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
 
           resources:
             requests:

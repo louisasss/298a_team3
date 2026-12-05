@@ -47,6 +47,18 @@ kubectl rollout status deployment/kube-prometheus-stack-operator \
   --namespace monitoring \
   --timeout=10m
 
+echo "Waiting for Prometheus to become ready..."
+
+kubectl rollout status statefulset/prometheus-kube-prometheus-stack-prometheus \
+  --namespace monitoring \
+  --timeout=10m
+
+echo "Waiting for Grafana to become ready..."
+
+kubectl rollout status deployment/kube-prometheus-stack-grafana \
+  --namespace monitoring \
+  --timeout=10m
+
 echo "Installing Sealed Secrets controller..."
 
 kubectl apply -f https://github.com/bitnami/sealed-secrets/releases/download/v0.41.2/controller.yaml

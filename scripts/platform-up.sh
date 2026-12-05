@@ -39,9 +39,25 @@ helm upgrade --install kube-prometheus-stack \
   --namespace monitoring \
   --create-namespace \
   --version "${PROMETHEUS_CHART_VERSION}" \
-  --values platform/kube-prometheus-stack.yaml \
-  --wait \
-  --timeout 10m
+  --values platform/kube-prometheus-stack.yaml
+
+echo "Waiting for Prometheus Operator to become ready..."
+
+kubectl rollout status deployment/kube-prometheus-stack-operator \
+  --namespace monitoring \
+  --timeout=10m
+
+echo "Waiting for Prometheus to become ready..."
+
+kubectl rollout status statefulset/prometheus-kube-prometheus-stack-prometheus \
+  --namespace monitoring \
+  --timeout=10m
+
+echo "Waiting for Grafana to become ready..."
+
+kubectl rollout status deployment/kube-prometheus-stack-grafana \
+  --namespace monitoring \
+  --timeout=10m
 
 echo "Installing Sealed Secrets controller..."
 

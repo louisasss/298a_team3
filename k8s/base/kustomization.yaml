@@ -8,3 +8,6 @@ resources:
   - ingress.yaml
   - traefikservice.yaml
   - servicemonitor.yaml
+  - postgres-statefulset.yaml
+  - postgres-service.yaml
+  - postgres-sealedsecret.yaml

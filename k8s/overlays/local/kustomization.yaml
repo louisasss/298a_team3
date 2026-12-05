@@ -6,4 +6,4 @@ resources:
 images:
 - name: traefik/whoami
   newName: ghcr.io/louisasss/298a_team3/parcelpost
-  newTag: b23a1bf9480048eb58ba947bf74a7092222fcb6a
+  newTag: 2bf2c8cea735d3949d150306f8f1219fe7f0dea6

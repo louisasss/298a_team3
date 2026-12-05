@@ -45,7 +45,7 @@ spec:
               port: 8000
             periodSeconds: 5
             timeoutSeconds: 3
-            failureThreshold: 24
+            failureThreshold: 60
 
           readinessProbe:
             httpGet:

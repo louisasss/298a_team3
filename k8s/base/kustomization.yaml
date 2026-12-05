@@ -4,3 +4,9 @@ kind: Kustomization
 resources:
   - deployment.yaml
   - configmap.yaml
+  - services.yaml
+  - ingress.yaml
+  - servicemonitor.yaml
+  - postgres-statefulset.yaml
+  - postgres-service.yaml
+  - postgres-sealedsecret.yaml

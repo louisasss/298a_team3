@@ -35,9 +35,31 @@ The whole pipeline takes about a minute.
 | `results/release_report.csv` | Precision, recall, false rollbacks, missed bad releases and time to detection, for the classifier and the threshold rule, on the test set and the held-out fault |
 | `results/learning_curve.png` | Validation score as training data grows |
 | `results/compute.json` | Number of fits, total training time, hardware |
+| `results/canary_classifier.joblib` | The trained model, its feature list and version label, loaded by the agent tool |
 
 ## Notes
 
 - `data/` is not committed. Every run has a fixed seed, so the scripts regenerate identical data.
 - Fault type, severity and other run metadata are used only for splitting and reporting, never as features.
 - The test set is small (about 10 bad releases), so treat the scores as indicative.
+
+## The agent tool (`tool.py`)
+
+The single tool-using agent calls `canary_classifier(current, previous=None)` during canary analysis. It returns the `classifier` object from the `analysis_output` schema: `called`, `prediction` (`healthy` or `faulty`, cutoff 0.5), `probability` (that the canary is faulty) and `model_version`.
+
+**The model file:** `train.py` saves the final model, its feature list (in order) and a version label to `results/canary_classifier.joblib`. To rebuild it, run the three scripts in **Run it** above. The tool only loads this file; it never retrains or writes anything.
+
+**Shared features:** the tool computes features with the same `compute_features` function as `features.py`, so live and training features are calculated identically.
+
+**Input:** each window is a dictionary with `window`, `weight`, and `canary` and `stable` metrics (`requests`, `errors`, `p50_ms`, `p95_ms`, and `req::<route>` / `err::<route>` per route), the same names as `data/raw_windows.csv`.
+
+**Edge cases:**
+
+| Case | Behavior |
+|---|---|
+| First window (no previous) | Scored with the change features (`d_*`) set to 0, as in training |
+| Current window has no requests from the canary or the stable | Returns `{"called": false}` (not scored; training excluded these windows) |
+| Previous window has no requests | Ignored; the current window is scored as a first window |
+| Too few requests on a route (< 10) | That route is treated as missing; gradient boosting handles missing values |
+
+**Tests:** `python -m pytest -q agents/classifier/tests`. The fixtures in `tests/fixtures/tool_windows.json` come from `scripts/make_tool_fixtures.py` (rerun it after retraining).

@@ -63,6 +63,14 @@ spec:
 
   strategy:
     canary:
+      canaryMetadata:
+        labels:
+          rollout-role: canary
+
+      stableMetadata:
+        labels:
+          rollout-role: stable
+
       stableService: app-stable
       canaryService: app-canary
 

@@ -6,6 +6,7 @@ resources:
   - configmap.yaml
   - services.yaml
   - ingress.yaml
+  - traefikservice.yaml
   - servicemonitor.yaml
   - postgres-statefulset.yaml
   - postgres-service.yaml

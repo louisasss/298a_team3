@@ -39,19 +39,29 @@ spec:
           ports:
             - containerPort: 8000
 
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 60
+
           readinessProbe:
             httpGet:
               path: /readyz
               port: 8000
-            initialDelaySeconds: 5
             periodSeconds: 10
-          
+            timeoutSeconds: 3
+            failureThreshold: 3
+
           livenessProbe:
             httpGet:
               path: /healthz
               port: 8000
-            initialDelaySeconds: 5
             periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
 
           resources:
             requests:
@@ -66,6 +76,9 @@ spec:
       stableService: app-stable
       canaryService: app-canary
 
+      trafficRouting:
+        traefik:
+          weightedTraefikServiceName: app-traffic
       steps:
         - setWeight: 10
         - pause: {}

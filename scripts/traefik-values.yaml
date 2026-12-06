@@ -1,6 +1,9 @@
 providers:
   kubernetesIngress:
     enabled: true
+    publishedService:
+      enabled: false
+    reportNodeInternalIPs: true
 
   kubernetesGateway:
     enabled: false

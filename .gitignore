@@ -36,3 +36,6 @@ crash.*.log
 tmp/
 *.tmp
 test-results.xml
+
+# Agent classifier data
+agents/classifier/data/

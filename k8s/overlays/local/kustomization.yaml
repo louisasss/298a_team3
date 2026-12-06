@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- ../../base
+images:
+- name: traefik/whoami
+  newName: ghcr.io/louisasss/298a_team3/parcelpost
+  newTag: 6fd3b6a32193b1a3714a70aba69cb768b7525e58

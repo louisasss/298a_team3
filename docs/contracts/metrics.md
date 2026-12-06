@@ -3,21 +3,20 @@
 - Subject: the GET /metrics endpoint of the ParcelPost app (Prometheus text format)
 - Consumer: T3-68 (implementation)
 - Ratifiers: Pragya (analysis), Louisa (agent side)
-- Status: Draft — open points are marked PROPOSED and are settled by ratification
+- Status: Ratified — the T3-68 implementation on main matches this contract
 
 ## 1. The metrics
 
 ### 1.1 Request counter — http_requests_total
 Labels: method, route, status, version.
 Counts every HTTP request the app serves. status is the numeric code as a
-string (PROPOSED: "200", "404", "500" — queries group errors with status=~"5..").
+string ("200", "404", "500" — queries group errors with status=~"5..").
 
 ### 1.2 Latency histogram — http_request_duration_seconds
 Labels: method, route, version (plus le, added by the histogram itself).
 Records each request's duration in seconds into buckets.
-PROPOSED bucket edges: 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0
-(+Inf is automatic). Edges near the analysis p95 threshold may be added
-at ratification.
+Bucket edges: 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0
+(+Inf is automatic).
 
 ### 1.3 Build info — parcelpost_build_info
 Labels: version. Value is always 1; the label carries the identity.
@@ -30,16 +29,25 @@ images — and is the same string that /version reports (T3-69).
 - No label value may be unbounded: no shipment ids, no tracking codes,
   no error messages. A label is allowed only if all its possible values
   can be listed in advance.
-- The label sets in section 1 are complete. Adding a label is a change
-  to this contract.
+- The app-emitted label sets in section 1 are complete.
+- One scrape-attached label is also part of this contract:
+  pod_template_hash, copied by the platform from the pod label
+  rollouts-pod-template-hash at scrape time. It is not emitted by the
+  app.
+- Adding a label is a change to this contract.
 
 ## 3. Version identity and the per-version split
-PROPOSED mechanism: the app stamps its own version label on all three
-families (the app knows its version; T3-69 gives it the string).
-Every series therefore identifies its deployable, and queries keep the
-stable and canary split by filtering or grouping on version.
-Fallback, for an app that cannot stamp: the platform attaches the same
-version label at scrape time. The label name and meaning do not change.
+The app stamps its own version label on all three families (the app
+knows its version; T3-69 gives it the string). version is the commit
+SHA for CI-built images and is kept for traceability and deployable
+identity.
+
+The stable/canary split uses pod_template_hash. Argo Rollouts sets the
+pod label rollouts-pod-template-hash; the platform copies it onto
+scraped series as pod_template_hash at scrape time through the
+ServiceMonitor, not through app code. The hash distinguishes pod
+template revisions, including config-only canaries with the same image
+SHA; consumers map the hash to stable or canary from Rollout status.
 
 ## 4. The decision queries this contract must support
 Error rate per version (window shown is illustrative; the

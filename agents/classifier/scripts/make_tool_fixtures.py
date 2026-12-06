@@ -7,7 +7,7 @@ import pandas as pd
 
 CLASSIFIER = Path(__file__).parent.parent
 sys.path.insert(0, str(CLASSIFIER))
-from tool import load_bundle
+from tool import load_bundle  # noqa: E402
 
 METRICS = ["requests", "errors", "p50_ms", "p95_ms"]
 

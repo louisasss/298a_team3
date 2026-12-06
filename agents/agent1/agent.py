@@ -1,0 +1,80 @@
+import json
+import os
+
+from anthropic_client import AnthropicClient
+from log import build_record, write_record
+from loop import run_loop
+from validate import (
+    INPUT_SCHEMAS,
+    OUTPUT_SCHEMAS,
+    build_fallback,
+    is_valid,
+    load_schema,
+    parse_output,
+)
+
+SYSTEM_PROMPTS = {
+    "analysis": (
+        "You judge canary releases. Use the tools to check the canary against stable, "
+        "then answer with JSON matching the analysis_output schema. "
+        "Rules for your answer: fallback_used is always false; do not include fallback_reason; "
+        "confidence is always a number from 0 to 1, never null; reason is at most 300 characters."
+    ),
+    "ci_pr": (
+        "You review every pull request. Use the tools to check the PR's code changes and test results, "
+        "then answer with an advisory PR comment, which does not block merging, as JSON matching the ci_output schema. "
+        "Rules for your answer: fallback_used is always false; do not include fallback_reason; "
+        "risk_level is low, medium or high, never unknown; endpoints_touched lists at most 10 unique paths, each starting with /; "
+        "watch is required and at most 300 characters."
+    ),
+    "ci_release": (
+        "You summarize all changes between the last deploy and the release commit. "
+        "Use the tools to investigate all changes since the last deploy, then answer with JSON matching the release_brief schema. "
+        "Rules for your answer: fallback_used is always false; do not include fallback_reason; "
+        "risk_level is low, medium or high, never unknown; endpoints_touched lists at most 10 unique paths, each starting with /; "
+        "watch is required and at most 300 characters; commit_shas lists at most 10 unique 40-character commit SHAs."
+    ),
+}
+
+
+def make_client(config, mode):
+    """Build the LLM client named in the config, with the API key from the environment."""
+    model = config["model"]
+    if model["provider"] != "anthropic":
+        raise ValueError(f"unsupported provider: {model['provider']}")
+    api_key = os.environ.get(model["api_key_env"])
+    if not api_key:
+        raise ValueError(f"environment variable {model['api_key_env']} is not set")
+    return AnthropicClient(
+        model=model["name"],
+        api_key=api_key,
+        output_schema=load_schema(OUTPUT_SCHEMAS[mode]),
+    )
+
+
+def run_agent(mode, input_data, client, config, tools, tool_definitions, static_decision=None, log_path=None):
+    def finish(output, loop_result):
+        if log_path:
+            record = build_record(mode, config, output, loop_result, static_decision)
+            write_record(log_path, record)
+        return output, loop_result
+    
+    if not is_valid(INPUT_SCHEMAS[mode], input_data):
+        return finish(build_fallback(mode, "invalid_input", static_decision, input_data), None)
+
+    budget = config["budgets"][mode]
+    prices = config["model"]["price_per_million_tokens"]
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPTS[mode]},
+        {"role": "user", "content": json.dumps(input_data)},
+    ]
+    
+    loop_result = run_loop(client, budget, prices, tools, tool_definitions, messages)
+    if loop_result.stop_reason != "done":
+        return finish(build_fallback(mode, loop_result.stop_reason, static_decision, input_data), loop_result)
+
+    output = parse_output(mode, loop_result.text)
+    if output is None:
+        return finish(build_fallback(mode, "invalid_output", static_decision, input_data), loop_result)
+    return finish(output, loop_result)
+    

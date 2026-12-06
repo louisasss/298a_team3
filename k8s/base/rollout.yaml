@@ -78,7 +78,7 @@ spec:
 
       trafficRouting:
         traefik:
-          weightedTraefikServiceName: app-traffic
+          weightedTraefikServiceName: app-traffic 
       steps:
         - setWeight: 10
         - pause: {}

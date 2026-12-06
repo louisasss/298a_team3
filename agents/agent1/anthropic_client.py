@@ -57,7 +57,7 @@ def from_anthropic_response(response):
 
 
 class AnthropicClient:
-    def __init__(self, model, api_key, output_schema, max_tokens=1024, timeout=30):
+    def __init__(self, model, api_key, output_schema, max_tokens=2048, timeout=30):
         self.client = anthropic.Anthropic(api_key=api_key, timeout=timeout)
         self.model = model
         self.output_schema = simplify_schema(output_schema)

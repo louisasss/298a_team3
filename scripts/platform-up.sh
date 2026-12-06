@@ -41,20 +41,19 @@ helm upgrade --install chaos-mesh chaos-mesh/chaos-mesh \
   --create-namespace \
   --version "${CHAOS_MESH_CHART_VERSION}" \
   --values platform/chaos-mesh.yaml \
-  --wait \
   --timeout 15m
 
 echo "Waiting for Chaos Mesh controller to become ready..."
 
 kubectl rollout status deployment/chaos-controller-manager \
   --namespace chaos-mesh \
-  --timeout=10m
+  --timeout 10m
 
 echo "Waiting for Chaos Mesh daemon to become ready..."
 
 kubectl rollout status daemonset/chaos-daemon \
   --namespace chaos-mesh \
-  --timeout=10m
+  --timeout 10m
 
 echo "Installing kube-prometheus-stack..."
 
@@ -69,19 +68,19 @@ echo "Waiting for Prometheus Operator to become ready..."
 
 kubectl rollout status deployment/kube-prometheus-stack-operator \
   --namespace monitoring \
-  --timeout=10m
+  --timeout 10m
 
 echo "Waiting for Prometheus to become ready..."
 
 kubectl rollout status statefulset/prometheus-kube-prometheus-stack-prometheus \
   --namespace monitoring \
-  --timeout=10m
+  --timeout 10m
 
 echo "Waiting for Grafana to become ready..."
 
 kubectl rollout status deployment/kube-prometheus-stack-grafana \
   --namespace monitoring \
-  --timeout=10m
+  --timeout 10m
 
 echo "Installing Sealed Secrets controller..."
 

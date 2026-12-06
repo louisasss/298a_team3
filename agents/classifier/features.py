@@ -35,9 +35,9 @@ def main():
     df["worst_route_error_diff"] = pd.concat(diffs, axis=1).max(axis=1)
 
     df = df[(df.requests_c > 0) & (df.requests_s > 0)]
-    df = df.dropna(subset=["label_c"])
+    # keep onset windows (no label): they're excluded from training but included in evaluation
     df = df.rename(columns={"label_c": "label"})
-    df["label"] = df["label"].astype(int)
+    df["label"] = df["label"].astype("Int64")
 
     pd.DataFrame(df[["run_id", "window"] + FEATURES + ["label"]]).to_csv("agents/classifier/data/features.csv", index=False)
     print(f"{len(df)} windows written")

@@ -40,9 +40,9 @@ b = int(n * 0.80)       # 65% train + 15% val
 train_ids, val_ids, test_ids = run_ids[:a], run_ids[a:b], run_ids[b:]       #[:a] everything before position 97, [a:b] position 97 to 120, [b:] position 120 on
 
 # 5. Turn each list of run IDs into a table of windows (not split by runs)
-train = rest[rest.run_id.isin(train_ids)]
-val = rest[rest.run_id.isin(val_ids)]
-test = rest[rest.run_id.isin(test_ids)]
+train = rest[rest.run_id.isin(train_ids) & rest.label.notna()].astype({"label": int}) # labeled windows only: onset windows are not trained on
+val = rest[rest.run_id.isin(val_ids) & rest.label.notna()].astype({"label": int}) # same for tuning
+test = rest[rest.run_id.isin(test_ids)]  # all windows, including onset windows: evaluation only
 
 # 6. Leakage check: stop if any run is in two splits
 assert not (set(train_ids) & set(val_ids)), "run in train and val"
@@ -110,36 +110,33 @@ def threshold_flags(part):
     return ((part.error_rate_diff > 0.01) | (part.p95_ratio > 2.0)).to_numpy()      # | means or, applied to all rows at one time
 
 def release_metrics(part, flags):
-    """Score a judge's flags per release (per run)"""
-    p = part.assign(flag=flags)     # attach current judges flag to each window
-    per_run = p.groupby("run_id").agg(      # squash each run's window into one row
-        run_class=("run_class", "first"),   # run_class = the run's true class (bad, harmless, borderline, healthy)
-        rolled_back=("flag", "any")         # rolled_back = true if any window was flagged (same as how Argo behaves)
-        )
-    per_run["first_flag"] = p[p.flag].groupby("run_id").window.min()         # first flagged window per run, tells us WHEN the judge reacted. runs with no flagged window get empty value
+    """Score a judge's flags per release: a flag counts as a detection only at or after the fault starts."""
+    p = part.assign(flag=flags)     # attach the judge's flag to each window
+    per_run = p.groupby("run_id").agg(run_class=("run_class", "first"))       # one row per run, with its true class
+    per_run["first_flag"] = p[p.flag].groupby("run_id").window.min()          # first flagged window; empty if never flagged
+    per_run["onset"] = ONSET_WINDOW[per_run.index]              # window where the run's fault starts
 
     # group runs by right answer label
     bad = per_run[per_run.run_class == "bad"]                           # should be rolled back
     good = per_run[per_run.run_class.isin(["healthy", "harmless"])]     # should be promoted
     borderline = per_run[per_run.run_class == "borderline"]             # borderline reported separately
 
-    # caught: bad releases correctly rolled back.
-    # false_alarms: good releases wrongly rolled back.
-    caught, false_alarms = bad.rolled_back.sum(), good.rolled_back.sum()        # (.sum() on True/False counts the Trues.)
+    # bad releases: detected (first flag at or after onset), early alarm (flag before onset), or missed (never flagged)
+    detected = bad[bad.first_flag >= bad.onset]
+    early = bad[bad.first_flag < bad.onset]
+    false_alarms = good.first_flag.notna().sum()   # good releases that were flagged at any window
 
-    # Time to detection, only for bad releases that were caught
-    caught_runs = bad[bad.rolled_back]
-    minutes = (caught_runs.first_flag - ONSET_WINDOW[caught_runs.index]).clip(lower=0)      # .clip(lower=0) turns any early flag (before onset) into 0 instead of a negative.
+    minutes = detected.first_flag - detected.onset  # minutes from fault onset to the first flag (one window = one minute)
 
-    return {"bad releases": len(bad), 
+    return {"bad releases": len(bad),
             "good releases": len(good),
-            "precision": caught / (caught + false_alarms) if caught + false_alarms else np.nan,     # of the rolled back releases, how many were really bad?
-            "recall": caught / len(bad),        # of the bad releases, how many were caught?
-            "false rollback rate": false_alarms / len(good),        # of the good releases, how many were wrongly rolled back?
-            "missed bad": len(bad) - caught,        # how many bad releases were promoted anyways?
-            "time to detection (min)": minutes.mean(),      # avg minutes from fault onset to the first flag
-            "borderline rolled back": borderline.rolled_back.mean() if len(borderline) else np.nan}     # portion of borderline releases rolled back
-
+            "precision": len(detected) / (len(detected) + false_alarms) if len(detected) + false_alarms else np.nan,  # of rollbacks that weren't early alarms, how many were real detections?
+            "recall": len(detected) / len(bad),         # of the bad releases, how many were detected once the fault started?
+            "early alarms": len(early),                 # bad releases flagged before their fault started (not counted as detections)
+            "false rollback rate": false_alarms / len(good),    # of the good releases, how many were wrongly rolled back?
+            "missed bad": len(bad) - len(detected) - len(early),    # bad releases never flagged
+            "time to detection (min)": minutes.mean(),  # average, for detected releases only
+            "borderline rolled back": borderline.first_flag.notna().mean() if len(borderline) else np.nan}
 # 11. score both judges on both evaluation sets:
 #   test                - faults the classifier was trained on, in unseen runs
 #   held-out bad config - a fault type the classifier never saw (generalization test)

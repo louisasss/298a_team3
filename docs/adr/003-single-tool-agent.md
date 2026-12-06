@@ -1,5 +1,5 @@
 # ADR 003: Single tool-using agent
-**Status:** Proposed; classifier approved, LLM choice pending
+**Status:** Proposed; classifier approved, LLM shortlist agreed (Haiku 5.5 vs Sonnet 5.5, D25), final choice by replay evaluation (T3-107)
 **Date:** 2026-11-03
 **Author:** Louisa Stumpf
 **Deciders:** Louisa Stumpf, Akshit Tyagi, Sang Ah Lee, Pragya Priyadarshini
@@ -31,7 +31,7 @@ All tools are read-only. No tool can write to the cluster, the repository, or Pr
 * rollout_status, Argo Rollout status
 * pod_logs, canary pod logs
 * canary_classifier, team-trained model over canary vs stable metrics
-* release_brief, obtains release brief information
+* release_brief, reads the release brief from the overlay's ConfigMap (see Release brief lookup; built with the live source, T3-96, 298B)
 
 **Budget per decision:**
 | Limit | CI: PR | CI: Release | Analysis Mode | agreement register ID |
@@ -53,10 +53,18 @@ Fallback is triggered by one of five failure types: model error, time budget exc
 * At the CI stage when fallback occurs the PR proceeds with an "agent unavailable" comment attached, so the reviewers know there is no agent input. If the release brief generation fails, the release still proceeds with the brief marked unavailable. 
 * In the analysis stage fallback returns the static check's results if there is data. If there is no data to make a decision with using the static results, fallback returns inconclusive which pauses the rollout at its current step until manually reviewed by a human who promotes or aborts the release.
 
-Promote is never the default fallback as it would allow the release to proceed with silent errors that are found by the users. Fallback usage will be flagged with the reason for fallback given. 
+A fallback never promotes without evidence: it promotes only when the static check has data and its thresholds pass, the same decision the non-agent pipeline would make. With no data, or with an invalid request (`invalid_input`), the fallback is inconclusive, which pauses the rollout for a human. Promoting by default would let a release proceed with silent errors that users find later. Every fallback is flagged with its reason. 
 
 **Contract:**
 JSON schemas live in agents/common/schemas/: ci_input, ci_output, analysis_input, analysis_output, release_brief. Each has one test with one valid example and one invalid example.
+
+**Release brief lookup (analysis stage):**
+The analysis request does not carry the release brief. The agent finds it itself with a read-only tool, using the `rollout_name` and `namespace` from the request:
+* Find: the `release-brief` ConfigMap in the rollout's namespace, written into the overlay with each release (T3-95), and read the brief from its `brief.json` entry.
+* Verify: the brief's `release_sha` must match the canary's version (its commit SHA, the `version` metrics label). A different SHA means the brief is stale, from an earlier release.
+* Missing, unreadable, stale, or a fallback brief (`fallback_used: true`): the tool reports the brief as unavailable, with the reason, and the agent judges the canary without it. The decision log records why.
+* The brief is context for the agent, never a decision input on its own, so a missing or stale brief never pauses or aborts a rollout.
+* Status: the lookup needs the live cluster source; the replay evaluation ran without it. It is built with the live source (T3-96, 298B).
 
 ## Considered options
 1. Hosted LLM + team-trained classifier tool; chosen option

@@ -81,8 +81,8 @@ EOF
 
 kubectl kustomize "$scratch" > "$scratch/rendered.yaml"
 # Apply the reusable ConfigMap before creating the Job. Create rejects a competing start.
-awk '/^---[]?$/ { exit } { print }' "$scratch/rendered.yaml" > "$scratch/configmap.yaml"
-awk 'document { print } /^---[]?$/ { document = 1 }' "$scratch/rendered.yaml" > "$scratch/run.yaml"
+awk '/^---[[:space:]]*$/ { exit } { print }' "$scratch/rendered.yaml" > "$scratch/configmap.yaml"
+awk 'document { print } /^---[[:space:]]*$/ { document = 1 }' "$scratch/rendered.yaml" > "$scratch/run.yaml"
 grep -q '^kind: ConfigMap' "$scratch/configmap.yaml"
 grep -q '^kind: Job' "$scratch/run.yaml"
 kubectl "${kubectl_args[@]}" apply -f "$scratch/configmap.yaml"

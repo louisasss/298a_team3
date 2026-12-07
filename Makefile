@@ -21,3 +21,18 @@ platform-up:
 .PHONY: db-setup
 db-setup:
 	cd app && alembic upgrade head && python -m src.seed
+
+ACTION ?=
+RPS ?= 5
+DURATION ?= 10m
+LOAD_CONTEXT ?=
+LOAD_NAMESPACE ?= default
+
+.PHONY: load
+load: export ACTION := $(ACTION)
+load: export RPS := $(RPS)
+load: export DURATION := $(DURATION)
+load: export LOAD_CONTEXT := $(LOAD_CONTEXT)
+load: export LOAD_NAMESPACE := $(LOAD_NAMESPACE)
+load:
+	bash scripts/load.sh

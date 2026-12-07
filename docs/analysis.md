@@ -71,8 +71,49 @@ with zero drops. In revision 23 the first inline AnalysisRun
 `app-6447898555-23-1` succeeded at 18:34:10 UTC on December 7, 2026,
 with 0% 5xx. The background AnalysisRun `app-6447898555-23` failed
 at 18:34:25 UTC with 737.5 ms shipment p95 and the rollout aborted.
-The local overlay uses a 1 CPU app limit for the follow-up calibration.
-The base CPU limit is 250m. The gate thresholds are the same in both runs.
+Over the two minutes ending at the abort, the stable and candidate app
+containers were throttled in 75.8% and 47.0% of CPU scheduling periods,
+respectively. The local overlay raises the app CPU limit to 1 CPU and the
+base stays at 250m. The gate thresholds are the same in both runs.
+
+### Integrated Kind verification at 1 CPU
+
+Run configuration: `ca895c6` in context `kind-canary-pipeline`,
+namespace `default`.
+
+The app requests were 50m CPU and 64Mi memory with limits of 1 CPU and
+128Mi memory per cohort. The k6 Job requested 50m CPU and 64Mi memory
+with limits of 500m CPU and 256Mi memory. Its 60-second stable-only smoke
+run at 5 iterations per second passed all 303 checks with zero drops
+and 91.15 ms end-to-end p95.
+
+On December 7, 2026, revision 26 started at 18:57:17 UTC and reached
+Healthy at 19:00:33 UTC without manual promotion. The inline runs
+`app-b87b756c7-26-1`, `app-b87b756c7-26-3`, and
+`app-b87b756c7-26-5` each measured 0% errors at 18:58:33, 18:59:33,
+and 19:00:33 UTC. The background run `app-b87b756c7-26` measured
+170.0 ms and 95.5 ms at 18:58:48 and 18:59:48 UTC.
+
+During the 10% gate, `sum by (pod_template_hash, version) (rate(http_requests_total{service="app-metrics"}[2m]))`
+returned separate series for stable `5655c68b67` (version
+`ef50d1b87e04b29b2b02a4585ceca0593381719c`) and candidate
+`b87b756c7` (version `7294f04aea2db714508dabb57aa3576cbf29b194`).
+The candidate then became stable. Overall request rate and successful
+shipment request rate were positive at all 14 sampled points during
+the rollout using a one-minute rate and a 15-second evaluation step.
+
+| Case | Candidate | AnalysisRun evidence (UTC, December 7, 2026) | Result |
+| --- | --- | --- | --- |
+| Error spike | `58d5b98484` | `app-58d5b98484-28-1` failed at 19:02:07 with 100% shipment 5xx. | Automatic abort. Stable `5655c68b67` received 100% of traffic. |
+| Latency only | `54d96b4bcf` | `app-54d96b4bcf-31-1` passed with 0% 5xx at 19:04:48. Background `app-54d96b4bcf-31` failed with 2.425 s p95 at 19:05:03. The next inline run had no measurements. | Automatic abort between gates. Stable `5655c68b67` received 100% of traffic. |
+| Borderline error rate | `7d7ffc5885` | `app-7d7ffc5885-33-1` passed with 0% 5xx at 19:06:45. `app-7d7ffc5885-33-3` measured 6.09% at 19:07:45 and became Inconclusive. | Paused at 25%. |
+| No traffic | `646fc5ff7c` | With the k6 Job stopped, `app-646fc5ff7c-35-1` returned an empty result at 19:09:05 and became Inconclusive. | Paused at 10%. |
+
+The stable pod restarted once during the fault sequence and was Ready
+at the borderline snapshot. After the final case, the recorded baseline
+template was restored and the Rollout returned to Healthy.
+
+### Earlier Kind calibration
 
 | Revision | Scenario | Observation |
 | --- | --- | --- |

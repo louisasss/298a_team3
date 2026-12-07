@@ -87,6 +87,15 @@ spec:
       trafficRouting:
         traefik:
           weightedTraefikServiceName: app-traffic
+      analysis:
+        # Step 1 is the first inline gate, after setting canary traffic to 10%.
+        startingStep: 1
+        templates:
+          - templateName: app-latency
+        args:
+          - name: canary_pod_hash
+            valueFrom:
+              podTemplateHashValue: Latest
       steps:
         - setWeight: 10
         - analysis:

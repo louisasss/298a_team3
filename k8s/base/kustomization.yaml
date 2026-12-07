@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - rollout.yaml
   - analysis-error-rate.yaml
+  - analysis-latency.yaml
   - configmap.yaml
   - services.yaml
   - ingress.yaml

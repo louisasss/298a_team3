@@ -1,0 +1,57 @@
+# Canary analysis
+
+Both gates query the deployed candidate by the Rollout's latest pod template
+hash on the dedicated app-metrics Service. The shipment route filter includes
+the collection, shipment detail, and status update routes. Prometheus scrapes
+every 15 seconds.
+
+## Starting settings for Kind
+
+These values are initial calibration settings for the 5 RPS T3-83 workload.
+Record live measurements before treating them as validated defaults.
+
+| Setting | Value | Rationale |
+| --- | --- | --- |
+| Query window | 2 minutes | Smooths individual scrapes while keeping the window short enough to respond during a rollout. |
+| Minimum volume | 10 estimated shipment requests per metric window | Avoids decisions on a handful of requests and starts from the minimum used in the T3-84 Kind run. |
+| Error rate pass | At most 5% 5xx | Retains the passing cutoff used for the healthy T3-84 run. |
+| Error rate fail | At least 20% 5xx | Leaves room above the pass cutoff for an inconclusive decision at low canary traffic. |
+| Error rate schedule | One check at each of 10%, 25%, and 50%, after 60 seconds | Gives the candidate several scrapes and time to build a request sample. |
+| Latency pass | p95 at most 250 ms | Uses a histogram bucket boundary and allows headroom for healthy shipment requests. |
+| Latency fail | p95 at least 500 ms | Uses the next bucket boundary and allows a clear failure test with a roughly one-second injected delay. |
+| Latency schedule | First check 75 seconds after entering the 10% inline gate, then every 60 seconds | Places the first background check after the initial inline check while continuing to monitor between later gates. |
+| Failure and inconclusive limits | Zero for both metrics | A single failure aborts the rollout, and a single inconclusive result pauses it. |
+
+The error-rate query divides canary 5xx requests by all canary shipment
+requests. It fills in zero for an absent 5xx series when the request minimum
+is met. The latency query applies histogram_quantile to the summed canary
+histogram bucket rates and returns p95 in seconds. It checks the observation
+count independently.
+
+An empty result, a NaN, or a value strictly between the corresponding pass
+and fail cutoffs produces Inconclusive and pauses the rollout. Prometheus
+provider errors are recorded separately from valid queries with insufficient
+traffic.
+
+## Kind calibration
+
+Use the existing Kind cluster with a healthy baseline and manual control
+of the Rollout. Keep the 5 RPS Job running throughout each loaded case.
+Apply the fault environment variables only to the candidate pod template.
+Capture the candidate hash, measured metric, AnalysisRun timestamps and phase,
+and final Rollout status before resetting to the recorded healthy revision.
+
+| Case | Candidate settings | Evidence to capture |
+| --- | --- | --- |
+| Healthy baseline | Fault settings unset | Inline gates pass, background p95 is in the pass band, and the rollout reaches 100%. |
+| Latency-only fault | Start with FAILURE_LATENCY_MS=1000, error rate unset, and target unset to affect all shipment routes | The first inline error gate passes. The background p95 is at least 500 ms and aborts while a later inline gate is still pending. |
+| No traffic | Fault settings unset, load Job stopped | The new candidate's first analysis has no usable sample and the rollout pauses. |
+| Borderline error rate | Start with FAILURE_ERROR_RATE=0.10, latency and target unset | The measured error rate is greater than 5% and below 20%, and the rollout pauses. Repeat before using this setting in T3-86. |
+
+Compare against the measured rate rather than the configured injection
+probability. At 10% weight, 5 RPS gives roughly 30 canary requests per minute
+before route filtering, so a few requests can change the measured band.
+For T3-86's single-endpoint case, confirm that the selected route receives
+enough traffic for its fault to cross the aggregate gate. The smoke test's
+healthy-response threshold is separate from the outcome expected under fault
+injection.

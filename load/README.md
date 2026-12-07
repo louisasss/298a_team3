@@ -24,14 +24,14 @@ Use the integrated T3-80 and T3-82 manifests from current main. Deploy the app f
 
 ```bash
 make load ACTION=start LOAD_CONTEXT="$CTX" LOAD_NAMESPACE="$NS" RPS=5 DURATION=20m
-kubectl --context "$CTX" -n "$NS" argo rollouts get rollout app --watch
+kubectl argo rollouts --context "$CTX" -n "$NS" get rollout app --watch
 ```
 
 Once Prometheus shows steady traffic, change the Rollout image from a second terminal using the same context and namespace. Set `CANDIDATE_IMAGE` to the published image before running the command.
 
 ```bash
-kubectl --context "$CTX" -n "$NS" argo rollouts set image app "app=${CANDIDATE_IMAGE:?Set a published ParcelPost image}"
-kubectl --context "$CTX" -n "$NS" argo rollouts promote app
+kubectl argo rollouts --context "$CTX" -n "$NS" set image app "app=${CANDIDATE_IMAGE:?Set a published ParcelPost image}"
+kubectl argo rollouts --context "$CTX" -n "$NS" promote app
 ```
 
 Run the promotion command once at each confirmed pause (10%, 25%, and 50%). Record the UTC timestamps of the image change, each pause and promotion, and the final healthy state. Keep load running until after the final promotion. For the final k6 summary, let the Job finish, then save its logs before stopping it.

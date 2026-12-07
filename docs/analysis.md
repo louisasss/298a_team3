@@ -55,3 +55,24 @@ For T3-86's single-endpoint case, confirm that the selected route receives
 enough traffic for its fault to cross the aggregate gate. The smoke test's
 healthy-response threshold is separate from the outcome expected under fault
 injection.
+
+
+### Observed Kind results
+
+The stable-only two-minute run at 5 RPS passed 71.72% of scenario checks
+with 21 dropped iterations and 5 s end-to-end k6 p95 at a 250m app CPU
+limit. At 1 CPU, the same workload passed 100% of checks with zero drops and
+65.51 ms k6 p95. Revisions 17 and 18 used 1 CPU for both cohorts in Kind.
+The CPU adjustment was applied to the test cluster.
+
+| Revision | Scenario | Observation |
+| --- | --- | --- |
+| 8 | No traffic | The empty inline measurement was Inconclusive and paused the rollout at 10%. |
+| 10 | 1000 ms latency injection | The inline error rate was 0%, background p95 was 2.425 s, and the controller aborted before the next inline gate measured. The stable pod restarted during warm-up and was ready at the final snapshot. |
+| 17 | Healthy, 5 RPS, 1 CPU | All three inline checks measured 0% errors. Background p95 measured 82.8 ms and 81.0 ms. The candidate reached 100% automatically. |
+| 18 | 0.10 error injection, 5 RPS, 1 CPU | The inline check measured 12.55% errors and paused at 10% as Inconclusive. Background p95 measurements ranged from 67.5 to 83.3 ms. |
+
+Save the analysis and rollout outputs before undoing to the recorded healthy
+revision. After the undo, confirm that the original stable ReplicaSet is
+ready. Use a fresh candidate pod-template annotation on repeated trials so
+the query window only contains observations from the new cohort.

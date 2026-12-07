@@ -46,4 +46,14 @@ sum(up{namespace="default",service="app-metrics"})
 
 Use the run namespace in place of `default` if needed. Require positive aggregate request and successful shipment traffic throughout the observed rollout, and investigate zero rates, missing samples, or scrape failures. Compare the graphs with the rollout timestamps and k6 summary. Prometheus samples verify continuity at scrape resolution. A one-minute rate can smooth over shorter gaps, so report that limit.
 
-Record the context, namespace, initial and candidate images, RPS, duration, rollout timeline, k6 summary, and Prometheus graph or query export. The full-rollout acceptance check remains pending until that evidence is collected.
+Record the context, namespace, initial and candidate images, RPS, duration, rollout timeline, k6 summary, and Prometheus graph or query export.
+
+## Completed Kind validation
+
+The 60-second smoke run at `RPS=5` completed 300 iterations with 302 of 302 checks passing, zero dropped iterations, and zero HTTP failures.
+
+The full manual rollout at `RPS=5` moved from image `448851ff1afbcdaef13c5d8cb3d732114163fd92` to `ef50d1b87e04b29b2b02a4585ceca0593381719c`. It reached 25% at 01:55:50 UTC, 50% at 01:57:06 UTC, and Healthy at 01:57:23 UTC on December 7, 2026.
+
+Both the overall request rate and successful shipment request rate were positive at all 23 Prometheus evaluation points from 01:52:00 to 01:57:30 UTC. The Job was stopped after promotion, before its planned 20-minute run ended. The last saved progress line showed 1,880 completed iterations and zero interrupted iterations.
+
+The reviewer repeated the full rollout twice and reported steady traffic with no 5xx responses. Those runs reported 21 and 4 dropped k6 iterations, respectively. See [PR #47](https://github.com/louisasss/298a_team3/pull/47) for the graphs and review notes.

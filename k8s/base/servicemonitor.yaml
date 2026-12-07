@@ -12,3 +12,7 @@ spec:
     - port: http
       path: /metrics
       interval: 15s
+      relabelings:
+        - action: replace
+          sourceLabels: [__meta_kubernetes_pod_label_rollouts_pod_template_hash]
+          targetLabel: pod_template_hash

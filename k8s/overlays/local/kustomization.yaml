@@ -3,6 +3,14 @@ kind: Kustomization
 
 resources:
 - ../../base
+patches:
+- target:
+    kind: Rollout
+    name: app
+  patch: |-
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/limits/cpu
+      value: "1"
 images:
 - name: traefik/whoami
   newName: ghcr.io/louisasss/298a_team3/parcelpost

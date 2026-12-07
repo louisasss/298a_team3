@@ -1,0 +1,25 @@
+Name:            app
+Namespace:       default
+Status:          [31m✖[0m Degraded
+Message:         RolloutAborted: Rollout aborted update to revision 2: Step-based analysis phase error/failed: Metric "shipment-error-rate" assessed Failed due to failed (1) > failureLimit (0)
+Strategy:        Canary
+  Step:          0/7
+  SetWeight:     0
+  ActualWeight:  0
+Images:          ghcr.io/louisasss/298a_team3/parcelpost:69b890167bcebc77b45f58ec9ef8c0907bc9bcaf ([32mstable[0m)
+Replicas:
+  Desired:       1
+  Current:       1
+  Updated:       0
+  Ready:         1
+  Available:     1
+
+NAME                             KIND         STATUS        AGE   INFO
+⟳ app                            Rollout      [31m✖[0m Degraded    15m   
+├──# revision:2                                                   
+│  ├──⧉ [33mapp-695f6657b5[0m           ReplicaSet   [0m•[0m ScaledDown  5m7s  [33mcanary[0m,delay:passed
+│  ├──α [0mapp-695f6657b5-2-1[0m       AnalysisRun  [31m✖[0m Failed      5m1s  [31m✖[0m 1
+│  └──α [0mapp-695f6657b5-2[0m         AnalysisRun  [32m✔[0m Successful  5m1s  
+└──# revision:1                                                   
+   └──⧉ [32mapp-7f84cbd486[0m           ReplicaSet   [32m✔[0m Healthy     15m   [32mstable[0m
+      └──□ app-7f84cbd486-xnkrn  Pod          [32m✔[0m Running     15m   ready:1/1,restarts:2

@@ -89,9 +89,27 @@ spec:
           weightedTraefikServiceName: app-traffic
       steps:
         - setWeight: 10
-        - pause: {}
+        - analysis:
+            templates:
+              - templateName: app-error-rate
+            args:
+              - name: canary_pod_hash
+                valueFrom:
+                  podTemplateHashValue: Latest
         - setWeight: 25
-        - pause: {}
+        - analysis:
+            templates:
+              - templateName: app-error-rate
+            args:
+              - name: canary_pod_hash
+                valueFrom:
+                  podTemplateHashValue: Latest
         - setWeight: 50
-        - pause: {}
+        - analysis:
+            templates:
+              - templateName: app-error-rate
+            args:
+              - name: canary_pod_hash
+                valueFrom:
+                  podTemplateHashValue: Latest
         - setWeight: 100

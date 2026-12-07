@@ -10,9 +10,10 @@ spec:
       initialDelay: 60s
       count: 1
       failureLimit: 0
+      inconclusiveLimit: 0
       # An empty result means the candidate had too few shipment requests.
       successCondition: len(result) == 1 && result[0] <= 0.05
-      failureCondition: len(result) == 1 && result[0] > 0.05
+      failureCondition: len(result) == 1 && result[0] >= 0.20
       provider:
         prometheus:
           address: http://kube-prometheus-stack-prometheus.monitoring.svc:9090

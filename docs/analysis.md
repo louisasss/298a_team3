@@ -46,7 +46,7 @@ and final Rollout status before resetting to the recorded healthy revision.
 | Healthy baseline | Fault settings unset | Inline gates pass, background p95 is in the pass band, and the rollout reaches 100%. |
 | Latency-only fault | Start with FAILURE_LATENCY_MS=1000, error rate unset, and target unset to affect all shipment routes | The first inline error gate passes. The background p95 is at least 500 ms and aborts while a later inline gate is still pending. |
 | No traffic | Fault settings unset, load Job stopped | The new candidate's first analysis has no usable sample and the rollout pauses. |
-| Borderline error rate | Start with FAILURE_ERROR_RATE=0.10, latency and target unset | The measured error rate is greater than 5% and below 20%, and the rollout pauses. Repeat before using this setting in T3-86. |
+| Borderline error rate | Start with FAILURE_ERROR_RATE=0.10, latency and target unset | The measured error rate is greater than 5% and below 20%, and the rollout pauses. Allow the pause to occur at any inline gate. |
 
 Compare against the measured rate rather than the configured injection
 probability. At 10% weight, 5 RPS gives roughly 30 canary requests per minute
@@ -62,7 +62,7 @@ injection.
 The stable-only two-minute run at 5 RPS passed 71.72% of scenario checks
 with 21 dropped iterations and 5 s end-to-end k6 p95 at a 250m app CPU
 limit. At 1 CPU, the same workload passed 100% of checks with zero drops and
-65.51 ms k6 p95. Revisions 17 and 18 used 1 CPU for both cohorts in Kind.
+65.51 ms k6 p95. Revisions 17, 18, and 20 used 1 CPU for both cohorts in Kind.
 The CPU adjustment was applied to the test cluster.
 
 | Revision | Scenario | Observation |
@@ -71,6 +71,12 @@ The CPU adjustment was applied to the test cluster.
 | 10 | 1000 ms latency injection | The inline error rate was 0%, background p95 was 2.425 s, and the controller aborted before the next inline gate measured. The stable pod restarted during warm-up and was ready at the final snapshot. |
 | 17 | Healthy, 5 RPS, 1 CPU | All three inline checks measured 0% errors. Background p95 measured 82.8 ms and 81.0 ms. The candidate reached 100% automatically. |
 | 18 | 0.10 error injection, 5 RPS, 1 CPU | The inline check measured 12.55% errors and paused at 10% as Inconclusive. Background p95 measurements ranged from 67.5 to 83.3 ms. |
+| 20 | Repeat with 0.10 error injection, 5 RPS, 1 CPU | The first inline check measured 0% and passed. The second measured 8.00% and became Inconclusive at the 25% gate. |
+
+For T3-86, use the numeric metric and AnalysisRun phase to confirm the
+borderline result. Both trials reached the inconclusive band with the same
+injection setting, at different gates. An empty measurement indicates
+insufficient traffic and does not verify this scenario.
 
 Save the analysis and rollout outputs before undoing to the recorded healthy
 revision. After the undo, confirm that the original stable ReplicaSet is

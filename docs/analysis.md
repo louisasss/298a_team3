@@ -65,6 +65,15 @@ limit. At 1 CPU, the same workload passed 100% of checks with zero drops and
 65.51 ms k6 p95. Revisions 17, 18, and 20 used 1 CPU for both cohorts in Kind.
 The CPU adjustment was applied to the test cluster.
 
+The integrated 250m check used candidate `6447898555` and stable
+`56d89cb4dd`. At 5 RPS the 60-second smoke test passed all 303 checks
+with zero drops. In revision 23 the first inline AnalysisRun
+`app-6447898555-23-1` succeeded at 18:34:10 UTC on December 7, 2026,
+with 0% 5xx. The background AnalysisRun `app-6447898555-23` failed
+at 18:34:25 UTC with 737.5 ms shipment p95 and the rollout aborted.
+The local overlay uses a 1 CPU app limit for the follow-up calibration.
+The base CPU limit is 250m. The gate thresholds are the same in both runs.
+
 | Revision | Scenario | Observation |
 | --- | --- | --- |
 | 8 | No traffic | The empty inline measurement was Inconclusive and paused the rollout at 10%. |

@@ -11,7 +11,7 @@ Set the context and namespace explicitly for the target installation.
 
 ```bash
 kubectl argo rollouts --context "$CTX" -n "$NS" get rollout app
-kubectl --context "$CTX" -n "$NS" get analysisruns   --sort-by=.metadata.creationTimestamp
+kubectl --context "$CTX" -n "$NS" get analysisruns --sort-by=.metadata.creationTimestamp
 kubectl --context "$CTX" -n "$NS" describe analysisrun "$RUN"
 ```
 

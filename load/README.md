@@ -4,7 +4,7 @@ Run these commands from the repository root in a Bash shell with GNU Make, kubec
 
 ## Smoke test
 
-Use disposable Kind for the first run. Set up the cluster and platform with the root README, including Postgres access. For a manually driven rollout, use a disposable installation without an Argo CD Application actively reconciling the workload. Check the cluster context, confirm both the app and Traefik are ready, and verify that Prometheus scrapes the dedicated `app-metrics` Service.
+Use disposable Kind for the first run. Set up the cluster and platform with the root README, including Postgres access. For a direct image change, use a disposable installation without an Argo CD Application actively reconciling the workload. Check the cluster context, confirm both the app and Traefik are ready, and verify that Prometheus scrapes the dedicated `app-metrics` Service.
 
 ```bash
 CTX=kind-canary-pipeline
@@ -20,21 +20,20 @@ A passing smoke run has a successful readiness and metrics preflight, no dropped
 
 ## Full rollout
 
-Use the integrated T3-80 and T3-82 manifests from current main. Deploy the app from current main or an integration checkout containing main, then run the load commands from the T3-83 checkout. Verify the deployed overlay renders an Argo Rollout named `app`, a weighted Traefik route, and the dedicated metrics Service. Select a distinct, published, healthy ParcelPost image. Allow time for the three manual pauses and the final promotion. This example gives the Job a 20-minute run window.
+Deploy the integrated local overlay with both AnalysisTemplates. Verify the Rollout `app`, Traefik weighted route, and `app-metrics` scrape target. On a disposable directly managed installation, select a distinct, published, healthy ParcelPost image. For an Argo CD-managed installation, change the overlay image and let Argo CD sync it. The example keeps the Job running for up to 20 minutes.
 
 ```bash
 make load ACTION=start LOAD_CONTEXT="$CTX" LOAD_NAMESPACE="$NS" RPS=5 DURATION=20m
-kubectl --context "$CTX" -n "$NS" argo rollouts get rollout app --watch
+kubectl argo rollouts --context "$CTX" -n "$NS" get rollout app --watch
 ```
 
 Once Prometheus shows steady traffic, change the Rollout image from a second terminal using the same context and namespace. Set `CANDIDATE_IMAGE` to the published image before running the command.
 
 ```bash
-kubectl --context "$CTX" -n "$NS" argo rollouts set image app "app=${CANDIDATE_IMAGE:?Set a published ParcelPost image}"
-kubectl --context "$CTX" -n "$NS" argo rollouts promote app
+kubectl argo rollouts --context "$CTX" -n "$NS" set image app "app=${CANDIDATE_IMAGE:?Set a published ParcelPost image}"
 ```
 
-Run the promotion command once at each confirmed pause (10%, 25%, and 50%). Record the UTC timestamps of the image change, each pause and promotion, and the final healthy state. Keep load running until after the final promotion. For the final k6 summary, let the Job finish, then save its logs before stopping it.
+Watch the 10%, 25%, and 50% inline gates and the background latency AnalysisRun. Record their UTC timestamps, measurements, and phases, plus the final Healthy state at 100%. Keep traffic running through promotion and save the k6 logs before stopping the Job. If analysis pauses or aborts, follow the [operator guide](../docs/manual-rollouts.md).
 
 Examine the following PromQL expressions over the entire recorded interval, including a baseline before the image change and a period after promotion. Evaluate every 15 seconds, matching the ServiceMonitor interval. Check the original scrape timestamps and coverage as well, since a query can reuse recent samples.
 

@@ -119,9 +119,24 @@ python agents/agent1/run_ci.py --mode release --base <last-deployed-sha> --head 
 
 The script always exits 0, so it never blocks a PR or a release. Add `--log <file>.jsonl` to keep the decision record, including the model's raw answer.
 
+
+## Live run (proof of concept)
+
+Runs the analysis agent once on an in-progress canary, using live Prometheus metrics. It prints and logs the decision next to the static rule's and never acts on the rollout; the AnalysisTemplates stay in control. Needs the kind cluster with the app deployed, load running, and a canary in progress (for example, a scenario from `scenarios/`).
+
+```bash
+# in its own terminal, left running
+kubectl -n monitoring port-forward svc/kube-prometheus-stack-prometheus 9090:9090
+
+# with API_KEY set
+python agents/agent1/run_live.py --log live.jsonl
+```
+
+Two recorded runs (30% and 10% error canaries) are in `scoring/results/live_kind/`.
+
 ## Known limitations
 
 - Evaluated on simulated canary data only; results will change on the real apps.
-- Replay only: no live Prometheus/Argo source yet.
+- Live runs are one-shot and advisory only (`run_live.py`): no shadow-mode loop, and the decision never controls the rollout (agent service, T3-96, 298B).
 - The PR review job runs the PR branch's own `run_ci.py` with the API key available (acceptable for this team repo; fork PRs get no secrets).
 - Large diffs are cut at 8,000 characters, and briefs list at most 10 commits; both are flagged to the model, and partial briefs are marked.

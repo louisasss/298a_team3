@@ -3,7 +3,7 @@
 - Subject: the GET /metrics endpoint of the ParcelPost app (Prometheus text format)
 - Consumer: T3-68 (implementation)
 - Ratifiers: Pragya (analysis), Louisa (agent side)
-- Status: Ratified — the T3-68 implementation on main matches this contract
+- Status: Ratified — app-emitted metrics match main; scrape-attached label pending (298B)
 
 ## 1. The metrics
 
@@ -25,7 +25,8 @@ images — and is the same string that /version reports (T3-69).
 
 ## 2. Label rules
 - route is always the route template (e.g. /shipments/{shipment_id}),
-  never the raw request path.
+  never the raw request path. route="unmatched" is used for requests
+  that match no route template.
 - No label value may be unbounded: no shipment ids, no tracking codes,
   no error messages. A label is allowed only if all its possible values
   can be listed in advance.
@@ -50,6 +51,10 @@ template revisions, including config-only canaries with the same image
 SHA; consumers map the hash to stable or canary from Rollout status.
 
 ## 4. The decision queries this contract must support
+Note: until the pod_template_hash relabeling lands, these queries
+group by version as a fallback; the split then uses version instead
+of pod_template_hash.
+
 Error rate per version (window shown is illustrative; the
 AnalysisTemplates set the real window):
 
@@ -61,7 +66,7 @@ p95 latency per version:
 
     histogram_quantile(0.95, sum by (version, le) (rate(http_request_duration_seconds_bucket[2m])))
 
-Traffic per version is the second query's denominator pattern without
+Traffic per version is the first query's denominator pattern without
 the division. The classifier's features (error rate, latency, traffic,
 per version) are these same quantities.
 

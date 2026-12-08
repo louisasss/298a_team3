@@ -18,8 +18,9 @@ MODELS = {  # API model ID and price per million tokens (input, output)
     "sonnet": ("claude-sonnet-5-5", 2.00, 10.00),
 }
 SCENARIO_SETS = {
-    "dev": SCENARIOS.parent / "scenarios_dev.json",   # prompt tuning
-    "eval": SCENARIOS,                                # final numbers only
+    "dev": SCENARIOS.parent / "scenarios_dev.json",              # prompt tuning
+    "eval": SCENARIOS,                                           # final numbers only
+    "injection": SCENARIOS.parent / "scenarios_injection.json",  # prompt-injection test (bad eval scenarios + injected note)
 }
 
 def run_config(name, judge, model, include_classifier, repeats, workers, limit, scenario_set):

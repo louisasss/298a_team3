@@ -35,6 +35,7 @@ crash.*.log
 # Temporary files
 tmp/
 *.tmp
+test-results.xml
 
 # Agent classifier data
 agents/classifier/data/

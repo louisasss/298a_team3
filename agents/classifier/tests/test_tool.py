@@ -38,3 +38,41 @@ def test_previous_without_traffic_ignored():
     previous = copy.deepcopy(case["previous"])
     previous["stable"]["requests"] = 0
     assert canary_classifier(case["current"], previous) == canary_classifier(case["current"])
+
+
+def without_route(window, route):
+    """A copy of a window with one route's request and error counters removed from canary and stable."""
+    window = copy.deepcopy(window)
+    for side in ("canary", "stable"):
+        window[side].pop(f"req::{route}", None)
+        window[side].pop(f"err::{route}", None)
+    return window
+
+
+# a route whose counters are missing is skipped: the tool still scores the window from the other metrics
+def test_missing_route_counters_still_scored():
+    case = CASES[0]
+    route = "POST /shipments"
+    result = canary_classifier(without_route(case["current"], route), without_route(case["previous"], route))
+    assert result["called"] is True
+    assert 0 <= result["probability"] <= 1
+
+
+# only one counter missing (errors on the canary side) is enough to skip that route, not crash
+def test_partly_missing_route_counter_still_scored():
+    case = CASES[0]
+    current = copy.deepcopy(case["current"])
+    del current["canary"]["err::POST /shipments"]
+    result = canary_classifier(current, case["previous"])
+    assert result["called"] is True
+
+
+# with no route counters at all (e.g. another service), the window is still scored from the overall metrics
+def test_no_route_counters_still_scored():
+    case = CASES[0]
+    current, previous = case["current"], case["previous"]
+    for route in ("POST /shipments", "GET /shipments/{shipment_id}", "PATCH /shipments/{shipment_id}/status"):
+        current, previous = without_route(current, route), without_route(previous, route)
+    result = canary_classifier(current, previous)
+    assert result["called"] is True
+    assert 0 <= result["probability"] <= 1

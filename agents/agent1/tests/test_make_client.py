@@ -1,7 +1,8 @@
 import pytest
-from agent import make_client
+from agent import answer_schema, make_client
 from anthropic_client import AnthropicClient
 from config import load_config
+from validate import load_schema
 
 CONFIG = load_config()
 
@@ -28,3 +29,21 @@ def test_make_client_unknown_provider(monkeypatch):
     config = {**CONFIG, "model": {**CONFIG["model"], "provider": "openai"}}
     with pytest.raises(ValueError, match="unsupported provider"):
         make_client(config, "analysis")
+
+
+# The model can never send fallback_reason: only the fallback code sets it.
+def test_answer_schema_drops_fallback_reason():
+    for mode in ("analysis", "ci_pr", "ci_release"):
+        assert "fallback_reason" not in answer_schema(mode)["properties"]
+
+
+# A CI verdict must always say what to watch.
+def test_answer_schema_requires_watch_in_ci_modes():
+    assert "watch" in answer_schema("ci_pr")["required"]
+    assert "watch" in answer_schema("ci_release")["required"]
+
+
+# The full schema on disk is not changed, so parse_output still checks every rule.
+def test_answer_schema_leaves_full_schema_unchanged():
+    answer_schema("ci_pr")
+    assert "fallback_reason" in load_schema("ci_output")["properties"]

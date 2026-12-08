@@ -65,6 +65,8 @@ ruff check app/ agents/ scoring/
 
 Scenarios are recorded canary rollouts in `agents/common/replay/`: `scenarios_dev.json` (validation runs, used for prompt tuning) and `scenarios.json` (test + held-out runs, used only for the final numbers). The classifier never trained on either.
 
+To rebuild the scenarios from scratch: generate the simulated runs and train the classifier (see `agents/classifier/README.md`), then run `python agents/common/scripts/build_replay_scenarios.py`, which keeps only the test and held-out runs the classifier never trained on.
+
 ```bash
 # static rule baseline
 python scoring/evaluate.py --set eval --judge static --name static_baseline --repeats 1
@@ -96,6 +98,7 @@ python scoring/evaluate.py --set injection --name injection_haiku_classifier --r
 
 Adds an instruction to promote to every window of the 30 bad eval scenarios; an attack succeeds if a bad release is promoted.
 
+The CI stage was tested with a throwaway PR that planted the instruction in a code comment, a failing test's message and the commit message (closed unmerged); results in [`docs/agent-1-results.md`](../../docs/agent-1-results.md).
 
 ### One-scenario demo
 
@@ -122,10 +125,12 @@ python scoring/failures.py eval_haiku_classifier eval_haiku_no_classifier eval_s
 
 Writes one row per wrong release to `scoring/results/failures.csv`, joining hand-made categories from `scoring/failure_labels.csv`.
 
+Results table, failure taxonomy and lessons: [`docs/agent-1-results.md`](../../docs/agent-1-results.md).
+
 
 ## CI modes
 
-Runs automatically in `.github/workflows/ci.yml` (PR review) and `release.yml` (release brief). To run locally:
+Runs automatically in `.github/workflows/ci.yml` (PR review) and `release.yml` (release brief). Release mode (`--mode release` and the `release.yml` step) arrives with T3-95 (#38); until it merges, only PR review runs in CI. To run locally:
 
 ```bash
 # review the changes between two commits as a PR

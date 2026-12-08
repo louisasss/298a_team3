@@ -5,27 +5,25 @@ metadata:
 data:
   brief.json: |-
     {
-      "risk_level": "medium",
-      "endpoints_touched": [
-        "/metrics"
-      ],
-      "watch": "Watch 5xx error rate and p95 latency per version on /metrics. Empty or NaN query results mean insufficient data, not health. The pod_template_hash split is pending, so per-version grouping falls back to version.",
-      "last_deployed_sha": "ebdb27a59abbe22cf3ae449d6c0a7f5cc593a8dc",
-      "release_sha": "013639381265dd992337c964c87e46c8648ccff0",
+      "risk_level": "low",
+      "endpoints_touched": [],
+      "watch": "No app endpoint logic changed in the visible diff, so watch the usual /shipments error rate and latency. The diff was truncated, so check the k8s overlay changes before promoting.",
+      "last_deployed_sha": "013639381265dd992337c964c87e46c8648ccff0",
+      "release_sha": "87f61656900756f93226745d0aeea2e3a2c7620e",
       "commit_shas": [
-        "013639381265dd992337c964c87e46c8648ccff0",
-        "569680c82f3ea9400abfdc922668a78fe15f8548",
-        "2321a0bea09c39d875880383bcc827c02e331041",
-        "f364e593e7522e11af9b9a3e36956d7ee327090c",
-        "38cb10d731698440792fb7f0a1da3851483c77b6",
-        "5ab589824a0ca30d64c164b9eceaf7ebcd530dd5",
-        "657a2d06b6a22e421f429363c40597934159b3e2",
-        "672661f2fcc563c260c325fe1cde8d26df4f7881"
+        "87f61656900756f93226745d0aeea2e3a2c7620e",
+        "9bbed0d74d78c7ae44b7df19ecd2aa5706d0db6e",
+        "0d3913752e7cbcb6e7b5e5efc62c2a3d504d578f",
+        "c0606f2506709dbb806ba0289199fc0bb02c222d",
+        "fae0949055047f2c718720f0525deb4e9c721208",
+        "6dd40b16191ae02806a78b9265a4fb1f7a4f03f3",
+        "1cb4219f7d02ab4fc4c78f062b0a1c98e9e985a3",
+        "46c71eb69137b58c4caa81186b68898c6a600da9"
       ],
       "partial_brief": true,
       "llm_name": "claude-haiku-5-5",
       "fallback_used": false
     }
-  risk_level: medium
-  release_sha: 013639381265dd992337c964c87e46c8648ccff0
+  risk_level: low
+  release_sha: 87f61656900756f93226745d0aeea2e3a2c7620e
   fallback_used: 'false'

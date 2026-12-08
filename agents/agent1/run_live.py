@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "common"))
 from agent import make_client, run_agent  # noqa: E402
 from config import load_config  # noqa: E402
-from live_source import LiveSource  # noqa: E402
+from live_source import LiveSource, PrometheusUnavailable, has_samples  # noqa: E402
 from static_check import static_decision  # noqa: E402
 from tools import make_tools, tool_definitions  # noqa: E402
 
@@ -60,6 +60,17 @@ def main():
 
     source = LiveSource(args.prometheus, state["canary_hash"], state["stable_hash"], state["weight"],
                         current_window, args.window_seconds)
+    try:
+        window = source.window_metrics(current_window)
+    except PrometheusUnavailable as error:
+        print(f"{error}\nStart the port-forward in another terminal and try again:\n"
+              "  kubectl -n monitoring port-forward svc/kube-prometheus-stack-prometheus 9090:9090")
+        sys.exit(1)
+    if not has_samples(window):
+        print(f"No shipment traffic in window {current_window} (canary {window['canary']['requests']}, "
+              f"stable {window['stable']['requests']} requests), so there is nothing to judge; the model was not called. "
+              "Check the load generator is running (make load ACTION=start) and wait for a full window.")
+        sys.exit(1)
     include_classifier = not args.no_classifier
     input_data = {
         "canary_pod_hash": state["canary_hash"],

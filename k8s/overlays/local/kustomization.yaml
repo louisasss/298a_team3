@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
 - ../../base
+- release-brief.yaml
 patches:
 - patch: |-
     - op: replace
@@ -14,4 +15,4 @@ patches:
 images:
 - name: traefik/whoami
   newName: ghcr.io/louisasss/298a_team3/parcelpost
-  newTag: 94d223143341ece8a4bcaf2039e4c489672cd16a
+  newTag: ebdb27a59abbe22cf3ae449d6c0a7f5cc593a8dc

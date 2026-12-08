@@ -2,4 +2,16 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ../../base
+- ../../base
+patches:
+- patch: |-
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/limits/cpu
+      value: "1"
+  target:
+    kind: Rollout
+    name: app
+images:
+- name: traefik/whoami
+  newName: ghcr.io/louisasss/298a_team3/parcelpost
+  newTag: 94d223143341ece8a4bcaf2039e4c489672cd16a

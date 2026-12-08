@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: app-latency
+spec:
+  args:
+    - name: canary_pod_hash
+  metrics:
+    - name: shipment-p95-latency
+      initialDelay: 75s
+      interval: 60s
+      failureLimit: 0
+      inconclusiveLimit: 0
+      successCondition: len(result) == 1 && result[0] >= 0 && result[0] <= 0.25
+      failureCondition: len(result) == 1 && result[0] >= 0.5
+      provider:
+        prometheus:
+          address: http://kube-prometheus-stack-prometheus.monitoring.svc:9090
+          query: |
+            histogram_quantile(
+              0.95,
+              sum by (le) (rate(http_request_duration_seconds_bucket{
+                service="app-metrics",
+                pod_template_hash="{{args.canary_pod_hash}}",
+                route=~"/shipments(/.*)?"
+              }[2m]))
+            )
+            and
+            (
+              sum(increase(http_request_duration_seconds_count{
+                service="app-metrics",
+                pod_template_hash="{{args.canary_pod_hash}}",
+                route=~"/shipments(/.*)?"
+              }[2m])) >= 10
+            )

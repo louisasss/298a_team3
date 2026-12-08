@@ -1,0 +1,10 @@
+[
+  {
+    "scenarios": 56,
+    "accuracy": 0.7678571428571429,
+    "missed_bad": 12,
+    "false_rollbacks": 1,
+    "inconclusive": 0,
+    "mean_detection_window": 2.7222222222222223
+  }
+]

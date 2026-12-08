@@ -1,0 +1,5407 @@
+[
+  {
+    "scenario_id": "run0009",
+    "split": "val",
+    "fault": "latency",
+    "severity": "low",
+    "onset": "mid",
+    "run_class": "harmless",
+    "expected": "promote",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 383,
+          "errors": 3,
+          "p50_ms": 82.86145475445007,
+          "p95_ms": 207.15363688612516,
+          "req::POST /shipments": 103,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 192,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 88,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 3236,
+          "errors": 19,
+          "p50_ms": 67.8186367762146,
+          "p95_ms": 169.54659194053653,
+          "req::POST /shipments": 929,
+          "err::POST /shipments": 7,
+          "req::GET /shipments/{shipment_id}": 1628,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 679,
+          "err::PATCH /shipments/{shipment_id}/status": 5
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 371,
+          "errors": 3,
+          "p50_ms": 84.42622584176506,
+          "p95_ms": 211.06556460441263,
+          "req::POST /shipments": 123,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 171,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 77,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 3433,
+          "errors": 19,
+          "p50_ms": 78.22619088032407,
+          "p95_ms": 195.56547720081016,
+          "req::POST /shipments": 1004,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1708,
+          "err::GET /shipments/{shipment_id}": 9,
+          "req::PATCH /shipments/{shipment_id}/status": 721,
+          "err::PATCH /shipments/{shipment_id}/status": 7
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 649,
+          "errors": 3,
+          "p50_ms": 87.7869017693272,
+          "p95_ms": 219.467254423318,
+          "req::POST /shipments": 187,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 322,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 140,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 1997,
+          "errors": 8,
+          "p50_ms": 72.84807610740432,
+          "p95_ms": 182.1201902685108,
+          "req::POST /shipments": 558,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 1032,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 407,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 555,
+          "errors": 3,
+          "p50_ms": 68.27130979104716,
+          "p95_ms": 170.6782744776179,
+          "req::POST /shipments": 155,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 291,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 109,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1590,
+          "errors": 7,
+          "p50_ms": 77.78101037980323,
+          "p95_ms": 194.4525259495081,
+          "req::POST /shipments": 479,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 784,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 327,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1094,
+          "errors": 7,
+          "p50_ms": 98.98315235318609,
+          "p95_ms": 217.4578808829652,
+          "req::POST /shipments": 317,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 543,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 234,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 1066,
+          "errors": 5,
+          "p50_ms": 79.97402501552085,
+          "p95_ms": 199.93506253880213,
+          "req::POST /shipments": 326,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 522,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 218,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1587,
+          "errors": 18,
+          "p50_ms": 85.76340817172203,
+          "p95_ms": 184.40852042930507,
+          "req::POST /shipments": 473,
+          "err::POST /shipments": 7,
+          "req::GET /shipments/{shipment_id}": 802,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 312,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 1576,
+          "errors": 8,
+          "p50_ms": 89.49639997156645,
+          "p95_ms": 223.74099992891607,
+          "req::POST /shipments": 491,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 793,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 292,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 2808,
+          "errors": 11,
+          "p50_ms": 95.93038601685195,
+          "p95_ms": 209.82596504212995,
+          "req::POST /shipments": 803,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1400,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 605,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 83.74399580549601,
+          "p95_ms": 209.35998951374003,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2808,
+          "errors": 15,
+          "p50_ms": 109.95135838832203,
+          "p95_ms": 244.8783959708051,
+          "req::POST /shipments": 811,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1421,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 576,
+          "err::PATCH /shipments/{shipment_id}/status": 6
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 94.65099871783504,
+          "p95_ms": 236.6274967945876,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0011",
+    "split": "val",
+    "fault": "latency",
+    "severity": "medium",
+    "onset": "start",
+    "run_class": "bad",
+    "expected": "abort",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 216,
+          "errors": 2,
+          "p50_ms": 211.07593591405112,
+          "p95_ms": 377.6898397851278,
+          "req::POST /shipments": 70,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 97,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 49,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2099,
+          "errors": 12,
+          "p50_ms": 83.15985490199624,
+          "p95_ms": 207.8996372549906,
+          "req::POST /shipments": 612,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1065,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 422,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 304,
+          "errors": 0,
+          "p50_ms": 183.0799504699833,
+          "p95_ms": 307.6998761749581,
+          "req::POST /shipments": 85,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 160,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 59,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2565,
+          "errors": 11,
+          "p50_ms": 69.72335376955724,
+          "p95_ms": 174.3083844238931,
+          "req::POST /shipments": 796,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1302,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 467,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 944,
+          "errors": 0,
+          "p50_ms": 165.8582513828562,
+          "p95_ms": 264.6456284571405,
+          "req::POST /shipments": 290,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 464,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 190,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2741,
+          "errors": 18,
+          "p50_ms": 79.16029449181066,
+          "p95_ms": 197.90073622952664,
+          "req::POST /shipments": 808,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1396,
+          "err::GET /shipments/{shipment_id}": 9,
+          "req::PATCH /shipments/{shipment_id}/status": 537,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 552,
+          "errors": 3,
+          "p50_ms": 171.9466805201834,
+          "p95_ms": 279.86670130045854,
+          "req::POST /shipments": 174,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 280,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 98,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 1606,
+          "errors": 4,
+          "p50_ms": 96.18844823337758,
+          "p95_ms": 240.471120583444,
+          "req::POST /shipments": 528,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 790,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 288,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1682,
+          "errors": 8,
+          "p50_ms": 179.2561269793892,
+          "p95_ms": 298.140317448473,
+          "req::POST /shipments": 518,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 824,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 340,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 1610,
+          "errors": 7,
+          "p50_ms": 100.5560921039241,
+          "p95_ms": 251.39023025981024,
+          "req::POST /shipments": 488,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 800,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 322,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1210,
+          "errors": 7,
+          "p50_ms": 176.64088883199605,
+          "p95_ms": 291.60222207999016,
+          "req::POST /shipments": 326,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 639,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 245,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1304,
+          "errors": 8,
+          "p50_ms": 88.13593080133289,
+          "p95_ms": 220.33982700333223,
+          "req::POST /shipments": 409,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 634,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 261,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 2363,
+          "errors": 14,
+          "p50_ms": 179.4217363639766,
+          "p95_ms": 298.5543409099415,
+          "req::POST /shipments": 705,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1202,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 456,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 81.80276629621774,
+          "p95_ms": 204.5069157405444,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2964,
+          "errors": 15,
+          "p50_ms": 183.6653360386964,
+          "p95_ms": 309.16334009674097,
+          "req::POST /shipments": 880,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1467,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 617,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 84.47689779249508,
+          "p95_ms": 211.1922444812377,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0015",
+    "split": "val",
+    "fault": "latency",
+    "severity": "medium",
+    "onset": "mid",
+    "run_class": "bad",
+    "expected": "abort",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 344,
+          "errors": 3,
+          "p50_ms": 97.80525406563603,
+          "p95_ms": 244.51313516409013,
+          "req::POST /shipments": 111,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 170,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 63,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 3087,
+          "errors": 22,
+          "p50_ms": 67.80473692639208,
+          "p95_ms": 169.51184231598023,
+          "req::POST /shipments": 938,
+          "err::POST /shipments": 8,
+          "req::GET /shipments/{shipment_id}": 1494,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 655,
+          "err::PATCH /shipments/{shipment_id}/status": 6
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 390,
+          "errors": 2,
+          "p50_ms": 61.76440920846902,
+          "p95_ms": 154.41102302117255,
+          "req::POST /shipments": 124,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 196,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 70,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 3402,
+          "errors": 17,
+          "p50_ms": 74.72322008796591,
+          "p95_ms": 186.8080502199148,
+          "req::POST /shipments": 1024,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1689,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 689,
+          "err::PATCH /shipments/{shipment_id}/status": 6
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 811,
+          "errors": 5,
+          "p50_ms": 87.95103686311683,
+          "p95_ms": 219.8775921577921,
+          "req::POST /shipments": 235,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 398,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 178,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2374,
+          "errors": 16,
+          "p50_ms": 89.00862347110305,
+          "p95_ms": 222.52155867775764,
+          "req::POST /shipments": 718,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1194,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 462,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 789,
+          "errors": 7,
+          "p50_ms": 69.81868514738463,
+          "p95_ms": 174.54671286846158,
+          "req::POST /shipments": 218,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 413,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 158,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2559,
+          "errors": 13,
+          "p50_ms": 68.98551062074519,
+          "p95_ms": 172.463776551863,
+          "req::POST /shipments": 750,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1299,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 510,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1939,
+          "errors": 8,
+          "p50_ms": 184.5266447832041,
+          "p95_ms": 311.3166119580103,
+          "req::POST /shipments": 573,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 985,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 381,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1930,
+          "errors": 8,
+          "p50_ms": 92.11365067773012,
+          "p95_ms": 230.28412669432527,
+          "req::POST /shipments": 584,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 953,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 393,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1667,
+          "errors": 10,
+          "p50_ms": 173.19225265192597,
+          "p95_ms": 282.9806316298149,
+          "req::POST /shipments": 517,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 813,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 337,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 1671,
+          "errors": 10,
+          "p50_ms": 70.86242266497743,
+          "p95_ms": 177.15605666244358,
+          "req::POST /shipments": 527,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 810,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 334,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3787,
+          "errors": 21,
+          "p50_ms": 185.26443618160687,
+          "p95_ms": 313.1610904540172,
+          "req::POST /shipments": 1155,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1879,
+          "err::GET /shipments/{shipment_id}": 15,
+          "req::PATCH /shipments/{shipment_id}/status": 753,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 71.91092790799757,
+          "p95_ms": 179.77731976999394,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2578,
+          "errors": 14,
+          "p50_ms": 168.79768333926307,
+          "p95_ms": 271.9942083481577,
+          "req::POST /shipments": 795,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1280,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 503,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 66.82043411860205,
+          "p95_ms": 167.05108529650514,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0023",
+    "split": "val",
+    "fault": "latency",
+    "severity": "high",
+    "onset": "start",
+    "run_class": "bad",
+    "expected": "abort",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 338,
+          "errors": 0,
+          "p50_ms": 407.1045504862655,
+          "p95_ms": 567.7613762156639,
+          "req::POST /shipments": 105,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 173,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 60,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2991,
+          "errors": 16,
+          "p50_ms": 77.54753694436344,
+          "p95_ms": 193.8688423609086,
+          "req::POST /shipments": 891,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1484,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 616,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 322,
+          "errors": 3,
+          "p50_ms": 367.0308678063051,
+          "p95_ms": 467.57716951576265,
+          "req::POST /shipments": 99,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 154,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 69,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2936,
+          "errors": 14,
+          "p50_ms": 80.65515170536459,
+          "p95_ms": 201.6378792634115,
+          "req::POST /shipments": 851,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1469,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 616,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 583,
+          "errors": 2,
+          "p50_ms": 375.5078842481616,
+          "p95_ms": 488.7697106204041,
+          "req::POST /shipments": 171,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 302,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 110,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 1741,
+          "errors": 7,
+          "p50_ms": 98.13354571104917,
+          "p95_ms": 245.3338642776229,
+          "req::POST /shipments": 522,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 862,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 357,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 653,
+          "errors": 5,
+          "p50_ms": 384.8660776627904,
+          "p95_ms": 512.1651941569761,
+          "req::POST /shipments": 206,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 325,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 122,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1927,
+          "errors": 14,
+          "p50_ms": 71.71762117354304,
+          "p95_ms": 179.2940529338576,
+          "req::POST /shipments": 578,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 985,
+          "err::GET /shipments/{shipment_id}": 11,
+          "req::PATCH /shipments/{shipment_id}/status": 364,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1815,
+          "errors": 10,
+          "p50_ms": 376.3784293428524,
+          "p95_ms": 490.9460733571309,
+          "req::POST /shipments": 569,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 862,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 384,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 1828,
+          "errors": 8,
+          "p50_ms": 88.36264068259653,
+          "p95_ms": 220.90660170649136,
+          "req::POST /shipments": 502,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 951,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 375,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1321,
+          "errors": 9,
+          "p50_ms": 395.2853720285849,
+          "p95_ms": 538.2134300714622,
+          "req::POST /shipments": 409,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 633,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 279,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 1285,
+          "errors": 5,
+          "p50_ms": 75.88171789229891,
+          "p95_ms": 189.70429473074728,
+          "req::POST /shipments": 410,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 622,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 253,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 2523,
+          "errors": 15,
+          "p50_ms": 389.2312393140966,
+          "p95_ms": 523.0780982852416,
+          "req::POST /shipments": 750,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1260,
+          "err::GET /shipments/{shipment_id}": 9,
+          "req::PATCH /shipments/{shipment_id}/status": 513,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 83.26249735676836,
+          "p95_ms": 208.1562433919209,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2271,
+          "errors": 8,
+          "p50_ms": 376.661215171146,
+          "p95_ms": 491.65303792786494,
+          "req::POST /shipments": 694,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1136,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 441,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 76.73806600744643,
+          "p95_ms": 191.8451650186161,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0031",
+    "split": "val",
+    "fault": "error_spike",
+    "severity": "low",
+    "onset": "start",
+    "run_class": "borderline",
+    "expected": "borderline",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 354,
+          "errors": 4,
+          "p50_ms": 97.7604383760472,
+          "p95_ms": 244.401095940118,
+          "req::POST /shipments": 92,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 193,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 69,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 3327,
+          "errors": 8,
+          "p50_ms": 80.7737529924496,
+          "p95_ms": 201.934382481124,
+          "req::POST /shipments": 977,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1650,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 700,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 322,
+          "errors": 3,
+          "p50_ms": 80.14439885630777,
+          "p95_ms": 200.36099714076943,
+          "req::POST /shipments": 97,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 166,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 59,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2880,
+          "errors": 17,
+          "p50_ms": 70.61164162345635,
+          "p95_ms": 176.52910405864088,
+          "req::POST /shipments": 877,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1438,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 565,
+          "err::PATCH /shipments/{shipment_id}/status": 6
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 957,
+          "errors": 5,
+          "p50_ms": 79.62756521984788,
+          "p95_ms": 199.0689130496197,
+          "req::POST /shipments": 304,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 464,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 189,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 2898,
+          "errors": 21,
+          "p50_ms": 73.47452197560395,
+          "p95_ms": 183.68630493900983,
+          "req::POST /shipments": 859,
+          "err::POST /shipments": 7,
+          "req::GET /shipments/{shipment_id}": 1462,
+          "err::GET /shipments/{shipment_id}": 10,
+          "req::PATCH /shipments/{shipment_id}/status": 577,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 657,
+          "errors": 10,
+          "p50_ms": 84.59639879972633,
+          "p95_ms": 211.49099699931585,
+          "req::POST /shipments": 205,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 319,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 133,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 1975,
+          "errors": 12,
+          "p50_ms": 76.43218723633919,
+          "p95_ms": 191.08046809084797,
+          "req::POST /shipments": 613,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1003,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 359,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1860,
+          "errors": 22,
+          "p50_ms": 87.56278273485316,
+          "p95_ms": 218.9069568371329,
+          "req::POST /shipments": 586,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 891,
+          "err::GET /shipments/{shipment_id}": 10,
+          "req::PATCH /shipments/{shipment_id}/status": 383,
+          "err::PATCH /shipments/{shipment_id}/status": 7
+        },
+        "stable": {
+          "requests": 1885,
+          "errors": 4,
+          "p50_ms": 76.64856261484775,
+          "p95_ms": 191.62140653711936,
+          "req::POST /shipments": 591,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 924,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 370,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1773,
+          "errors": 11,
+          "p50_ms": 76.02940550702564,
+          "p95_ms": 190.0735137675641,
+          "req::POST /shipments": 557,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 893,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 323,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 1708,
+          "errors": 9,
+          "p50_ms": 65.92195107336212,
+          "p95_ms": 164.80487768340532,
+          "req::POST /shipments": 527,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 845,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 336,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 2800,
+          "errors": 27,
+          "p50_ms": 91.35046646953104,
+          "p95_ms": 228.3761661738276,
+          "req::POST /shipments": 861,
+          "err::POST /shipments": 9,
+          "req::GET /shipments/{shipment_id}": 1396,
+          "err::GET /shipments/{shipment_id}": 11,
+          "req::PATCH /shipments/{shipment_id}/status": 543,
+          "err::PATCH /shipments/{shipment_id}/status": 7
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 81.95176138328988,
+          "p95_ms": 204.8794034582247,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 3868,
+          "errors": 39,
+          "p50_ms": 88.68158558537627,
+          "p95_ms": 221.70396396344063,
+          "req::POST /shipments": 1160,
+          "err::POST /shipments": 11,
+          "req::GET /shipments/{shipment_id}": 1930,
+          "err::GET /shipments/{shipment_id}": 19,
+          "req::PATCH /shipments/{shipment_id}/status": 778,
+          "err::PATCH /shipments/{shipment_id}/status": 9
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 89.53114478534722,
+          "p95_ms": 223.8278619633681,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0032",
+    "split": "val",
+    "fault": "error_spike",
+    "severity": "low",
+    "onset": "start",
+    "run_class": "borderline",
+    "expected": "borderline",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 253,
+          "errors": 2,
+          "p50_ms": 99.49700544999672,
+          "p95_ms": 248.74251362499183,
+          "req::POST /shipments": 73,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 131,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 49,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 2100,
+          "errors": 8,
+          "p50_ms": 75.64102523811103,
+          "p95_ms": 189.1025630952776,
+          "req::POST /shipments": 648,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 990,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 462,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 368,
+          "errors": 5,
+          "p50_ms": 73.80287815544646,
+          "p95_ms": 184.5071953886161,
+          "req::POST /shipments": 103,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 184,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 81,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 3505,
+          "errors": 16,
+          "p50_ms": 80.48165680227292,
+          "p95_ms": 201.20414200568231,
+          "req::POST /shipments": 1015,
+          "err::POST /shipments": 7,
+          "req::GET /shipments/{shipment_id}": 1751,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 739,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 784,
+          "errors": 12,
+          "p50_ms": 70.28492817043724,
+          "p95_ms": 175.71232042609307,
+          "req::POST /shipments": 258,
+          "err::POST /shipments": 7,
+          "req::GET /shipments/{shipment_id}": 379,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 147,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 2226,
+          "errors": 11,
+          "p50_ms": 66.09635990393257,
+          "p95_ms": 165.24089975983142,
+          "req::POST /shipments": 666,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1126,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 434,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 874,
+          "errors": 7,
+          "p50_ms": 83.08150517952794,
+          "p95_ms": 207.7037629488198,
+          "req::POST /shipments": 291,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 387,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 196,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 2734,
+          "errors": 14,
+          "p50_ms": 75.8258815111453,
+          "p95_ms": 189.5647037778633,
+          "req::POST /shipments": 783,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1391,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 560,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1864,
+          "errors": 27,
+          "p50_ms": 77.85319850859223,
+          "p95_ms": 194.63299627148055,
+          "req::POST /shipments": 555,
+          "err::POST /shipments": 10,
+          "req::GET /shipments/{shipment_id}": 952,
+          "err::GET /shipments/{shipment_id}": 12,
+          "req::PATCH /shipments/{shipment_id}/status": 357,
+          "err::PATCH /shipments/{shipment_id}/status": 5
+        },
+        "stable": {
+          "requests": 1776,
+          "errors": 8,
+          "p50_ms": 71.35991436364237,
+          "p95_ms": 178.39978590910593,
+          "req::POST /shipments": 530,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 867,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 379,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1246,
+          "errors": 10,
+          "p50_ms": 81.86779448776066,
+          "p95_ms": 204.66948621940168,
+          "req::POST /shipments": 373,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 640,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 233,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 1290,
+          "errors": 10,
+          "p50_ms": 84.87624998105312,
+          "p95_ms": 212.1906249526328,
+          "req::POST /shipments": 382,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 631,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 277,
+          "err::PATCH /shipments/{shipment_id}/status": 5
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 2156,
+          "errors": 23,
+          "p50_ms": 90.1043458202492,
+          "p95_ms": 225.260864550623,
+          "req::POST /shipments": 621,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1094,
+          "err::GET /shipments/{shipment_id}": 12,
+          "req::PATCH /shipments/{shipment_id}/status": 441,
+          "err::PATCH /shipments/{shipment_id}/status": 6
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 73.09046821980458,
+          "p95_ms": 182.7261705495115,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2213,
+          "errors": 19,
+          "p50_ms": 83.69603854255647,
+          "p95_ms": 209.2400963563912,
+          "req::POST /shipments": 677,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1092,
+          "err::GET /shipments/{shipment_id}": 11,
+          "req::PATCH /shipments/{shipment_id}/status": 444,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 77.04459465058048,
+          "p95_ms": 192.6114866264512,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0043",
+    "split": "val",
+    "fault": "error_spike",
+    "severity": "medium",
+    "onset": "start",
+    "run_class": "bad",
+    "expected": "abort",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 301,
+          "errors": 15,
+          "p50_ms": 113.80928600785136,
+          "p95_ms": 284.5232150196284,
+          "req::POST /shipments": 74,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 167,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 60,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 2984,
+          "errors": 15,
+          "p50_ms": 67.45667289643629,
+          "p95_ms": 168.6416822410907,
+          "req::POST /shipments": 927,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1465,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 592,
+          "err::PATCH /shipments/{shipment_id}/status": 6
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 338,
+          "errors": 12,
+          "p50_ms": 66.5656771062628,
+          "p95_ms": 166.41419276565702,
+          "req::POST /shipments": 99,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 183,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 56,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 3399,
+          "errors": 13,
+          "p50_ms": 91.2105253399457,
+          "p95_ms": 228.02631334986424,
+          "req::POST /shipments": 1010,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1699,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 690,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 760,
+          "errors": 30,
+          "p50_ms": 87.73112615146252,
+          "p95_ms": 219.32781537865628,
+          "req::POST /shipments": 248,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 373,
+          "err::GET /shipments/{shipment_id}": 16,
+          "req::PATCH /shipments/{shipment_id}/status": 139,
+          "err::PATCH /shipments/{shipment_id}/status": 8
+        },
+        "stable": {
+          "requests": 2357,
+          "errors": 13,
+          "p50_ms": 88.2267023188264,
+          "p95_ms": 220.566755797066,
+          "req::POST /shipments": 696,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1194,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 467,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 768,
+          "errors": 37,
+          "p50_ms": 81.70444695587611,
+          "p95_ms": 204.26111738969027,
+          "req::POST /shipments": 204,
+          "err::POST /shipments": 12,
+          "req::GET /shipments/{shipment_id}": 401,
+          "err::GET /shipments/{shipment_id}": 18,
+          "req::PATCH /shipments/{shipment_id}/status": 163,
+          "err::PATCH /shipments/{shipment_id}/status": 7
+        },
+        "stable": {
+          "requests": 2253,
+          "errors": 15,
+          "p50_ms": 57.90589082987693,
+          "p95_ms": 144.7647270746923,
+          "req::POST /shipments": 666,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1136,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 451,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1893,
+          "errors": 71,
+          "p50_ms": 76.27675884383413,
+          "p95_ms": 190.6918971095853,
+          "req::POST /shipments": 545,
+          "err::POST /shipments": 20,
+          "req::GET /shipments/{shipment_id}": 958,
+          "err::GET /shipments/{shipment_id}": 38,
+          "req::PATCH /shipments/{shipment_id}/status": 390,
+          "err::PATCH /shipments/{shipment_id}/status": 13
+        },
+        "stable": {
+          "requests": 1948,
+          "errors": 11,
+          "p50_ms": 79.30727653366321,
+          "p95_ms": 198.26819133415805,
+          "req::POST /shipments": 616,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 922,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 410,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1500,
+          "errors": 60,
+          "p50_ms": 73.83865871996312,
+          "p95_ms": 184.5966467999078,
+          "req::POST /shipments": 480,
+          "err::POST /shipments": 19,
+          "req::GET /shipments/{shipment_id}": 733,
+          "err::GET /shipments/{shipment_id}": 30,
+          "req::PATCH /shipments/{shipment_id}/status": 287,
+          "err::PATCH /shipments/{shipment_id}/status": 11
+        },
+        "stable": {
+          "requests": 1425,
+          "errors": 1,
+          "p50_ms": 85.77884158137358,
+          "p95_ms": 214.44710395343395,
+          "req::POST /shipments": 440,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 678,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 307,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3255,
+          "errors": 145,
+          "p50_ms": 70.18791420177904,
+          "p95_ms": 175.46978550444757,
+          "req::POST /shipments": 894,
+          "err::POST /shipments": 46,
+          "req::GET /shipments/{shipment_id}": 1702,
+          "err::GET /shipments/{shipment_id}": 77,
+          "req::PATCH /shipments/{shipment_id}/status": 659,
+          "err::PATCH /shipments/{shipment_id}/status": 22
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 78.71272939932237,
+          "p95_ms": 196.78182349830595,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2912,
+          "errors": 105,
+          "p50_ms": 78.2693459359895,
+          "p95_ms": 195.67336483997371,
+          "req::POST /shipments": 892,
+          "err::POST /shipments": 26,
+          "req::GET /shipments/{shipment_id}": 1451,
+          "err::GET /shipments/{shipment_id}": 57,
+          "req::PATCH /shipments/{shipment_id}/status": 569,
+          "err::PATCH /shipments/{shipment_id}/status": 22
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 60.922690471520426,
+          "p95_ms": 152.30672617880106,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0048",
+    "split": "val",
+    "fault": "error_spike",
+    "severity": "medium",
+    "onset": "mid",
+    "run_class": "bad",
+    "expected": "abort",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 287,
+          "errors": 2,
+          "p50_ms": 111.63442610970434,
+          "p95_ms": 279.0860652742608,
+          "req::POST /shipments": 86,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 145,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 56,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2450,
+          "errors": 12,
+          "p50_ms": 76.49197813603077,
+          "p95_ms": 191.2299453400769,
+          "req::POST /shipments": 710,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1222,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 518,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 353,
+          "errors": 1,
+          "p50_ms": 86.97432276183719,
+          "p95_ms": 217.43580690459297,
+          "req::POST /shipments": 108,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 182,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 63,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 3143,
+          "errors": 17,
+          "p50_ms": 83.06971535666852,
+          "p95_ms": 207.6742883916713,
+          "req::POST /shipments": 934,
+          "err::POST /shipments": 7,
+          "req::GET /shipments/{shipment_id}": 1624,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 585,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 604,
+          "errors": 7,
+          "p50_ms": 87.3301514198316,
+          "p95_ms": 218.325378549579,
+          "req::POST /shipments": 167,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 295,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 142,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 1750,
+          "errors": 9,
+          "p50_ms": 93.45745150504165,
+          "p95_ms": 233.64362876260407,
+          "req::POST /shipments": 544,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 848,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 358,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 541,
+          "errors": 1,
+          "p50_ms": 74.73646063500895,
+          "p95_ms": 186.8411515875224,
+          "req::POST /shipments": 168,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 285,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 88,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 1552,
+          "errors": 10,
+          "p50_ms": 72.57222839923011,
+          "p95_ms": 181.4305709980753,
+          "req::POST /shipments": 482,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 794,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 276,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1350,
+          "errors": 62,
+          "p50_ms": 73.37701507085198,
+          "p95_ms": 183.44253767712996,
+          "req::POST /shipments": 401,
+          "err::POST /shipments": 24,
+          "req::GET /shipments/{shipment_id}": 651,
+          "err::GET /shipments/{shipment_id}": 32,
+          "req::PATCH /shipments/{shipment_id}/status": 298,
+          "err::PATCH /shipments/{shipment_id}/status": 6
+        },
+        "stable": {
+          "requests": 1309,
+          "errors": 5,
+          "p50_ms": 101.19722544430944,
+          "p95_ms": 252.99306361077365,
+          "req::POST /shipments": 376,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 668,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 265,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1652,
+          "errors": 56,
+          "p50_ms": 78.90237693199686,
+          "p95_ms": 197.2559423299921,
+          "req::POST /shipments": 513,
+          "err::POST /shipments": 23,
+          "req::GET /shipments/{shipment_id}": 797,
+          "err::GET /shipments/{shipment_id}": 24,
+          "req::PATCH /shipments/{shipment_id}/status": 342,
+          "err::PATCH /shipments/{shipment_id}/status": 9
+        },
+        "stable": {
+          "requests": 1620,
+          "errors": 8,
+          "p50_ms": 86.21679911390731,
+          "p95_ms": 215.5419977847683,
+          "req::POST /shipments": 448,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 840,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 332,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 2695,
+          "errors": 89,
+          "p50_ms": 71.60590001118534,
+          "p95_ms": 179.01475002796334,
+          "req::POST /shipments": 813,
+          "err::POST /shipments": 25,
+          "req::GET /shipments/{shipment_id}": 1338,
+          "err::GET /shipments/{shipment_id}": 47,
+          "req::PATCH /shipments/{shipment_id}/status": 544,
+          "err::PATCH /shipments/{shipment_id}/status": 17
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 80.12099108128177,
+          "p95_ms": 200.30247770320443,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 3262,
+          "errors": 137,
+          "p50_ms": 79.04904243735399,
+          "p95_ms": 197.62260609338497,
+          "req::POST /shipments": 1000,
+          "err::POST /shipments": 51,
+          "req::GET /shipments/{shipment_id}": 1637,
+          "err::GET /shipments/{shipment_id}": 59,
+          "req::PATCH /shipments/{shipment_id}/status": 625,
+          "err::PATCH /shipments/{shipment_id}/status": 27
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 85.84767260100129,
+          "p95_ms": 214.61918150250324,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0057",
+    "split": "val",
+    "fault": "error_spike",
+    "severity": "high",
+    "onset": "mid",
+    "run_class": "bad",
+    "expected": "abort",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 334,
+          "errors": 0,
+          "p50_ms": 95.5795937270914,
+          "p95_ms": 238.94898431772847,
+          "req::POST /shipments": 99,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 163,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 72,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2984,
+          "errors": 16,
+          "p50_ms": 74.00716367627265,
+          "p95_ms": 185.0179091906816,
+          "req::POST /shipments": 898,
+          "err::POST /shipments": 9,
+          "req::GET /shipments/{shipment_id}": 1505,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 581,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 397,
+          "errors": 3,
+          "p50_ms": 82.88178985563269,
+          "p95_ms": 207.20447463908167,
+          "req::POST /shipments": 132,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 184,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 81,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 3175,
+          "errors": 14,
+          "p50_ms": 76.71768227579805,
+          "p95_ms": 191.79420568949516,
+          "req::POST /shipments": 924,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1600,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 651,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 780,
+          "errors": 3,
+          "p50_ms": 91.9567954818156,
+          "p95_ms": 229.89198870453896,
+          "req::POST /shipments": 223,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 408,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 149,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2402,
+          "errors": 14,
+          "p50_ms": 69.49032956422441,
+          "p95_ms": 173.72582391056102,
+          "req::POST /shipments": 705,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1199,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 498,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 680,
+          "errors": 4,
+          "p50_ms": 71.2258520381517,
+          "p95_ms": 178.06463009537924,
+          "req::POST /shipments": 206,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 341,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 133,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 1944,
+          "errors": 12,
+          "p50_ms": 93.59729818665838,
+          "p95_ms": 233.99324546664596,
+          "req::POST /shipments": 590,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 944,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 410,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1071,
+          "errors": 162,
+          "p50_ms": 84.12278102314717,
+          "p95_ms": 210.30695255786796,
+          "req::POST /shipments": 335,
+          "err::POST /shipments": 52,
+          "req::GET /shipments/{shipment_id}": 515,
+          "err::GET /shipments/{shipment_id}": 72,
+          "req::PATCH /shipments/{shipment_id}/status": 221,
+          "err::PATCH /shipments/{shipment_id}/status": 38
+        },
+        "stable": {
+          "requests": 1090,
+          "errors": 3,
+          "p50_ms": 72.21158431664263,
+          "p95_ms": 180.52896079160652,
+          "req::POST /shipments": 316,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 535,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 239,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1323,
+          "errors": 199,
+          "p50_ms": 81.51413519959868,
+          "p95_ms": 203.7853379989967,
+          "req::POST /shipments": 370,
+          "err::POST /shipments": 57,
+          "req::GET /shipments/{shipment_id}": 674,
+          "err::GET /shipments/{shipment_id}": 100,
+          "req::PATCH /shipments/{shipment_id}/status": 279,
+          "err::PATCH /shipments/{shipment_id}/status": 42
+        },
+        "stable": {
+          "requests": 1261,
+          "errors": 3,
+          "p50_ms": 89.32582407777856,
+          "p95_ms": 223.3145601944464,
+          "req::POST /shipments": 408,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 602,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 251,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3643,
+          "errors": 568,
+          "p50_ms": 57.83875058721434,
+          "p95_ms": 144.59687646803584,
+          "req::POST /shipments": 1137,
+          "err::POST /shipments": 193,
+          "req::GET /shipments/{shipment_id}": 1733,
+          "err::GET /shipments/{shipment_id}": 266,
+          "req::PATCH /shipments/{shipment_id}/status": 773,
+          "err::PATCH /shipments/{shipment_id}/status": 109
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 73.56919751139745,
+          "p95_ms": 183.92299377849363,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 3227,
+          "errors": 481,
+          "p50_ms": 71.83349054359063,
+          "p95_ms": 179.58372635897658,
+          "req::POST /shipments": 957,
+          "err::POST /shipments": 125,
+          "req::GET /shipments/{shipment_id}": 1639,
+          "err::GET /shipments/{shipment_id}": 271,
+          "req::PATCH /shipments/{shipment_id}/status": 631,
+          "err::PATCH /shipments/{shipment_id}/status": 85
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 71.25633576418193,
+          "p95_ms": 178.14083941045482,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0060",
+    "split": "val",
+    "fault": "cpu_stress",
+    "severity": "low",
+    "onset": "start",
+    "run_class": "harmless",
+    "expected": "promote",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 250,
+          "errors": 5,
+          "p50_ms": 123.68111317646768,
+          "p95_ms": 309.20278294116923,
+          "req::POST /shipments": 51,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 149,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 50,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2410,
+          "errors": 11,
+          "p50_ms": 80.03174625002286,
+          "p95_ms": 200.07936562505716,
+          "req::POST /shipments": 748,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1210,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 452,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 277,
+          "errors": 0,
+          "p50_ms": 87.93431801119682,
+          "p95_ms": 219.83579502799205,
+          "req::POST /shipments": 92,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 131,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 54,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2826,
+          "errors": 15,
+          "p50_ms": 82.09068507706291,
+          "p95_ms": 205.2267126926573,
+          "req::POST /shipments": 878,
+          "err::POST /shipments": 7,
+          "req::GET /shipments/{shipment_id}": 1390,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 558,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 540,
+          "errors": 3,
+          "p50_ms": 85.17027482520403,
+          "p95_ms": 212.9256870630101,
+          "req::POST /shipments": 148,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 278,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 114,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1690,
+          "errors": 9,
+          "p50_ms": 77.12417393492754,
+          "p95_ms": 192.8104348373189,
+          "req::POST /shipments": 485,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 879,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 326,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 842,
+          "errors": 10,
+          "p50_ms": 99.12425936312653,
+          "p95_ms": 247.81064840781627,
+          "req::POST /shipments": 243,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 431,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 168,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 2548,
+          "errors": 10,
+          "p50_ms": 76.66974588227129,
+          "p95_ms": 191.67436470567824,
+          "req::POST /shipments": 773,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 1291,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 484,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1516,
+          "errors": 7,
+          "p50_ms": 93.94502125961428,
+          "p95_ms": 234.86255314903568,
+          "req::POST /shipments": 468,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 757,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 291,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 1532,
+          "errors": 11,
+          "p50_ms": 75.96965079010299,
+          "p95_ms": 189.92412697525748,
+          "req::POST /shipments": 480,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 744,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 308,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1319,
+          "errors": 8,
+          "p50_ms": 92.1394962398015,
+          "p95_ms": 230.34874059950377,
+          "req::POST /shipments": 382,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 681,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 256,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 1376,
+          "errors": 10,
+          "p50_ms": 70.50177273980418,
+          "p95_ms": 176.25443184951047,
+          "req::POST /shipments": 405,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 706,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 265,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3543,
+          "errors": 32,
+          "p50_ms": 75.9375897341436,
+          "p95_ms": 189.84397433535895,
+          "req::POST /shipments": 1058,
+          "err::POST /shipments": 13,
+          "req::GET /shipments/{shipment_id}": 1785,
+          "err::GET /shipments/{shipment_id}": 16,
+          "req::PATCH /shipments/{shipment_id}/status": 700,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 81.5486956329542,
+          "p95_ms": 203.87173908238552,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2793,
+          "errors": 22,
+          "p50_ms": 73.83930691523274,
+          "p95_ms": 184.5982672880818,
+          "req::POST /shipments": 874,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1381,
+          "err::GET /shipments/{shipment_id}": 12,
+          "req::PATCH /shipments/{shipment_id}/status": 538,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 72.36627255872986,
+          "p95_ms": 180.91568139682465,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0061",
+    "split": "val",
+    "fault": "cpu_stress",
+    "severity": "low",
+    "onset": "start",
+    "run_class": "harmless",
+    "expected": "promote",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 276,
+          "errors": 2,
+          "p50_ms": 127.88497106681916,
+          "p95_ms": 319.712427667048,
+          "req::POST /shipments": 91,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 127,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 58,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2573,
+          "errors": 13,
+          "p50_ms": 82.26441309123393,
+          "p95_ms": 205.6610327280848,
+          "req::POST /shipments": 746,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1292,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 535,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 228,
+          "errors": 0,
+          "p50_ms": 87.07916048270748,
+          "p95_ms": 217.69790120676865,
+          "req::POST /shipments": 63,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 118,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 47,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2043,
+          "errors": 9,
+          "p50_ms": 88.12460064115038,
+          "p95_ms": 220.31150160287595,
+          "req::POST /shipments": 606,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1050,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 387,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 697,
+          "errors": 10,
+          "p50_ms": 96.38577855571252,
+          "p95_ms": 240.96444638928128,
+          "req::POST /shipments": 197,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 329,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 171,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        },
+        "stable": {
+          "requests": 2068,
+          "errors": 12,
+          "p50_ms": 77.25967961181155,
+          "p95_ms": 193.1491990295289,
+          "req::POST /shipments": 612,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1027,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 429,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 785,
+          "errors": 6,
+          "p50_ms": 64.56052501488467,
+          "p95_ms": 161.40131253721174,
+          "req::POST /shipments": 252,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 382,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 151,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 2324,
+          "errors": 15,
+          "p50_ms": 76.52029572541264,
+          "p95_ms": 191.3007393135316,
+          "req::POST /shipments": 727,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1163,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 434,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1152,
+          "errors": 13,
+          "p50_ms": 74.68057710378159,
+          "p95_ms": 186.701442759454,
+          "req::POST /shipments": 339,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 576,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 237,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1078,
+          "errors": 6,
+          "p50_ms": 94.40821880001562,
+          "p95_ms": 236.02054700003904,
+          "req::POST /shipments": 321,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 546,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 211,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1357,
+          "errors": 12,
+          "p50_ms": 78.48218870715581,
+          "p95_ms": 196.20547176788955,
+          "req::POST /shipments": 407,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 656,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 294,
+          "err::PATCH /shipments/{shipment_id}/status": 5
+        },
+        "stable": {
+          "requests": 1338,
+          "errors": 4,
+          "p50_ms": 76.36932808948626,
+          "p95_ms": 190.92332022371565,
+          "req::POST /shipments": 397,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 645,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 296,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3036,
+          "errors": 26,
+          "p50_ms": 68.99828714589745,
+          "p95_ms": 172.49571786474365,
+          "req::POST /shipments": 926,
+          "err::POST /shipments": 7,
+          "req::GET /shipments/{shipment_id}": 1494,
+          "err::GET /shipments/{shipment_id}": 15,
+          "req::PATCH /shipments/{shipment_id}/status": 616,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 85.8973854182875,
+          "p95_ms": 214.74346354571875,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2265,
+          "errors": 13,
+          "p50_ms": 68.5660783643328,
+          "p95_ms": 171.41519591083198,
+          "req::POST /shipments": 715,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1106,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 444,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 74.35230732581567,
+          "p95_ms": 185.8807683145392,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0062",
+    "split": "val",
+    "fault": "cpu_stress",
+    "severity": "low",
+    "onset": "start",
+    "run_class": "harmless",
+    "expected": "promote",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 327,
+          "errors": 1,
+          "p50_ms": 102.3344669617368,
+          "p95_ms": 255.83616740434195,
+          "req::POST /shipments": 103,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 167,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 57,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2884,
+          "errors": 16,
+          "p50_ms": 104.69085932161796,
+          "p95_ms": 261.7271483040449,
+          "req::POST /shipments": 846,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1453,
+          "err::GET /shipments/{shipment_id}": 10,
+          "req::PATCH /shipments/{shipment_id}/status": 585,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 208,
+          "errors": 1,
+          "p50_ms": 89.96450816369028,
+          "p95_ms": 224.9112704092257,
+          "req::POST /shipments": 53,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 105,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 50,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 1957,
+          "errors": 8,
+          "p50_ms": 86.99202325393134,
+          "p95_ms": 217.4800581348284,
+          "req::POST /shipments": 593,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 944,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 420,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 922,
+          "errors": 6,
+          "p50_ms": 99.1076624042198,
+          "p95_ms": 247.76915601054952,
+          "req::POST /shipments": 275,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 458,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 189,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 2837,
+          "errors": 15,
+          "p50_ms": 88.87574271811572,
+          "p95_ms": 222.18935679528929,
+          "req::POST /shipments": 802,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1448,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 587,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 675,
+          "errors": 5,
+          "p50_ms": 72.26842406101592,
+          "p95_ms": 180.67106015253975,
+          "req::POST /shipments": 213,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 326,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 136,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1954,
+          "errors": 9,
+          "p50_ms": 87.70056826897562,
+          "p95_ms": 219.25142067243905,
+          "req::POST /shipments": 553,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 980,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 421,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1568,
+          "errors": 12,
+          "p50_ms": 92.5135925239828,
+          "p95_ms": 231.28398130995697,
+          "req::POST /shipments": 489,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 767,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 312,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        },
+        "stable": {
+          "requests": 1587,
+          "errors": 8,
+          "p50_ms": 82.98046540721896,
+          "p95_ms": 207.45116351804737,
+          "req::POST /shipments": 495,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 760,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 332,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1691,
+          "errors": 18,
+          "p50_ms": 77.59873961139726,
+          "p95_ms": 193.9968490284932,
+          "req::POST /shipments": 496,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 858,
+          "err::GET /shipments/{shipment_id}": 9,
+          "req::PATCH /shipments/{shipment_id}/status": 337,
+          "err::PATCH /shipments/{shipment_id}/status": 5
+        },
+        "stable": {
+          "requests": 1679,
+          "errors": 9,
+          "p50_ms": 71.08061941062712,
+          "p95_ms": 177.70154852656782,
+          "req::POST /shipments": 499,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 829,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 351,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3789,
+          "errors": 25,
+          "p50_ms": 88.8941567322553,
+          "p95_ms": 222.23539183063824,
+          "req::POST /shipments": 1109,
+          "err::POST /shipments": 7,
+          "req::GET /shipments/{shipment_id}": 1898,
+          "err::GET /shipments/{shipment_id}": 13,
+          "req::PATCH /shipments/{shipment_id}/status": 782,
+          "err::PATCH /shipments/{shipment_id}/status": 5
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 96.91081959370293,
+          "p95_ms": 242.2770489842573,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2108,
+          "errors": 21,
+          "p50_ms": 89.59261134125634,
+          "p95_ms": 223.98152835314085,
+          "req::POST /shipments": 590,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1098,
+          "err::GET /shipments/{shipment_id}": 10,
+          "req::PATCH /shipments/{shipment_id}/status": 420,
+          "err::PATCH /shipments/{shipment_id}/status": 5
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 84.46616337246783,
+          "p95_ms": 211.1654084311696,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0083",
+    "split": "val",
+    "fault": "cpu_stress",
+    "severity": "high",
+    "onset": "start",
+    "run_class": "bad",
+    "expected": "abort",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 280,
+          "errors": 7,
+          "p50_ms": 283.0046738561103,
+          "p95_ms": 707.5116846402757,
+          "req::POST /shipments": 75,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 150,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 55,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 2381,
+          "errors": 9,
+          "p50_ms": 81.59667904528101,
+          "p95_ms": 203.9916976132025,
+          "req::POST /shipments": 713,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1213,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 455,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 285,
+          "errors": 13,
+          "p50_ms": 195.88784240446245,
+          "p95_ms": 489.7196060111562,
+          "req::POST /shipments": 83,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 137,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 65,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        },
+        "stable": {
+          "requests": 2559,
+          "errors": 14,
+          "p50_ms": 85.05409033457441,
+          "p95_ms": 212.63522583643604,
+          "req::POST /shipments": 730,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 1285,
+          "err::GET /shipments/{shipment_id}": 11,
+          "req::PATCH /shipments/{shipment_id}/status": 544,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 619,
+          "errors": 19,
+          "p50_ms": 179.90680157089747,
+          "p95_ms": 449.76700392724376,
+          "req::POST /shipments": 177,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 309,
+          "err::GET /shipments/{shipment_id}": 11,
+          "req::PATCH /shipments/{shipment_id}/status": 133,
+          "err::PATCH /shipments/{shipment_id}/status": 5
+        },
+        "stable": {
+          "requests": 1858,
+          "errors": 8,
+          "p50_ms": 85.21802877544815,
+          "p95_ms": 213.0450719386204,
+          "req::POST /shipments": 560,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 914,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 384,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 891,
+          "errors": 25,
+          "p50_ms": 148.59985515146676,
+          "p95_ms": 371.4996378786669,
+          "req::POST /shipments": 267,
+          "err::POST /shipments": 8,
+          "req::GET /shipments/{shipment_id}": 447,
+          "err::GET /shipments/{shipment_id}": 17,
+          "req::PATCH /shipments/{shipment_id}/status": 177,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2822,
+          "errors": 23,
+          "p50_ms": 80.56012791843884,
+          "p95_ms": 201.4003197960971,
+          "req::POST /shipments": 840,
+          "err::POST /shipments": 9,
+          "req::GET /shipments/{shipment_id}": 1412,
+          "err::GET /shipments/{shipment_id}": 10,
+          "req::PATCH /shipments/{shipment_id}/status": 570,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1562,
+          "errors": 54,
+          "p50_ms": 232.9878823819692,
+          "p95_ms": 582.469705954923,
+          "req::POST /shipments": 448,
+          "err::POST /shipments": 17,
+          "req::GET /shipments/{shipment_id}": 797,
+          "err::GET /shipments/{shipment_id}": 28,
+          "req::PATCH /shipments/{shipment_id}/status": 317,
+          "err::PATCH /shipments/{shipment_id}/status": 9
+        },
+        "stable": {
+          "requests": 1550,
+          "errors": 4,
+          "p50_ms": 80.05481328385278,
+          "p95_ms": 200.13703320963197,
+          "req::POST /shipments": 464,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 779,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 307,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1657,
+          "errors": 59,
+          "p50_ms": 204.23866399869087,
+          "p95_ms": 510.59665999672734,
+          "req::POST /shipments": 516,
+          "err::POST /shipments": 18,
+          "req::GET /shipments/{shipment_id}": 818,
+          "err::GET /shipments/{shipment_id}": 28,
+          "req::PATCH /shipments/{shipment_id}/status": 323,
+          "err::PATCH /shipments/{shipment_id}/status": 13
+        },
+        "stable": {
+          "requests": 1693,
+          "errors": 9,
+          "p50_ms": 64.86188413035585,
+          "p95_ms": 162.15471032588962,
+          "req::POST /shipments": 479,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 863,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 351,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3391,
+          "errors": 118,
+          "p50_ms": 210.7410563760218,
+          "p95_ms": 526.8526409400545,
+          "req::POST /shipments": 974,
+          "err::POST /shipments": 39,
+          "req::GET /shipments/{shipment_id}": 1722,
+          "err::GET /shipments/{shipment_id}": 48,
+          "req::PATCH /shipments/{shipment_id}/status": 695,
+          "err::PATCH /shipments/{shipment_id}/status": 31
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 70.62394152019885,
+          "p95_ms": 176.55985380049714,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2490,
+          "errors": 88,
+          "p50_ms": 191.2955681070153,
+          "p95_ms": 478.2389202675382,
+          "req::POST /shipments": 722,
+          "err::POST /shipments": 21,
+          "req::GET /shipments/{shipment_id}": 1276,
+          "err::GET /shipments/{shipment_id}": 44,
+          "req::PATCH /shipments/{shipment_id}/status": 492,
+          "err::PATCH /shipments/{shipment_id}/status": 23
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 77.30900133204656,
+          "p95_ms": 193.2725033301164,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0084",
+    "split": "val",
+    "fault": "cpu_stress",
+    "severity": "high",
+    "onset": "start",
+    "run_class": "bad",
+    "expected": "abort",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 341,
+          "errors": 17,
+          "p50_ms": 289.5681666316664,
+          "p95_ms": 723.9204165791658,
+          "req::POST /shipments": 118,
+          "err::POST /shipments": 7,
+          "req::GET /shipments/{shipment_id}": 160,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 63,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        },
+        "stable": {
+          "requests": 3052,
+          "errors": 12,
+          "p50_ms": 77.55352383743919,
+          "p95_ms": 193.883809593598,
+          "req::POST /shipments": 913,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1521,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 618,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 344,
+          "errors": 16,
+          "p50_ms": 172.33890219887175,
+          "p95_ms": 430.8472554971794,
+          "req::POST /shipments": 103,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 173,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 68,
+          "err::PATCH /shipments/{shipment_id}/status": 6
+        },
+        "stable": {
+          "requests": 3337,
+          "errors": 17,
+          "p50_ms": 78.61040795289247,
+          "p95_ms": 196.5260198822312,
+          "req::POST /shipments": 1020,
+          "err::POST /shipments": 8,
+          "req::GET /shipments/{shipment_id}": 1653,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 664,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 915,
+          "errors": 25,
+          "p50_ms": 173.5971192860004,
+          "p95_ms": 433.992798215001,
+          "req::POST /shipments": 281,
+          "err::POST /shipments": 10,
+          "req::GET /shipments/{shipment_id}": 449,
+          "err::GET /shipments/{shipment_id}": 11,
+          "req::PATCH /shipments/{shipment_id}/status": 185,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        },
+        "stable": {
+          "requests": 2637,
+          "errors": 14,
+          "p50_ms": 69.88198349408916,
+          "p95_ms": 174.7049587352229,
+          "req::POST /shipments": 790,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1294,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 553,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 809,
+          "errors": 24,
+          "p50_ms": 208.88492653525927,
+          "p95_ms": 522.2123163381484,
+          "req::POST /shipments": 274,
+          "err::POST /shipments": 9,
+          "req::GET /shipments/{shipment_id}": 384,
+          "err::GET /shipments/{shipment_id}": 10,
+          "req::PATCH /shipments/{shipment_id}/status": 151,
+          "err::PATCH /shipments/{shipment_id}/status": 5
+        },
+        "stable": {
+          "requests": 2508,
+          "errors": 13,
+          "p50_ms": 77.17816818271066,
+          "p95_ms": 192.94542045677667,
+          "req::POST /shipments": 770,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1257,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 481,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1553,
+          "errors": 64,
+          "p50_ms": 213.9281966219876,
+          "p95_ms": 534.8204915549691,
+          "req::POST /shipments": 432,
+          "err::POST /shipments": 19,
+          "req::GET /shipments/{shipment_id}": 814,
+          "err::GET /shipments/{shipment_id}": 32,
+          "req::PATCH /shipments/{shipment_id}/status": 307,
+          "err::PATCH /shipments/{shipment_id}/status": 13
+        },
+        "stable": {
+          "requests": 1503,
+          "errors": 12,
+          "p50_ms": 80.91739499226946,
+          "p95_ms": 202.2934874806737,
+          "req::POST /shipments": 465,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 738,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 300,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1634,
+          "errors": 57,
+          "p50_ms": 214.24423037173509,
+          "p95_ms": 535.6105759293378,
+          "req::POST /shipments": 494,
+          "err::POST /shipments": 13,
+          "req::GET /shipments/{shipment_id}": 797,
+          "err::GET /shipments/{shipment_id}": 33,
+          "req::PATCH /shipments/{shipment_id}/status": 343,
+          "err::PATCH /shipments/{shipment_id}/status": 11
+        },
+        "stable": {
+          "requests": 1577,
+          "errors": 10,
+          "p50_ms": 90.0463177404606,
+          "p95_ms": 225.11579435115144,
+          "req::POST /shipments": 449,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 807,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 321,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3602,
+          "errors": 148,
+          "p50_ms": 193.6840927616362,
+          "p95_ms": 484.2102319040905,
+          "req::POST /shipments": 1123,
+          "err::POST /shipments": 53,
+          "req::GET /shipments/{shipment_id}": 1784,
+          "err::GET /shipments/{shipment_id}": 73,
+          "req::PATCH /shipments/{shipment_id}/status": 695,
+          "err::PATCH /shipments/{shipment_id}/status": 22
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 90.88760630913558,
+          "p95_ms": 227.21901577283896,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2658,
+          "errors": 108,
+          "p50_ms": 200.2547723825952,
+          "p95_ms": 500.636930956488,
+          "req::POST /shipments": 810,
+          "err::POST /shipments": 30,
+          "req::GET /shipments/{shipment_id}": 1312,
+          "err::GET /shipments/{shipment_id}": 58,
+          "req::PATCH /shipments/{shipment_id}/status": 536,
+          "err::PATCH /shipments/{shipment_id}/status": 20
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 85.50422343647998,
+          "p95_ms": 213.76055859119995,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0134",
+    "split": "val",
+    "fault": NaN,
+    "severity": NaN,
+    "onset": "start",
+    "run_class": "healthy",
+    "expected": "promote",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 380,
+          "errors": 2,
+          "p50_ms": 88.67073319924877,
+          "p95_ms": 221.67683299812197,
+          "req::POST /shipments": 115,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 184,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 81,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 3473,
+          "errors": 15,
+          "p50_ms": 81.56127149613744,
+          "p95_ms": 203.9031787403436,
+          "req::POST /shipments": 1024,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1763,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 686,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 224,
+          "errors": 1,
+          "p50_ms": 84.93038690084342,
+          "p95_ms": 212.3259672521085,
+          "req::POST /shipments": 67,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 110,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 47,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1999,
+          "errors": 13,
+          "p50_ms": 91.09065459133085,
+          "p95_ms": 227.72663647832712,
+          "req::POST /shipments": 570,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 985,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 444,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 540,
+          "errors": 2,
+          "p50_ms": 85.44266238014012,
+          "p95_ms": 213.6066559503503,
+          "req::POST /shipments": 169,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 278,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 93,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1631,
+          "errors": 7,
+          "p50_ms": 63.74462485593053,
+          "p95_ms": 159.36156213982633,
+          "req::POST /shipments": 529,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 787,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 315,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 832,
+          "errors": 4,
+          "p50_ms": 75.05544587974637,
+          "p95_ms": 187.63861469936597,
+          "req::POST /shipments": 245,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 402,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 185,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 2388,
+          "errors": 5,
+          "p50_ms": 74.9980562459145,
+          "p95_ms": 187.49514061478624,
+          "req::POST /shipments": 752,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 1156,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 480,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1912,
+          "errors": 17,
+          "p50_ms": 83.48015115676634,
+          "p95_ms": 208.70037789191588,
+          "req::POST /shipments": 576,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 932,
+          "err::GET /shipments/{shipment_id}": 9,
+          "req::PATCH /shipments/{shipment_id}/status": 404,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        },
+        "stable": {
+          "requests": 1904,
+          "errors": 8,
+          "p50_ms": 72.48153943363002,
+          "p95_ms": 181.20384858407505,
+          "req::POST /shipments": 549,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 948,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 407,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1917,
+          "errors": 9,
+          "p50_ms": 88.78969634546316,
+          "p95_ms": 221.97424086365788,
+          "req::POST /shipments": 577,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 959,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 381,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        },
+        "stable": {
+          "requests": 1968,
+          "errors": 10,
+          "p50_ms": 79.43838234923031,
+          "p95_ms": 198.59595587307575,
+          "req::POST /shipments": 584,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 987,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 397,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3074,
+          "errors": 12,
+          "p50_ms": 81.03312293527645,
+          "p95_ms": 202.58280733819117,
+          "req::POST /shipments": 942,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1531,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 601,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 82.17855563028955,
+          "p95_ms": 205.44638907572389,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2216,
+          "errors": 6,
+          "p50_ms": 82.93879804198055,
+          "p95_ms": 207.34699510495136,
+          "req::POST /shipments": 630,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1145,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 441,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 78.7458769748092,
+          "p95_ms": 196.864692437023,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0139",
+    "split": "val",
+    "fault": NaN,
+    "severity": NaN,
+    "onset": "start",
+    "run_class": "healthy",
+    "expected": "promote",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 320,
+          "errors": 1,
+          "p50_ms": 103.3763493465448,
+          "p95_ms": 258.440873366362,
+          "req::POST /shipments": 88,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 169,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 63,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2510,
+          "errors": 16,
+          "p50_ms": 81.19536265074126,
+          "p95_ms": 202.9884066268532,
+          "req::POST /shipments": 751,
+          "err::POST /shipments": 8,
+          "req::GET /shipments/{shipment_id}": 1226,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 533,
+          "err::PATCH /shipments/{shipment_id}/status": 6
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 361,
+          "errors": 3,
+          "p50_ms": 84.68215699472259,
+          "p95_ms": 211.7053924868065,
+          "req::POST /shipments": 120,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 163,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 78,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 3438,
+          "errors": 14,
+          "p50_ms": 89.4410006485933,
+          "p95_ms": 223.60250162148327,
+          "req::POST /shipments": 1073,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1715,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 650,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 809,
+          "errors": 6,
+          "p50_ms": 69.97655320384143,
+          "p95_ms": 174.94138300960358,
+          "req::POST /shipments": 233,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 405,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 171,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2320,
+          "errors": 15,
+          "p50_ms": 76.918670075525,
+          "p95_ms": 192.2966751888125,
+          "req::POST /shipments": 694,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1147,
+          "err::GET /shipments/{shipment_id}": 9,
+          "req::PATCH /shipments/{shipment_id}/status": 479,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 843,
+          "errors": 7,
+          "p50_ms": 79.5479157915034,
+          "p95_ms": 198.8697894787585,
+          "req::POST /shipments": 246,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 404,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 193,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2544,
+          "errors": 14,
+          "p50_ms": 77.75035796244497,
+          "p95_ms": 194.3758949061124,
+          "req::POST /shipments": 731,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1316,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 497,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1206,
+          "errors": 6,
+          "p50_ms": 81.22995444164913,
+          "p95_ms": 203.0748861041228,
+          "req::POST /shipments": 393,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 560,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 253,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 1192,
+          "errors": 6,
+          "p50_ms": 84.5308926095081,
+          "p95_ms": 211.32723152377025,
+          "req::POST /shipments": 348,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 614,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 230,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1544,
+          "errors": 9,
+          "p50_ms": 74.30155822875,
+          "p95_ms": 185.75389557187495,
+          "req::POST /shipments": 472,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 760,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 312,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1521,
+          "errors": 10,
+          "p50_ms": 62.95413037941436,
+          "p95_ms": 157.3853259485359,
+          "req::POST /shipments": 460,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 760,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 301,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3340,
+          "errors": 17,
+          "p50_ms": 75.5193835261491,
+          "p95_ms": 188.79845881537275,
+          "req::POST /shipments": 1007,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1631,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 702,
+          "err::PATCH /shipments/{shipment_id}/status": 5
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 85.50252558576284,
+          "p95_ms": 213.7563139644071,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2767,
+          "errors": 13,
+          "p50_ms": 91.71014509538104,
+          "p95_ms": 229.2753627384526,
+          "req::POST /shipments": 826,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1400,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 541,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 80.60665805932518,
+          "p95_ms": 201.516645148313,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0145",
+    "split": "val",
+    "fault": NaN,
+    "severity": NaN,
+    "onset": "start",
+    "run_class": "healthy",
+    "expected": "promote",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 334,
+          "errors": 1,
+          "p50_ms": 110.64848855388186,
+          "p95_ms": 276.62122138470465,
+          "req::POST /shipments": 88,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 176,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 70,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 2843,
+          "errors": 16,
+          "p50_ms": 95.552971689715,
+          "p95_ms": 238.88242922428748,
+          "req::POST /shipments": 853,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1446,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 544,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 396,
+          "errors": 3,
+          "p50_ms": 92.68542437047576,
+          "p95_ms": 231.71356092618944,
+          "req::POST /shipments": 120,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 204,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 72,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 3162,
+          "errors": 14,
+          "p50_ms": 83.6943760957983,
+          "p95_ms": 209.23594023949573,
+          "req::POST /shipments": 921,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1614,
+          "err::GET /shipments/{shipment_id}": 9,
+          "req::PATCH /shipments/{shipment_id}/status": 627,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 522,
+          "errors": 5,
+          "p50_ms": 91.83163275526488,
+          "p95_ms": 229.57908188816225,
+          "req::POST /shipments": 144,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 275,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 103,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1605,
+          "errors": 8,
+          "p50_ms": 87.05216162952158,
+          "p95_ms": 217.630404073804,
+          "req::POST /shipments": 467,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 798,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 340,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 863,
+          "errors": 7,
+          "p50_ms": 71.14812449287747,
+          "p95_ms": 177.87031123219367,
+          "req::POST /shipments": 260,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 436,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 167,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 2430,
+          "errors": 18,
+          "p50_ms": 89.33597312589087,
+          "p95_ms": 223.3399328147272,
+          "req::POST /shipments": 695,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1257,
+          "err::GET /shipments/{shipment_id}": 9,
+          "req::PATCH /shipments/{shipment_id}/status": 478,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1619,
+          "errors": 8,
+          "p50_ms": 91.20227762909926,
+          "p95_ms": 228.00569407274813,
+          "req::POST /shipments": 511,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 797,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 311,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1630,
+          "errors": 6,
+          "p50_ms": 72.04192777386889,
+          "p95_ms": 180.10481943467224,
+          "req::POST /shipments": 510,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 820,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 300,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1644,
+          "errors": 8,
+          "p50_ms": 82.1789263464232,
+          "p95_ms": 205.447315866058,
+          "req::POST /shipments": 530,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 792,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 322,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 1621,
+          "errors": 6,
+          "p50_ms": 67.63116683471976,
+          "p95_ms": 169.07791708679943,
+          "req::POST /shipments": 513,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 776,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 332,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 2899,
+          "errors": 15,
+          "p50_ms": 87.10718194020646,
+          "p95_ms": 217.76795485051616,
+          "req::POST /shipments": 883,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1466,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 550,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 93.10257121282174,
+          "p95_ms": 232.75642803205437,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2329,
+          "errors": 9,
+          "p50_ms": 82.85888319780165,
+          "p95_ms": 207.14720799450413,
+          "req::POST /shipments": 682,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1166,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 481,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 74.07936035662956,
+          "p95_ms": 185.1984008915739,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0149",
+    "split": "val",
+    "fault": NaN,
+    "severity": NaN,
+    "onset": "start",
+    "run_class": "healthy",
+    "expected": "promote",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 216,
+          "errors": 1,
+          "p50_ms": 92.13511441161354,
+          "p95_ms": 230.33778602903385,
+          "req::POST /shipments": 61,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 111,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 44,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2063,
+          "errors": 9,
+          "p50_ms": 76.84968216338424,
+          "p95_ms": 192.1242054084606,
+          "req::POST /shipments": 625,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1042,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 396,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 374,
+          "errors": 1,
+          "p50_ms": 81.31218182799942,
+          "p95_ms": 203.28045456999857,
+          "req::POST /shipments": 113,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 191,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 70,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 3278,
+          "errors": 14,
+          "p50_ms": 67.12742752726525,
+          "p95_ms": 167.81856881816316,
+          "req::POST /shipments": 996,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1657,
+          "err::GET /shipments/{shipment_id}": 10,
+          "req::PATCH /shipments/{shipment_id}/status": 625,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 590,
+          "errors": 4,
+          "p50_ms": 88.82630586179982,
+          "p95_ms": 222.06576465449956,
+          "req::POST /shipments": 181,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 291,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 118,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 1720,
+          "errors": 10,
+          "p50_ms": 89.59563437862715,
+          "p95_ms": 223.9890859465679,
+          "req::POST /shipments": 491,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 879,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 350,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 613,
+          "errors": 2,
+          "p50_ms": 86.0813668108868,
+          "p95_ms": 215.20341702721703,
+          "req::POST /shipments": 170,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 343,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 100,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 1893,
+          "errors": 10,
+          "p50_ms": 81.38395023429777,
+          "p95_ms": 203.4598755857444,
+          "req::POST /shipments": 576,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 939,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 378,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1490,
+          "errors": 10,
+          "p50_ms": 78.74291619706898,
+          "p95_ms": 196.85729049267243,
+          "req::POST /shipments": 450,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 768,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 272,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1534,
+          "errors": 4,
+          "p50_ms": 78.14688271686182,
+          "p95_ms": 195.36720679215455,
+          "req::POST /shipments": 493,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 760,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 281,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1098,
+          "errors": 2,
+          "p50_ms": 97.62143969852806,
+          "p95_ms": 244.05359924632012,
+          "req::POST /shipments": 339,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 542,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 217,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1031,
+          "errors": 2,
+          "p50_ms": 76.03773656394752,
+          "p95_ms": 190.0943414098688,
+          "req::POST /shipments": 296,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 538,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 197,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3591,
+          "errors": 20,
+          "p50_ms": 80.34423107163705,
+          "p95_ms": 200.86057767909264,
+          "req::POST /shipments": 1061,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1823,
+          "err::GET /shipments/{shipment_id}": 12,
+          "req::PATCH /shipments/{shipment_id}/status": 707,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 82.04269655019732,
+          "p95_ms": 205.10674137549333,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 3313,
+          "errors": 15,
+          "p50_ms": 83.75199035855637,
+          "p95_ms": 209.37997589639093,
+          "req::POST /shipments": 1013,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1643,
+          "err::GET /shipments/{shipment_id}": 10,
+          "req::PATCH /shipments/{shipment_id}/status": 657,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 73.34204342345188,
+          "p95_ms": 183.3551085586297,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0151",
+    "split": "val",
+    "fault": NaN,
+    "severity": NaN,
+    "onset": "start",
+    "run_class": "healthy",
+    "expected": "promote",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 306,
+          "errors": 1,
+          "p50_ms": 105.4550763724056,
+          "p95_ms": 263.637690931014,
+          "req::POST /shipments": 86,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 148,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 72,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2750,
+          "errors": 7,
+          "p50_ms": 83.9461630945783,
+          "p95_ms": 209.8654077364457,
+          "req::POST /shipments": 870,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1364,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 516,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 273,
+          "errors": 0,
+          "p50_ms": 83.53558461694148,
+          "p95_ms": 208.83896154235367,
+          "req::POST /shipments": 81,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 139,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 53,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2404,
+          "errors": 10,
+          "p50_ms": 82.17425333854082,
+          "p95_ms": 205.4356333463521,
+          "req::POST /shipments": 710,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1237,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 457,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 985,
+          "errors": 3,
+          "p50_ms": 79.27402823811538,
+          "p95_ms": 198.18507059528844,
+          "req::POST /shipments": 277,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 511,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 197,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2888,
+          "errors": 11,
+          "p50_ms": 75.04917516177274,
+          "p95_ms": 187.62293790443184,
+          "req::POST /shipments": 862,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1471,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 555,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 619,
+          "errors": 5,
+          "p50_ms": 96.78013258400014,
+          "p95_ms": 241.9503314600004,
+          "req::POST /shipments": 181,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 337,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 101,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 1881,
+          "errors": 4,
+          "p50_ms": 83.8416815072915,
+          "p95_ms": 209.60420376822876,
+          "req::POST /shipments": 571,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 965,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 345,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1777,
+          "errors": 8,
+          "p50_ms": 73.62090717977269,
+          "p95_ms": 184.0522679494317,
+          "req::POST /shipments": 511,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 899,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 367,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 1781,
+          "errors": 11,
+          "p50_ms": 91.6218511272399,
+          "p95_ms": 229.0546278180998,
+          "req::POST /shipments": 516,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 914,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 351,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1837,
+          "errors": 11,
+          "p50_ms": 73.21986080091348,
+          "p95_ms": 183.0496520022837,
+          "req::POST /shipments": 538,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 946,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 353,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 1822,
+          "errors": 9,
+          "p50_ms": 85.37559889298927,
+          "p95_ms": 213.4389972324732,
+          "req::POST /shipments": 539,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 921,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 362,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 2769,
+          "errors": 9,
+          "p50_ms": 77.6897077578995,
+          "p95_ms": 194.22426939474877,
+          "req::POST /shipments": 861,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1357,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 551,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 87.99126893210439,
+          "p95_ms": 219.97817233026092,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2653,
+          "errors": 11,
+          "p50_ms": 54.47840681795968,
+          "p95_ms": 136.1960170448992,
+          "req::POST /shipments": 830,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1287,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 536,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 72.43817756508615,
+          "p95_ms": 181.09544391271535,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0157",
+    "split": "val",
+    "fault": NaN,
+    "severity": NaN,
+    "onset": "start",
+    "run_class": "healthy",
+    "expected": "promote",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 267,
+          "errors": 0,
+          "p50_ms": 89.11336473600062,
+          "p95_ms": 222.78341184000152,
+          "req::POST /shipments": 88,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 123,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 56,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2345,
+          "errors": 8,
+          "p50_ms": 81.6010216831529,
+          "p95_ms": 204.0025542078822,
+          "req::POST /shipments": 644,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1200,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 501,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 266,
+          "errors": 1,
+          "p50_ms": 82.83905032945499,
+          "p95_ms": 207.0976258236375,
+          "req::POST /shipments": 63,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 130,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 73,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2540,
+          "errors": 4,
+          "p50_ms": 74.48054379410789,
+          "p95_ms": 186.2013594852697,
+          "req::POST /shipments": 772,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 1241,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 527,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 564,
+          "errors": 5,
+          "p50_ms": 73.67302375374165,
+          "p95_ms": 184.1825593843541,
+          "req::POST /shipments": 184,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 284,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 96,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 1694,
+          "errors": 8,
+          "p50_ms": 83.7103084096041,
+          "p95_ms": 209.27577102401025,
+          "req::POST /shipments": 507,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 854,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 333,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 715,
+          "errors": 2,
+          "p50_ms": 85.76337323442318,
+          "p95_ms": 214.408433086058,
+          "req::POST /shipments": 231,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 351,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 133,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2106,
+          "errors": 6,
+          "p50_ms": 77.64281359874705,
+          "p95_ms": 194.10703399686764,
+          "req::POST /shipments": 588,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1091,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 427,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1647,
+          "errors": 7,
+          "p50_ms": 73.38448077360626,
+          "p95_ms": 183.46120193401563,
+          "req::POST /shipments": 504,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 807,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 336,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 1604,
+          "errors": 12,
+          "p50_ms": 82.52971424433412,
+          "p95_ms": 206.3242856108353,
+          "req::POST /shipments": 481,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 807,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 316,
+          "err::PATCH /shipments/{shipment_id}/status": 5
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1135,
+          "errors": 7,
+          "p50_ms": 73.83257478366453,
+          "p95_ms": 184.58143695916127,
+          "req::POST /shipments": 354,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 534,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 247,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1173,
+          "errors": 10,
+          "p50_ms": 77.58568510077635,
+          "p95_ms": 193.96421275194083,
+          "req::POST /shipments": 346,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 562,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 265,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3171,
+          "errors": 22,
+          "p50_ms": 83.71112298962962,
+          "p95_ms": 209.277807474074,
+          "req::POST /shipments": 966,
+          "err::POST /shipments": 8,
+          "req::GET /shipments/{shipment_id}": 1573,
+          "err::GET /shipments/{shipment_id}": 10,
+          "req::PATCH /shipments/{shipment_id}/status": 632,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 88.27198272740127,
+          "p95_ms": 220.6799568185032,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 3241,
+          "errors": 15,
+          "p50_ms": 76.46303250510383,
+          "p95_ms": 191.1575812627596,
+          "req::POST /shipments": 948,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 1636,
+          "err::GET /shipments/{shipment_id}": 11,
+          "req::PATCH /shipments/{shipment_id}/status": 657,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 65.29315219898679,
+          "p95_ms": 163.23288049746697,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0158",
+    "split": "val",
+    "fault": NaN,
+    "severity": NaN,
+    "onset": "start",
+    "run_class": "healthy",
+    "expected": "promote",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 364,
+          "errors": 2,
+          "p50_ms": 103.35588977283548,
+          "p95_ms": 258.3897244320887,
+          "req::POST /shipments": 125,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 175,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 64,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 3401,
+          "errors": 14,
+          "p50_ms": 69.0531759439981,
+          "p95_ms": 172.63293985999525,
+          "req::POST /shipments": 980,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1768,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 653,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 260,
+          "errors": 1,
+          "p50_ms": 69.1519152100477,
+          "p95_ms": 172.87978802511924,
+          "req::POST /shipments": 83,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 125,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 52,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2275,
+          "errors": 9,
+          "p50_ms": 89.96708068555755,
+          "p95_ms": 224.91770171389388,
+          "req::POST /shipments": 670,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1120,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 485,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 792,
+          "errors": 4,
+          "p50_ms": 82.73694545201222,
+          "p95_ms": 206.84236363003052,
+          "req::POST /shipments": 236,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 397,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 159,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        },
+        "stable": {
+          "requests": 2478,
+          "errors": 10,
+          "p50_ms": 59.411511773361205,
+          "p95_ms": 148.528779433403,
+          "req::POST /shipments": 749,
+          "err::POST /shipments": 6,
+          "req::GET /shipments/{shipment_id}": 1205,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 524,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 677,
+          "errors": 2,
+          "p50_ms": 77.02200910233907,
+          "p95_ms": 192.5550227558477,
+          "req::POST /shipments": 225,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 314,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 138,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1981,
+          "errors": 13,
+          "p50_ms": 79.74620183789098,
+          "p95_ms": 199.36550459472744,
+          "req::POST /shipments": 596,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 990,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 395,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1343,
+          "errors": 4,
+          "p50_ms": 74.31087795586674,
+          "p95_ms": 185.77719488966684,
+          "req::POST /shipments": 398,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 705,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 240,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1433,
+          "errors": 15,
+          "p50_ms": 75.9333453348247,
+          "p95_ms": 189.8333633370617,
+          "req::POST /shipments": 399,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 741,
+          "err::GET /shipments/{shipment_id}": 10,
+          "req::PATCH /shipments/{shipment_id}/status": 293,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1268,
+          "errors": 5,
+          "p50_ms": 73.87565646582155,
+          "p95_ms": 184.6891411645539,
+          "req::POST /shipments": 371,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 647,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 250,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1285,
+          "errors": 7,
+          "p50_ms": 77.13532864444417,
+          "p95_ms": 192.8383216111104,
+          "req::POST /shipments": 388,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 620,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 277,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3116,
+          "errors": 25,
+          "p50_ms": 78.28256512405137,
+          "p95_ms": 195.70641281012843,
+          "req::POST /shipments": 985,
+          "err::POST /shipments": 7,
+          "req::GET /shipments/{shipment_id}": 1516,
+          "err::GET /shipments/{shipment_id}": 9,
+          "req::PATCH /shipments/{shipment_id}/status": 615,
+          "err::PATCH /shipments/{shipment_id}/status": 9
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 99.8980364389996,
+          "p95_ms": 249.74509109749903,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 3628,
+          "errors": 13,
+          "p50_ms": 91.41375654778297,
+          "p95_ms": 228.53439136945735,
+          "req::POST /shipments": 1116,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1793,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 719,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 79.60964940767353,
+          "p95_ms": 199.02412351918383,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0175",
+    "split": "val",
+    "fault": NaN,
+    "severity": NaN,
+    "onset": "start",
+    "run_class": "healthy",
+    "expected": "promote",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 287,
+          "errors": 1,
+          "p50_ms": 89.77899450509871,
+          "p95_ms": 224.4474862627468,
+          "req::POST /shipments": 94,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 138,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 55,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2758,
+          "errors": 17,
+          "p50_ms": 69.12044680264577,
+          "p95_ms": 172.80111700661442,
+          "req::POST /shipments": 851,
+          "err::POST /shipments": 7,
+          "req::GET /shipments/{shipment_id}": 1362,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 545,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 202,
+          "errors": 1,
+          "p50_ms": 78.41702279894407,
+          "p95_ms": 196.04255699736015,
+          "req::POST /shipments": 59,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 101,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 42,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 1906,
+          "errors": 12,
+          "p50_ms": 84.4145542601616,
+          "p95_ms": 211.036385650404,
+          "req::POST /shipments": 582,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 974,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 350,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 811,
+          "errors": 2,
+          "p50_ms": 80.61913289696182,
+          "p95_ms": 201.54783224240452,
+          "req::POST /shipments": 254,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 397,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 160,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 2361,
+          "errors": 7,
+          "p50_ms": 84.17426766435511,
+          "p95_ms": 210.43566916088776,
+          "req::POST /shipments": 709,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1192,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 460,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 699,
+          "errors": 8,
+          "p50_ms": 74.90512037239837,
+          "p95_ms": 187.26280093099595,
+          "req::POST /shipments": 210,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 362,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 127,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2096,
+          "errors": 10,
+          "p50_ms": 72.45795653302145,
+          "p95_ms": 181.1448913325536,
+          "req::POST /shipments": 618,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1054,
+          "err::GET /shipments/{shipment_id}": 7,
+          "req::PATCH /shipments/{shipment_id}/status": 424,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1119,
+          "errors": 4,
+          "p50_ms": 91.44790526995658,
+          "p95_ms": 228.61976317489143,
+          "req::POST /shipments": 325,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 560,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 234,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 1144,
+          "errors": 6,
+          "p50_ms": 83.68156354879063,
+          "p95_ms": 209.2039088719766,
+          "req::POST /shipments": 368,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 573,
+          "err::GET /shipments/{shipment_id}": 3,
+          "req::PATCH /shipments/{shipment_id}/status": 203,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1602,
+          "errors": 10,
+          "p50_ms": 75.80992325401797,
+          "p95_ms": 189.52480813504496,
+          "req::POST /shipments": 490,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 808,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 304,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 1504,
+          "errors": 6,
+          "p50_ms": 75.15558083479793,
+          "p95_ms": 187.88895208699483,
+          "req::POST /shipments": 464,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 774,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 266,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3213,
+          "errors": 27,
+          "p50_ms": 79.53030992019173,
+          "p95_ms": 198.8257748004793,
+          "req::POST /shipments": 955,
+          "err::POST /shipments": 5,
+          "req::GET /shipments/{shipment_id}": 1609,
+          "err::GET /shipments/{shipment_id}": 12,
+          "req::PATCH /shipments/{shipment_id}/status": 649,
+          "err::PATCH /shipments/{shipment_id}/status": 10
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 64.36865895831183,
+          "p95_ms": 160.92164739577956,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2450,
+          "errors": 10,
+          "p50_ms": 72.20342719380544,
+          "p95_ms": 180.5085679845136,
+          "req::POST /shipments": 713,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1248,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 489,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 79.2491605313769,
+          "p95_ms": 198.12290132844225,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  },
+  {
+    "scenario_id": "run0177",
+    "split": "val",
+    "fault": NaN,
+    "severity": NaN,
+    "onset": "start",
+    "run_class": "healthy",
+    "expected": "promote",
+    "windows": [
+      {
+        "window": 0,
+        "weight": 10,
+        "canary": {
+          "requests": 317,
+          "errors": 1,
+          "p50_ms": 106.7521088737318,
+          "p95_ms": 266.8802721843295,
+          "req::POST /shipments": 84,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 161,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 72,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2611,
+          "errors": 15,
+          "p50_ms": 66.11601782018175,
+          "p95_ms": 165.29004455045438,
+          "req::POST /shipments": 798,
+          "err::POST /shipments": 3,
+          "req::GET /shipments/{shipment_id}": 1316,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 497,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 1,
+        "weight": 10,
+        "canary": {
+          "requests": 349,
+          "errors": 2,
+          "p50_ms": 70.9431462477828,
+          "p95_ms": 177.35786561945704,
+          "req::POST /shipments": 104,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 181,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 64,
+          "err::PATCH /shipments/{shipment_id}/status": 2
+        },
+        "stable": {
+          "requests": 3138,
+          "errors": 10,
+          "p50_ms": 76.54964704210624,
+          "p95_ms": 191.3741176052656,
+          "req::POST /shipments": 945,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1581,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 612,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 2,
+        "weight": 25,
+        "canary": {
+          "requests": 901,
+          "errors": 4,
+          "p50_ms": 74.29249437731076,
+          "p95_ms": 185.7312359432769,
+          "req::POST /shipments": 275,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 448,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 178,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2866,
+          "errors": 14,
+          "p50_ms": 69.27290152072521,
+          "p95_ms": 173.18225380181303,
+          "req::POST /shipments": 824,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1499,
+          "err::GET /shipments/{shipment_id}": 8,
+          "req::PATCH /shipments/{shipment_id}/status": 543,
+          "err::PATCH /shipments/{shipment_id}/status": 4
+        }
+      },
+      {
+        "window": 3,
+        "weight": 25,
+        "canary": {
+          "requests": 755,
+          "errors": 2,
+          "p50_ms": 78.68694478694776,
+          "p95_ms": 196.71736196736936,
+          "req::POST /shipments": 224,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 371,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 160,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 2160,
+          "errors": 13,
+          "p50_ms": 77.24766417871707,
+          "p95_ms": 193.1191604467927,
+          "req::POST /shipments": 646,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1062,
+          "err::GET /shipments/{shipment_id}": 6,
+          "req::PATCH /shipments/{shipment_id}/status": 452,
+          "err::PATCH /shipments/{shipment_id}/status": 3
+        }
+      },
+      {
+        "window": 4,
+        "weight": 50,
+        "canary": {
+          "requests": 1242,
+          "errors": 2,
+          "p50_ms": 67.03808654443344,
+          "p95_ms": 167.5952163610836,
+          "req::POST /shipments": 376,
+          "err::POST /shipments": 1,
+          "req::GET /shipments/{shipment_id}": 605,
+          "err::GET /shipments/{shipment_id}": 1,
+          "req::PATCH /shipments/{shipment_id}/status": 261,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        },
+        "stable": {
+          "requests": 1264,
+          "errors": 5,
+          "p50_ms": 68.6462552709886,
+          "p95_ms": 171.6156381774715,
+          "req::POST /shipments": 388,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 613,
+          "err::GET /shipments/{shipment_id}": 2,
+          "req::PATCH /shipments/{shipment_id}/status": 263,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 5,
+        "weight": 50,
+        "canary": {
+          "requests": 1315,
+          "errors": 5,
+          "p50_ms": 90.01609242542231,
+          "p95_ms": 225.0402310635558,
+          "req::POST /shipments": 394,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 652,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 269,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 1328,
+          "errors": 7,
+          "p50_ms": 81.13098868579355,
+          "p95_ms": 202.82747171448383,
+          "req::POST /shipments": 418,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 671,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 239,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        }
+      },
+      {
+        "window": 6,
+        "weight": 100,
+        "canary": {
+          "requests": 3017,
+          "errors": 15,
+          "p50_ms": 86.5950471652638,
+          "p95_ms": 216.48761791315948,
+          "req::POST /shipments": 909,
+          "err::POST /shipments": 4,
+          "req::GET /shipments/{shipment_id}": 1519,
+          "err::GET /shipments/{shipment_id}": 5,
+          "req::PATCH /shipments/{shipment_id}/status": 589,
+          "err::PATCH /shipments/{shipment_id}/status": 6
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 73.17723122795422,
+          "p95_ms": 182.9430780698856,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      },
+      {
+        "window": 7,
+        "weight": 100,
+        "canary": {
+          "requests": 2301,
+          "errors": 7,
+          "p50_ms": 71.24031053909597,
+          "p95_ms": 178.10077634773992,
+          "req::POST /shipments": 704,
+          "err::POST /shipments": 2,
+          "req::GET /shipments/{shipment_id}": 1132,
+          "err::GET /shipments/{shipment_id}": 4,
+          "req::PATCH /shipments/{shipment_id}/status": 465,
+          "err::PATCH /shipments/{shipment_id}/status": 1
+        },
+        "stable": {
+          "requests": 0,
+          "errors": 0,
+          "p50_ms": 76.36246161471311,
+          "p95_ms": 190.9061540367828,
+          "req::POST /shipments": 0,
+          "err::POST /shipments": 0,
+          "req::GET /shipments/{shipment_id}": 0,
+          "err::GET /shipments/{shipment_id}": 0,
+          "req::PATCH /shipments/{shipment_id}/status": 0,
+          "err::PATCH /shipments/{shipment_id}/status": 0
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "scenarios": 56,
+    "accuracy": 0.8928571428571429,
+    "missed_bad": 2,
+    "false_rollbacks": 4,
+    "inconclusive": 0,
+    "mean_detection_window": 2.9285714285714284,
+    "decisions": 285,
+    "cost_usd": 4.8453,
+    "mean_seconds": 4.92,
+    "fallbacks": {}
+  },
+  {
+    "scenarios": 56,
+    "accuracy": 0.8928571428571429,
+    "missed_bad": 2,
+    "false_rollbacks": 4,
+    "inconclusive": 0,
+    "mean_detection_window": 2.9285714285714284,
+    "decisions": 285,
+    "cost_usd": 4.8469,
+    "mean_seconds": 4.94,
+    "fallbacks": {}
+  },
+  {
+    "scenarios": 56,
+    "accuracy": 0.8928571428571429,
+    "missed_bad": 2,
+    "false_rollbacks": 4,
+    "inconclusive": 0,
+    "mean_detection_window": 2.9285714285714284,
+    "decisions": 285,
+    "cost_usd": 4.8495,
+    "mean_seconds": 4.2,
+    "fallbacks": {}
+  }
+]

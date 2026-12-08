@@ -21,10 +21,24 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     steps:
+      - name: Create release-bot token
+        id: release-bot-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+
       - name: Check out the repository
         uses: actions/checkout@v4
         with:
+          token: ${{ steps.release-bot-token.outputs.token }}
           fetch-depth: 0  # T3-95: the brief diffs the last deployed commit against the release
+
+      - name: Get release-bot user ID
+        id:  release-bot-user
+        run: echo "user-id=$(gh api "/users/${{ steps.release-bot-token.outputs.app-slug }}[bot]" --jq .id)" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ steps.release-bot-token.outputs.token }}
 
       # T3-95: find the last deployed SHA before the tag is overwritten
       - name: Find the last deployed version
@@ -71,8 +85,8 @@ jobs:
         env:
           IMAGE_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "${{ steps.release-bot-token.outputs.app-slug }}[bot]"
+          git config user.email "${{ steps.release-bot-user.outputs.user-id }}+${{ steps.release-bot-token.outputs.app-slug }}[bot]@users.noreply.github.com"
           git add "$OVERLAY/kustomization.yaml"
           if [ -f "$OVERLAY/release-brief.yaml" ]; then git add "$OVERLAY/release-brief.yaml"; fi  # T3-95: brief in the same commit
           if git diff --cached --quiet; then

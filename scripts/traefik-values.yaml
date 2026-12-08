@@ -1,6 +1,8 @@
 providers:
   kubernetesIngress:
     enabled: true
+    publishedService:
+      enabled: false
 
   kubernetesGateway:
     enabled: false

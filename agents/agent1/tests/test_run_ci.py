@@ -88,3 +88,16 @@ def test_brief_configmap(tmp_path):
     assert all(isinstance(value, str) for value in configmap["data"].values())
     assert json.loads(configmap["data"]["brief.json"]) == WRONG
     assert configmap["data"]["fallback_used"] == "false"
+
+    
+# The comment shows the test counts from the report, computed by the code.
+def test_comment_shows_test_counts():
+    tests = {"tests": 35, "failed": 1, "errors": 0, "skipped": 2}
+    assert "**Tests:** 32 passed, 1 failed, 0 errors, 2 skipped" in format_comment(VERDICT, tests)
+
+
+# Without a report, the comment says so, in both the verdict and the fallback version.
+def test_comment_without_test_report():
+    assert "**Tests:** no test report" in format_comment(VERDICT, {"available": False})
+    assert "**Tests:** no test report" in format_comment(FALLBACK)
+    

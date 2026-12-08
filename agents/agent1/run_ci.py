@@ -24,20 +24,30 @@ def _block_style(dumper, text):
 yaml.add_representer(str, _block_style, Dumper=yaml.SafeDumper)
 
 
-def format_comment(output):
+def test_line(tests):
+    """One line summarizing the test report, written by the code, not the model."""
+    if not tests or not tests.get("available", True):
+        return "**Tests:** no test report\n\n"
+    passed = tests["tests"] - tests["failed"] - tests["errors"] - tests["skipped"]
+    return f"**Tests:** {passed} passed, {tests['failed']} failed, {tests['errors']} errors, {tests['skipped']} skipped\n\n"
+
+
+def format_comment(output, tests=None):
     """The PR comment for one ci_output verdict, in Markdown."""
     if output["fallback_used"]:
         return (
             f"{MARKER}\n"
             "### Agent review: unavailable\n"
             f"The agent could not review this PR ({output['fallback_reason']}). "
-            "There is no agent input; review as usual.\n"
+            "There is no agent input; review as usual.\n\n"
+            f"{test_line(tests)}"
         )
     endpoints = ", ".join(f"`{e}`" for e in output["endpoints_touched"]) or "none"
     return (
         f"{MARKER}\n"
         "### Agent review (advisory, does not block merging)\n"
         f"**Risk:** {output['risk_level']}\n\n"
+        f"{test_line(tests)}"
         f"**Endpoints touched:** {endpoints}\n\n"
         f"**Watch after merging:** {output.get('watch', '')}\n"
     )
@@ -100,7 +110,7 @@ def main():
         input_data = {"ci_agent_produces": "release_brief", "base_sha": args.base, "head_sha": args.head}
 
     tools = make_ci_tools(input_data)
-    definitions = [d for d in CI_TOOL_DEFINITIONS if d["name"] in tools] #filter to only show model tools from that mode
+    definitions = [d for d in CI_TOOL_DEFINITIONS if d["name"] in tools]  # only the tools for this mode
 
     # run the agent or fall back if agent can't run
     config = load_config()
@@ -118,11 +128,14 @@ def main():
     # write results
     Path(args.out).write_text(json.dumps(output, indent=2))
     if args.mode == "pr":
-        Path(args.comment).write_text(format_comment(output))
+        try:
+            tests = tools["test_results"]()
+        except Exception:  # noqa: BLE001 - a broken report must not stop the comment
+            tests = None
+        Path(args.comment).write_text(format_comment(output, tests))
     if args.mode == "release" and args.configmap:
         Path(args.configmap).write_text(yaml.safe_dump(brief_configmap(output), sort_keys=False))
     print(f"{agent_mode}: risk {output['risk_level']}, fallback {output['fallback_used']}")
-
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-from live_source import LiveSource
+from live_source import LiveSource, PrometheusUnavailable, has_samples
 from static_check import static_decision
 from tools import make_tools
 
@@ -72,3 +72,32 @@ def test_tools_and_static_rule_accept_live_source():
     assert tools["rollout_status"]()["current_window"] == 2
     assert tools["canary_metrics"](2)["canary"]["requests"] == 100
     assert static_decision(source) in ("promote", "abort")
+
+
+# Each window is fetched once, so the static rule, agent and classifier read the same numbers.
+def test_window_is_fetched_once():
+    queries = []
+    source = make_source(queries)
+    first = source.window_metrics(2)
+    count = len(queries)
+    assert source.window_metrics(2) is first
+    assert len(queries) == count
+
+
+# A window where either version served no shipment requests has nothing to judge.
+def test_has_samples():
+    window = make_source([]).window_metrics(2)
+    assert has_samples(window)
+    window = {**window, "stable": {**window["stable"], "requests": 0}}
+    assert not has_samples(window)
+
+
+# An unreachable Prometheus (port-forward not running) raises a clear error instead of a raw traceback.
+def test_unreachable_prometheus():
+    source = LiveSource("http://127.0.0.1:9", "c", "s", weight=10, current_window=0)
+    try:
+        source.window_metrics(0)
+    except PrometheusUnavailable as error:
+        assert "cannot reach Prometheus" in str(error)
+        return
+    raise AssertionError("an unreachable Prometheus should raise PrometheusUnavailable")

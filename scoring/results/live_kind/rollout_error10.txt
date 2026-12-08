@@ -1,0 +1,30 @@
+Name:            app
+Namespace:       default
+Status:          [0m॥[0m Paused
+Message:         InconclusiveAnalysisRun
+Strategy:        Canary
+  Step:          1/7
+  SetWeight:     10
+  ActualWeight:  10
+Images:          ghcr.io/louisasss/298a_team3/parcelpost:69b890167bcebc77b45f58ec9ef8c0907bc9bcaf ([33mcanary[0m, [32mstable[0m)
+Replicas:
+  Desired:       1
+  Current:       2
+  Updated:       1
+  Ready:         2
+  Available:     2
+
+NAME                             KIND         STATUS          AGE    INFO
+⟳ app                            Rollout      [0m॥[0m Paused        18m    
+├──# revision:4                                                      
+│  ├──⧉ [33mapp-6d8888b7c5[0m           ReplicaSet   [32m✔[0m Healthy       101s   [33mcanary[0m
+│  │  └──□ app-6d8888b7c5-5xpn8  Pod          [32m✔[0m Running       101s   ready:1/1
+│  ├──α [0mapp-6d8888b7c5-4-1[0m       AnalysisRun  [33m?[0m Inconclusive  94s    [33m?[0m 1
+│  └──α [94mapp-6d8888b7c5-4[0m         AnalysisRun  [94m◌[0m Running       94s    [32m✔[0m 1
+├──# revision:3                                                      
+│  └──⧉ [32mapp-7f84cbd486[0m           ReplicaSet   [32m✔[0m Healthy       18m    [32mstable[0m
+│     └──□ app-7f84cbd486-xnkrn  Pod          [32m✔[0m Running       18m    ready:1/1,restarts:2
+└──# revision:2                                                      
+   ├──⧉ app-695f6657b5           ReplicaSet   [0m•[0m ScaledDown    7m40s  delay:passed
+   ├──α [0mapp-695f6657b5-2-1[0m       AnalysisRun  [31m✖[0m Failed        7m34s  [31m✖[0m 1
+   └──α [0mapp-695f6657b5-2[0m         AnalysisRun  [32m✔[0m Successful    7m34s  

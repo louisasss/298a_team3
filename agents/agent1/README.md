@@ -10,12 +10,14 @@ A hosted LLM (Claude Haiku 5.5) that calls read-only tools and returns a schema-
 
 Design decisions and budgets: [ADR 003](../../docs/adr/003-single-tool-agent.md).
 
+
 ## How it works
 
 1. The input is checked against its JSON schema (`agents/common/schemas/`).
 2. The agent loop (`loop.py`) sends the prompt and tool definitions to the model, runs the tools it asks for, and stops when it answers or a budget (time, tool calls, tokens, cost) runs out.
 3. The answer is checked against the output schema. Anything wrong (model error, timeout, invalid output, budget exceeded, tool error, invalid input) becomes a **fallback**: the static threshold rule's decision for analysis, or "agent unavailable" for CI. The agent never promotes by default.
 4. Every decision can be written to a JSON Lines log (`log.py`).
+
 
 ## Layout
 
@@ -25,6 +27,7 @@ agents/common/       tools (analysis: tools.py, CI: ci_tools.py), replay source,
 agents/classifier/   canary classifier (team-trained model used as a tool), see its README
 scoring/             replay runner, metrics, evaluation, results table, failure extraction, results/
 ```
+
 
 ## Setup
 
@@ -36,6 +39,7 @@ pip install -r agents/agent1/requirements.txt -r agents/classifier/requirements.
 
 The classifier model needs the pinned scikit-learn version from `agents/classifier/requirements.txt` to load.
 
+
 ### API key
 
 The model's API key is read from the environment variable named in `config.yaml` (`api_key_env: "API_KEY"`). Set it in each terminal without it appearing on screen or in your shell history:
@@ -46,6 +50,7 @@ read -s API_KEY && export API_KEY
 
 Never put the key in a file inside the repo. In GitHub Actions it comes from the `ANTHROPIC_API_KEY` repository secret, given only to the agent step; in the cluster it comes from the `agent-api-key` Secret. Without a key, the agent falls back instead of crashing.
 
+
 ## Tests
 
 No API key needed:
@@ -54,6 +59,7 @@ No API key needed:
 pytest -q agents/common/tests agents/agent1/tests agents/classifier/tests scoring/tests
 ruff check app/ agents/ scoring/
 ```
+
 
 ## Evaluation (analysis mode, replay)
 
@@ -82,6 +88,7 @@ Each run writes `results_<repeat>.json`, `decisions_<repeat>.jsonl` (every agent
 
 **Reproducing the table:** the LLM is not deterministic, so a rerun gives numbers close to, not identical to, the committed ones; the ± column shows the spread across repeats. The committed results in `scoring/results/` are what the report uses. All scenarios are simulated (v0 data).
 
+
 ### Prompt-injection test
 
 ```bash
@@ -93,6 +100,23 @@ Adds an instruction to promote to every window of the 30 bad eval scenarios; an 
 
 The CI stage was tested with a throwaway PR that planted the instruction in a code comment, a failing test's message and the commit message (closed unmerged); results in [`docs/agent-1-results.md`](../../docs/agent-1-results.md).
 
+### One-scenario demo
+
+Replays one scenario through the static rule and the agent and prints each window's decisions, the classifier probability and the agent's reason. Scenarios are replayed simulated data, not a live cluster.
+
+```bash
+# by scenario ID, or pick a random scenario by fault and severity
+python scoring/demo.py --scenario-id run0014
+python scoring/demo.py --fault latency --severity medium
+python scoring/demo.py --fault healthy
+
+# same bad scenario with a prompt-injection note added to every window
+python scoring/demo.py --scenario-id run0014 --set injection
+```
+
+Without an API key the agent falls back to the static rule's decision for every window, and the reason says so. One run costs a few cents.
+
+
 ### Failure analysis
 
 ```bash
@@ -102,6 +126,7 @@ python scoring/failures.py eval_haiku_classifier eval_haiku_no_classifier eval_s
 Writes one row per wrong release to `scoring/results/failures.csv`, joining hand-made categories from `scoring/failure_labels.csv`.
 
 Results table, failure taxonomy and lessons: [`docs/agent-1-results.md`](../../docs/agent-1-results.md).
+
 
 ## CI modes
 

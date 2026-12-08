@@ -137,5 +137,39 @@ Current targets:
 - `make cluster-up` — create the local `kind` Kubernetes cluster and install the Traefik ingress controller
 - `make cluster-down` — delete the local `kind` Kubernetes cluster
 - `make platform-up` — install Argo Rollouts, Argo CD, the Prometheus monitoring stack, and the Sealed Secrets controller
+- `make db-setup` — run Alembic migrations to head and seed the database
+- `make load ACTION=start|stop` — start or stop the load generator (defaults: 5 RPS, 10m duration)
+- `make scenario-healthy` — run the healthy failure scenario
+- `make scenario-error-spike` — run the error-spike failure scenario
+- `make scenario-latency-regression` — run the latency-regression failure scenario
+- `make scenario-single-failing-endpoint` — run the single-failing-endpoint failure scenario
+- `make scenario-borderline` — run the borderline failure scenario
 
-Additional targets will be added as the deployment and evaluation workflows are implemented.
+Each scenario asserts its expected outcome (promote, abort, or pause) and restores the healthy baseline afterwards.
+
+## Testing the conventional pipeline
+
+Run a failure scenario to verify the canary rollout and analysis gates. Each scenario pushes a candidate with a fault, waits for the gates to decide, asserts the expected outcome, and restores the healthy baseline.
+
+```bash
+make scenario-healthy
+```
+
+The five scenarios and their expected outcomes:
+
+- `scenario-healthy` — no fault; the candidate promotes to 100%.
+- `scenario-error-spike` — 50% error rate; the candidate aborts.
+- `scenario-latency-regression` — 1000 ms injected latency; the candidate aborts.
+- `scenario-single-failing-endpoint` — 100% errors on `POST /shipments` only; the candidate pauses (borderline).
+- `scenario-borderline` — 10% error rate; the candidate pauses (borderline).
+
+Each scenario runs for about 10 minutes (the load window). Scenario outputs are saved under `/tmp/t3-86-runs/<run-id>/`.
+
+To generate traffic on its own, for example to give a new canary gates data to judge, use the load generator directly:
+
+```bash
+make load ACTION=start
+make load ACTION=stop
+```
+
+See `scenarios/README.md` for the scenario definitions, exit codes, and cleanup, and `docs/analysis.md` for the analysis gates and thresholds.

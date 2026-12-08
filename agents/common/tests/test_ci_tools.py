@@ -3,19 +3,23 @@ import subprocess
 import pytest
 from ci_tools import (
     CI_TOOL_DEFINITIONS,
+    MAX_COMMITS,
     MAX_DIFF_CHARS,
     MAX_FAILURES,
+    commit_log,
     git_diff,
     make_ci_tools,
     read_test_results,
 )
 
 
+#helper
 def git(repo, *args):
     """Run a git command in the test repo and return its output."""
     return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, check=True).stdout.strip()
 
 
+#helper
 def make_repo(tmp_path, files):
     """A repo with one empty first commit and a second commit adding `files`; returns (repo, base_sha, head_sha)."""
     git(tmp_path, "init", "-q")
@@ -27,6 +31,15 @@ def make_repo(tmp_path, files):
     git(tmp_path, "-c", "user.name=test", "-c", "user.email=test@example.com", "commit", "-q", "-m", "change")
     head = git(tmp_path, "rev-parse", "HEAD")
     return tmp_path, base, head
+
+
+#helper
+def add_commit(repo, name, content, message):
+    """Add one more commit to a test repo; returns its SHA."""
+    (repo / name).write_text(content)
+    git(repo, "add", ".")
+    git(repo, "-c", "user.name=test", "-c", "user.email=test@example.com", "commit", "-q", "-m", message)
+    return git(repo, "rev-parse", "HEAD")
 
 
 # A small change: the changed file is listed, and nothing is cut off.
@@ -110,8 +123,9 @@ def test_read_test_results_caps_failures(tmp_path):
 
 # The model sees exactly the tools that exist: every definition has a function, and every function a definition.
 def test_ci_tool_names_match_definitions():
-    tools = make_ci_tools({"base_sha": "a" * 40, "head_sha": "b" * 40})
-    assert sorted(tools) == sorted(d["name"] for d in CI_TOOL_DEFINITIONS)
+    pr_tools = make_ci_tools({"base_sha": "a" * 40, "head_sha": "b" * 40})
+    release_tools = make_ci_tools({"ci_agent_produces": "release_brief", "base_sha": "a" * 40, "head_sha": "b" * 40})
+    assert sorted({*pr_tools, *release_tools}) == sorted(d["name"] for d in CI_TOOL_DEFINITIONS)
 
 
 # git_diff is bound to the input's SHAs, so the model needs no arguments.
@@ -138,3 +152,36 @@ def test_ci_test_results_reads_report(tmp_path):
     tools = make_ci_tools({"base_sha": "a" * 40, "head_sha": "b" * 40, "test_results_path": str(path)})
     assert tools["test_results"]()["failed"] == 1
 
+
+# Each commit since the base is listed with its full SHA and subject, newest first.
+def test_commit_log_lists_commits(tmp_path):
+    repo, base, first = make_repo(tmp_path, {"app.py": "v1\n"}) # "change" commit
+    second = add_commit(repo, "app.py", "v2\n", "Fix the status route")
+    result = commit_log(base, second, repo=str(repo))
+    assert [c["sha"] for c in result["commits"]] == [second, first]
+    assert result["commits"][0]["subject"] == "Fix the status route"
+
+
+# Only commits after the base count: the base itself is not part of the release.
+def test_commit_log_excludes_base(tmp_path):
+    repo, base, head = make_repo(tmp_path, {"app.py": "v1\n"})
+    result = commit_log(base, head, repo=str(repo))
+    assert len(result["commits"]) == 1
+
+
+# At most MAX_COMMITS are listed; the rest are counted.
+def test_commit_log_caps_commits(tmp_path):
+    repo, base, head = make_repo(tmp_path, {"app.py": "v0\n"})
+    for i in range(MAX_COMMITS + 2):
+        head = add_commit(repo, "app.py", f"v{i + 1}\n", f"change {i}")
+    result = commit_log(base, head, repo=str(repo))
+    assert len(result["commits"]) == MAX_COMMITS
+    assert result["more_commits"] == 3
+
+
+# A release brief gets the commit log instead of a test report (the release input has no report).
+def test_ci_tools_per_mode():
+    pr_tools = make_ci_tools({"base_sha": "a" * 40, "head_sha": "b" * 40})
+    release_tools = make_ci_tools({"ci_agent_produces": "release_brief", "base_sha": "a" * 40, "head_sha": "b" * 40})
+    assert sorted(pr_tools) == ["git_diff", "test_results"]
+    assert sorted(release_tools) == ["commit_log", "git_diff"]

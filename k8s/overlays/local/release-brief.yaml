@@ -5,27 +5,27 @@ metadata:
 data:
   brief.json: |-
     {
-      "risk_level": "low",
-      "endpoints_touched": [],
-      "watch": "Confirm the release workflow completes and the image tag rollout stays healthy. The release-brief ConfigMap step is non-blocking, so check it applies cleanly without affecting the overlay.",
-      "last_deployed_sha": "94d223143341ece8a4bcaf2039e4c489672cd16a",
-      "release_sha": "ebdb27a59abbe22cf3ae449d6c0a7f5cc593a8dc",
+      "risk_level": "medium",
+      "endpoints_touched": [
+        "/metrics"
+      ],
+      "watch": "Watch 5xx error rate and p95 latency per version on /metrics. Empty or NaN query results mean insufficient data, not health. The pod_template_hash split is pending, so per-version grouping falls back to version.",
+      "last_deployed_sha": "ebdb27a59abbe22cf3ae449d6c0a7f5cc593a8dc",
+      "release_sha": "013639381265dd992337c964c87e46c8648ccff0",
       "commit_shas": [
-        "ebdb27a59abbe22cf3ae449d6c0a7f5cc593a8dc",
-        "ee18e30b0e2d043901db1a3cca25d29576329b39",
-        "1dc3e6e6850bdfc2dd9b32c8dda78bf9f04ba8ec",
-        "8595b96f2d6d2760238c1ceb69a44c2ea0cf07e4",
-        "d649f78ac6b0789b759fa67e9f0233d45552232c",
-        "fdbd4313ba8fe8f40170356a5fa78fbfe78cf6fb",
-        "aebbd15afa6021c1be8c770ebca71dc3ce7873a0",
-        "149e7860bceaa4a3ba7a798d44725a1aae017794",
-        "04166b31eb704cb32c113d0946d79899dadbc87f",
-        "3e4b1ae34868928d19a1d67f06710f31679d5bba"
+        "013639381265dd992337c964c87e46c8648ccff0",
+        "569680c82f3ea9400abfdc922668a78fe15f8548",
+        "2321a0bea09c39d875880383bcc827c02e331041",
+        "f364e593e7522e11af9b9a3e36956d7ee327090c",
+        "38cb10d731698440792fb7f0a1da3851483c77b6",
+        "5ab589824a0ca30d64c164b9eceaf7ebcd530dd5",
+        "657a2d06b6a22e421f429363c40597934159b3e2",
+        "672661f2fcc563c260c325fe1cde8d26df4f7881"
       ],
       "partial_brief": true,
       "llm_name": "claude-haiku-5-5",
       "fallback_used": false
     }
-  risk_level: low
-  release_sha: ebdb27a59abbe22cf3ae449d6c0a7f5cc593a8dc
+  risk_level: medium
+  release_sha: 013639381265dd992337c964c87e46c8648ccff0
   fallback_used: 'false'

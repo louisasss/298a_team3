@@ -36,3 +36,20 @@ load: export LOAD_CONTEXT := $(LOAD_CONTEXT)
 load: export LOAD_NAMESPACE := $(LOAD_NAMESPACE)
 load:
 	bash scripts/load.sh
+
+.PHONY: scenario-healthy scenario-error-spike scenario-latency-regression scenario-single-failing-endpoint scenario-borderline
+
+scenario-healthy:
+	./scripts/run-scenario.sh healthy
+
+scenario-error-spike:
+	./scripts/run-scenario.sh error-spike
+
+scenario-latency-regression:
+	./scripts/run-scenario.sh latency-regression
+
+scenario-single-failing-endpoint:
+	./scripts/run-scenario.sh single-failing-endpoint
+
+scenario-borderline:
+	./scripts/run-scenario.sh borderline

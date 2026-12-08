@@ -14,4 +14,4 @@ patches:
 images:
 - name: traefik/whoami
   newName: ghcr.io/louisasss/298a_team3/parcelpost
-  newTag: 69b890167bcebc77b45f58ec9ef8c0907bc9bcaf
+  newTag: 3349821f50e7e3bc0aba07b94143ae3dd4c595c0

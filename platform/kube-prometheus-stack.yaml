@@ -1,6 +1,15 @@
 grafana:
   enabled: true
 
+  dashboardProviders:
+    parcelpost.yaml:
+      apiVersion: 1
+      providers:
+        - name: parcelpost
+          type: file
+          options:
+            path: /var/lib/grafana/dashboards/parcelpost
+
   readinessProbe:
     failureThreshold: 6
     initialDelaySeconds: 30
@@ -55,6 +64,50 @@ prometheusOperator:
     timeoutSeconds: 5
 
 kube-state-metrics:
+  rbac:
+    extraRules:
+      - apiGroups: ["argoproj.io"]
+        resources: ["rollouts"]
+        verbs: ["list", "watch"]
+
+  customResourceState:
+    enabled: true
+    config:
+      kind: CustomResourceStateMetrics
+      spec:
+        resources:
+          - groupVersionKind:
+              group: argoproj.io
+              version: v1alpha1
+              kind: Rollout
+            metricNamePrefix: parcelpost_rollout
+            labelsFromPath:
+              rollout_namespace: [metadata, namespace]
+              rollout: [metadata, name]
+            metrics:
+              - name: stable
+                help: Stable ReplicaSet hash selected by the Rollout.
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath:
+                      pod_template_hash: [status, stableRS]
+              - name: candidate
+                help: Latest ReplicaSet hash selected by the Rollout.
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath:
+                      pod_template_hash: [status, currentPodHash]
+              - name: phase
+                help: Rollout phase recorded by Argo Rollouts.
+                each:
+                  type: StateSet
+                  stateSet:
+                    labelName: phase
+                    path: [status, phase]
+                    list: [Healthy, Progressing, Paused, Degraded]
+
   livenessProbe:
     failureThreshold: 6
     initialDelaySeconds: 15

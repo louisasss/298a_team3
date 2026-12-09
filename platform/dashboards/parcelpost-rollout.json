@@ -1,0 +1,238 @@
+{
+  "uid": "parcelpost-rollout",
+  "title": "ParcelPost rollout",
+  "tags": [
+    "parcelpost",
+    "argo-rollouts"
+  ],
+  "schemaVersion": 41,
+  "editable": false,
+  "refresh": "15s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "namespace",
+        "label": "Namespace",
+        "type": "textbox",
+        "query": "default",
+        "current": {
+          "text": "default",
+          "value": "default"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Shipment 5xx rate",
+      "description": "Observed shipment 5xx rate per cohort over two minutes. Gaps indicate unavailable data.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "custom": {
+            "spanNulls": false,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(((sum by (pod_template_hash) (rate(http_requests_total{namespace=\"$namespace\",service=\"app-metrics\",route=~\"/shipments(/.*)?\",status=~\"5..\"}[2m])) or on (pod_template_hash) (0 * sum by (pod_template_hash) (rate(http_requests_total{namespace=\"$namespace\",service=\"app-metrics\",route=~\"/shipments(/.*)?\"}[2m])))) / (sum by (pod_template_hash) (rate(http_requests_total{namespace=\"$namespace\",service=\"app-metrics\",route=~\"/shipments(/.*)?\"}[2m])) > 0))) * on (pod_template_hash) parcelpost_rollout_stable{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"}",
+          "legendFormat": "Stable",
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "(((sum by (pod_template_hash) (rate(http_requests_total{namespace=\"$namespace\",service=\"app-metrics\",route=~\"/shipments(/.*)?\",status=~\"5..\"}[2m])) or on (pod_template_hash) (0 * sum by (pod_template_hash) (rate(http_requests_total{namespace=\"$namespace\",service=\"app-metrics\",route=~\"/shipments(/.*)?\"}[2m])))) / (sum by (pod_template_hash) (rate(http_requests_total{namespace=\"$namespace\",service=\"app-metrics\",route=~\"/shipments(/.*)?\"}[2m])) > 0))) * on (pod_template_hash) (parcelpost_rollout_candidate{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"} unless on (pod_template_hash) parcelpost_rollout_stable{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"})",
+          "legendFormat": "Canary",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Shipment p95 latency",
+      "description": "Two-minute p95 from the shipment latency histogram per cohort.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0,
+          "custom": {
+            "spanNulls": false,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(histogram_quantile(0.95, sum by (pod_template_hash, le) (rate(http_request_duration_seconds_bucket{namespace=\"$namespace\",service=\"app-metrics\",route=~\"/shipments(/.*)?\"}[2m])))) * on (pod_template_hash) parcelpost_rollout_stable{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"}",
+          "legendFormat": "Stable",
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "(histogram_quantile(0.95, sum by (pod_template_hash, le) (rate(http_request_duration_seconds_bucket{namespace=\"$namespace\",service=\"app-metrics\",route=~\"/shipments(/.*)?\"}[2m])))) * on (pod_template_hash) (parcelpost_rollout_candidate{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"} unless on (pod_template_hash) parcelpost_rollout_stable{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"})",
+          "legendFormat": "Canary",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Observed traffic split",
+      "description": "Share of observed app requests per cohort over two minutes. With a single active ReplicaSet, the canary share is zero while there is stable traffic.",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "custom": {
+            "spanNulls": false,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum((sum by (pod_template_hash) (rate(http_requests_total{namespace=\"$namespace\",service=\"app-metrics\"}[2m]))) * on (pod_template_hash) parcelpost_rollout_stable{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"}) / (sum((sum by (pod_template_hash) (rate(http_requests_total{namespace=\"$namespace\",service=\"app-metrics\"}[2m]))) * on (pod_template_hash) (parcelpost_rollout_stable{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"} or on (pod_template_hash) parcelpost_rollout_candidate{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"})) > 0)",
+          "legendFormat": "Stable",
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "(sum((sum by (pod_template_hash) (rate(http_requests_total{namespace=\"$namespace\",service=\"app-metrics\"}[2m]))) * on (pod_template_hash) (parcelpost_rollout_candidate{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"} unless on (pod_template_hash) parcelpost_rollout_stable{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"})) or ((0 * sum((sum by (pod_template_hash) (rate(http_requests_total{namespace=\"$namespace\",service=\"app-metrics\"}[2m]))) * on (pod_template_hash) parcelpost_rollout_stable{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"})) unless on () (parcelpost_rollout_candidate{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"} unless on (pod_template_hash) parcelpost_rollout_stable{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"}))) / (sum((sum by (pod_template_hash) (rate(http_requests_total{namespace=\"$namespace\",service=\"app-metrics\"}[2m]))) * on (pod_template_hash) (parcelpost_rollout_stable{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"} or on (pod_template_hash) parcelpost_rollout_candidate{rollout_namespace=\"$namespace\",rollout=\"app\",pod_template_hash!=\"\"})) > 0)",
+          "legendFormat": "Canary",
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Rollout phase transitions",
+      "description": "Argo Rollout phase observed at Prometheus scrape resolution. A phase can be missed if it changes between scrapes.",
+      "type": "state-timeline",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "Active",
+                  "color": "blue"
+                }
+              }
+            }
+          ],
+          "custom": {
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mergeValues": true,
+        "rowHeight": 0.75,
+        "showValue": "never",
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "parcelpost_rollout_phase{rollout_namespace=\"$namespace\",rollout=\"app\"} == 1",
+          "legendFormat": "{{phase}}",
+          "range": true
+        }
+      ]
+    }
+  ]
+}

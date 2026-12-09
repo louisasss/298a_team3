@@ -62,7 +62,8 @@ helm upgrade --install kube-prometheus-stack \
   --namespace monitoring \
   --create-namespace \
   --version "${PROMETHEUS_CHART_VERSION}" \
-  --values platform/kube-prometheus-stack.yaml
+  --values platform/kube-prometheus-stack.yaml \
+  --set-file 'grafana.dashboards.parcelpost.parcelpost-rollout.json=platform/dashboards/parcelpost-rollout.json'
 
 echo "Waiting for Prometheus Operator to become ready..."
 
